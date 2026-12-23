@@ -101,19 +101,19 @@ mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 2px
 #graphWrap{position:relative;height:640px;border-radius:24px;overflow:hidden}
 @media (max-width:768px){#graphWrap{height:480px}.detail-panel{width:min(300px,94%)}#graphWrap .pill-btn{padding:.22rem .52rem;font-size:.7rem}}
 .graph-tagtree{position:absolute;left:12px;top:105px;width:228px;max-height:calc(100% - 120px);overflow:auto;background:var(--panel,#fff);border:1px solid rgba(148,163,184,.3);border-radius:14px;padding:8px 9px;font-size:12px;z-index:35;box-shadow:0 8px 30px rgba(15,23,42,.18);}
-.dark .graph-tagtree{background:#0f172a;border-color:rgba(148,163,184,.25);}
+[data-theme="dark"] .graph-tagtree{background:#0f172a;border-color:rgba(148,163,184,.25);}
 .graph-tagtree.collapsed{top:12px;width:auto;max-height:none;overflow:visible;border-radius:9999px;padding:6px 12px;font-size:12px;font-weight:600;box-shadow:0 4px 16px rgba(15,23,42,.18);display:inline-flex;align-items:center;gap:5px;cursor:pointer;}
 .graph-tagtree.collapsed:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(15,23,42,.22);}
 .graph-tagtree.collapsed .gt-tree{display:none;}
 .graph-tagtree.collapsed .gt-head{margin-bottom:0;gap:4px;}
 .graph-tagtree.collapsed .gt-head .gt-toggle{display:none;}
 .graph-tagtree.collapsed .gt-head .gt-text{display:inline;color:#475569;}
-.dark .graph-tagtree.collapsed .gt-head .gt-text{color:#cbd5e1;}
+[data-theme="dark"] .graph-tagtree.collapsed .gt-head .gt-text{color:#cbd5e1;}
 .gt-head{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:6px;color:#475569;cursor:pointer;user-select:none;}
-.dark .gt-head{color:#cbd5e1;}
+[data-theme="dark"] .gt-head{color:#cbd5e1;}
 .gt-tree{display:flex;flex-direction:column;gap:1px;}
 .gt-row{display:flex;align-items:center;gap:6px;padding:3px 5px;border-radius:8px;cursor:pointer;color:#334155;}
-.dark .gt-row{color:#e2e8f0;}
+[data-theme="dark"] .gt-row{color:#e2e8f0;}
 .gt-row:hover{background:rgba(148,163,184,.16);}
 .gt-row.sel{background:rgba(59,130,246,.18);}
 .gt-row.hidden{display:none;}
@@ -152,7 +152,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 2px
 .tag-color-btn:hover{opacity:1 !important;background:rgba(0,0,0,.06)}
 .tag-color-btn.is-set{opacity:.85;font-weight:700;color:#ef4444}
 .tag-row.sel .tag-color-btn{color:#fff}
-.dark .tag-color-btn:hover{background:rgba(255,255,255,.08)}
+[data-theme="dark"] .tag-color-btn:hover{background:rgba(255,255,255,.08)}
 .tag-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:9999px;background:var(--primary);color:#fff;font-size:12px;cursor:pointer;line-height:1.4}
 .tag-chip:hover{opacity:.85}
 .tag-chip-x{font-size:14px;line-height:1;opacity:.75}
@@ -166,7 +166,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 2px
 <nav aria-label="主导航" class="nav-glass sticky top-0 z-50">
   <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
     <a href="#top" class="flex items-center gap-2 font-extrabold text-base md:text-lg tracking-wide" style="color:var(--text)">
-      <span>☀️</span><span>冬日可爱的笔记宇宙</span><span class="ver-pill">v2.3.1</span>
+      <span>☀️</span><span>冬日可爱的笔记宇宙</span><span class="ver-pill">v2.4</span>
     </a>
     <div class="hidden md:flex items-center gap-1" id="navLinks">
       <a class="nav-link" data-sec="hero" href="#top">首页</a>
@@ -208,6 +208,9 @@ mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 2px
     <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
       <button id="btnImport" class="pill-btn on" title="选择 flomo 导出的 HTML 文件，重建宇宙图与搜索">
         <i class="fa-solid fa-rotate"></i> 从 flomo 导出更新
+      </button>
+      <button id="btnRestore" class="pill-btn hidden" title="清除本地导入数据，回到页面内置的 355 条笔记快照">
+        <i class="fa-solid fa-lightbulb"></i> 用回内置数据
       </button>
       <input type="file" id="fileImport" accept=".html,.htm,text/html" class="hidden" />
       <span id="importNote" class="text-xs" style="color:var(--text2)"></span>
@@ -455,6 +458,27 @@ mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 2px
     <p class="mt-2 text-sm md:text-base" style="color:var(--text2)">从第一版开始，每一次迭代都记在这里。</p>
   </div>
   <div class="mt-5 flex flex-col gap-4 reveal">
+
+    <!-- v2.4 -->
+    <div class="card p-5">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="changelog-pill">v2.4</span>
+        <span class="text-xs" style="color:var(--text2)">2026-12-22</span>
+        <span class="text-xs font-semibold" style="color:var(--primary)">稳定与体验版 · 把「看得见却不好用」的地方补齐</span>
+      </div>
+      <ul class="changelog-list mt-3">
+        <li>修复深色模式下图谱内的分类树、⚙ 设置面板仍是白底的问题（样式选择器与主题属性对齐）</li>
+        <li>修复改色后搜索树、图谱分类树的色点和「已设色」标记不刷新、勾选「应用到全部子标签」后点 × 颜色无法恢复的问题；清除时会连同全部子标签一起还原</li>
+        <li>修复时间演化到某个日期后，从搜索结果 / 引用 / 回顾跳到一条尚未「出生」的笔记时看不到星星的问题：跳转会先把时间轴推到该笔记的日期</li>
+        <li>修复分类树点同一行第二次取消筛选后仍高亮、以及重置后高亮残留的问题</li>
+        <li>修复每日回顾的标签选择器里，搜索三级及更深的标签时命中项被折叠隐藏的问题</li>
+        <li>「搜一搜」不再只显示前 60 条：底部新增「显示更多」按钮，并显示总条数与已显示条数</li>
+        <li>搜索关键词含 &lt; &gt; &amp; 等字符时，标题里的高亮不再失效</li>
+        <li>导入 flomo 导出文件时，正文先经过白名单净化（去掉脚本、事件属性等）再展示</li>
+        <li>Hero 区新增「用回内置数据」按钮：一键清除本地导入数据、回到页面内置的 355 条笔记快照</li>
+        <li>Esc 键可直接关闭笔记详情；颜色选择器的 Esc 不再只能用一次</li>
+      </ul>
+    </div>
 
     <!-- v1.0 -->
     <div class="card p-5">
@@ -730,6 +754,29 @@ buildStamp.textContent = '数据更新至 ' + DATA.stats.dateMax + ' · 构建�
       t = t.replace(/\n\s*\n+/g, '\n');
       return t.trim();
     }
+    /* v2.4：导入正文净化（导入文件是不可信输入）。只保留安全排版内容，
+       去掉可执行标签（script / iframe / svg 等）、内联事件 on*、style（防外链加载），
+       以及 javascript: / data:text/html 等危险链接。原实现把内容原样存进 localStorage 并在详情页直接 innerHTML 渲染。 */
+    function sanitizeContent(raw){
+      var BAD = {SCRIPT:1,STYLE:1,IFRAME:1,OBJECT:1,EMBED:1,LINK:1,META:1,BASE:1,FORM:1,INPUT:1,BUTTON:1,TEXTAREA:1,SELECT:1,TEMPLATE:1,NOSCRIPT:1,FRAME:1,FRAMESET:1,APPLET:1,SVG:1,MATH:1};
+      var doc = new DOMParser().parseFromString('<div id="__nbu_sanitize__">' + String(raw||'') + '</div>', 'text/html');
+      var root = doc.getElementById('__nbu_sanitize__');
+      if(!root) return '';
+      var all = root.querySelectorAll('*');
+      for(var i = 0; i < all.length; i++){
+        var el = all[i];
+        if(!el.parentNode) continue;
+        if(BAD[el.tagName]){ el.parentNode.removeChild(el); continue; }
+        var attrs = Array.prototype.slice.call(el.attributes || []);
+        for(var j = 0; j < attrs.length; j++){
+          var a = attrs[j], name = a.name.toLowerCase();
+          var val = String(a.value || '').replace(/[\u0000-\u0020\u00a0]/g, '').toLowerCase();
+          if(name.indexOf('on') === 0 || name === 'srcdoc' || name === 'formaction' || name === 'xlink:href' || name === 'style'){ el.removeAttribute(a.name); continue; }
+          if((name === 'href' || name === 'src' || name === 'action' || name === 'poster') && /^(javascript:|vbscript:|data:text\/html)/.test(val)){ el.removeAttribute(a.name); }
+        }
+      }
+      return root.innerHTML;
+    }
     function titleText(t){
       t = t.replace(/^(#\S+\s*)+/, '').trim();
       t = t.replace(/\s+/g, ' ');
@@ -772,7 +819,9 @@ buildStamp.textContent = '数据更新至 ' + DATA.stats.dateMax + ' · 构建�
       const ROOTS = ['知识（中图法）','那年今日','灵感','知识','收集箱'];
       const nodes = [];
       for(const {time, content} of cards){
-        const text = cleanText(content);
+        /* v2.4：先净化再抽取纯文本，避免脚本 / 事件属性里的文字进入标题和全文检索 */
+        const safeHtml = sanitizeContent(content);
+        const text = cleanText(safeHtml);
         const tags = extractTags(text);
         const cites = [];
         { const cm = content.match(/memo_id=([A-Za-z0-9_-]+)/g) || [];
@@ -788,7 +837,7 @@ buildStamp.textContent = '数据更新至 ' + DATA.stats.dateMax + ' · 构建�
         const old = matchBase(time, text, title);
         const id = old ? old.id : stableHash(time + text.slice(0, 80));
         const catColor = old ? old.catColor : undefined;
-        nodes.push({ id, time, ts: tsOf(time), tags, leaf, root, html: content, text, title, cites, src: 'human', catColor });
+        nodes.push({ id, time, ts: tsOf(time), tags, leaf, root, html: safeHtml, text, title, cites, src: old ? (old.src || 'human') : 'import', catColor });
       }
 
       /* 排序 + 去重（同 id 只留一条） */
@@ -851,6 +900,16 @@ buildStamp.textContent = '数据更新至 ' + DATA.stats.dateMax + ' · 构建�
 
     /* ---- 导入流程 ---- */
     btnImport.addEventListener('click', () => fileImport.click());
+    /* v2.4：恢复内置数据（仅在存在本地导入数据时显示按钮；自定义配色 / 星标保留） */
+    const btnRestore = document.getElementById('btnRestore');
+    if(btnRestore){
+      try{ if(localStorage.getItem('nbu-imported')) btnRestore.classList.remove('hidden'); }catch(e){}
+      btnRestore.addEventListener('click', () => {
+        if(!window.confirm('确定用回页面内置的笔记数据吗？本地导入的笔记会被移除（自定义配色、星标会保留）。')) return;
+        try{ localStorage.removeItem('nbu-imported'); }catch(e){}
+        location.reload();
+      });
+    }
     fileImport.addEventListener('change', () => {
       const f = fileImport.files && fileImport.files[0];
       if(!f) return;
@@ -968,14 +1027,14 @@ if(getEnhanced()){ if(typeof reroot==='function') reroot(); }
   var st=document.createElement('style');
   st.textContent = `
 .nbu-gear{position:fixed;right:12px;top:12px;z-index:50;width:34px;height:34px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:var(--panel,#fff);color:#475569;font-size:17px;cursor:pointer;box-shadow:0 6px 20px rgba(15,23,42,.15);display:flex;align-items:center;justify-content:center;}
-.dark .nbu-gear{background:#0f172a;color:#cbd5e1;}
+[data-theme="dark"] .nbu-gear{background:#0f172a;color:#cbd5e1;}
 .nbu-panel{position:fixed;right:12px;top:52px;z-index:50;width:212px;background:var(--panel,#fff);border:1px solid rgba(148,163,184,.3);border-radius:14px;padding:12px;font-size:13px;box-shadow:0 10px 34px rgba(15,23,42,.22);}
-.dark .nbu-panel{background:#0f172a;}
+[data-theme="dark"] .nbu-panel{background:#0f172a;}
 .nbu-panel h4{margin:0 0 8px;font-size:13px;color:#334155;}
-.dark .nbu-panel h4{color:#e2e8f0;}
+[data-theme="dark"] .nbu-panel h4{color:#e2e8f0;}
 .nbu-row{display:flex;align-items:center;justify-content:space-between;padding:6px 2px;}
 .nbu-row label{color:#475569;cursor:pointer;}
-.dark .nbu-row label{color:#cbd5e1;}
+[data-theme="dark"] .nbu-row label{color:#cbd5e1;}
 `;
   if(document.head) document.head.appendChild(st);
   var gear=document.createElement('button'); gear.className='nbu-gear'; gear.textContent='⚙'; gear.title='图谱分类设置';
@@ -1059,24 +1118,35 @@ if('IntersectionObserver' in window){
 
 /* ================= 搜索 ================= */
 const qEl = document.getElementById('q'), qRes = document.getElementById('qRes'), qCount = document.getElementById('qCount');
-function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+/* v2.4：高亮改在「原始文本」上按整词切分，每段单独转义后再拼 <mark>；
+   旧版先 esc 再拿转义后的文本做正则，查询含 & < > " ' 时永远匹配不上（或匹配到转义实体）。 */
 function snippet(title, q){
   const t = title || '';
-  let i = q ? t.toLowerCase().indexOf(q.toLowerCase()) : -1;
-  let s = i>40 ? '…'+t.slice(i-40, i+120) : t.slice(0,150);
-  s = esc(s);
-  if(q){ const re = new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'); s = s.replace(re, m=>'<mark>'+m+'</mark>'); }
-  return s + (t.length>150 ? '…' : '');
+  const i = q ? t.toLowerCase().indexOf(q.toLowerCase()) : -1;
+  const s = i>40 ? '…'+t.slice(i-40, i+120) : t.slice(0,150);
+  const ql = q ? q.toLowerCase() : '';
+  let out = '', pos = 0;
+  if(ql){
+    const low = s.toLowerCase();
+    let idx;
+    while((idx = low.indexOf(ql, pos)) >= 0){
+      out += esc(s.slice(pos, idx)) + '<mark>' + esc(s.slice(idx, idx + ql.length)) + '</mark>';
+      pos = idx + ql.length;
+    }
+  }
+  out += esc(s.slice(pos));
+  return out + (t.length>150 ? '…' : '');
 }
 function cardHTML(n, q){
   return `<div class="card p-4 flex flex-col gap-2">
     <div class="flex items-center justify-between text-[11px]" style="color:var(--text2)">
-      <span><i class="fa-regular fa-clock"></i> ${n.time.slice(0,16)}</span>
-      <span>${n.deg? '🔗 '+n.deg : '🏝️ 孤岛'}</span>
+      <span><i class="fa-regular fa-clock"></i> ${esc(n.time.slice(0,16))}</span>
+      <span>${n.deg? '🔗 '+esc(n.deg) : '🏝️ 孤岛'}</span>
     </div>
     <div class="text-sm leading-relaxed" style="color:var(--text)">${snippet(n.title,q)}</div>
-    <div class="flex flex-wrap gap-1">${n.tags.slice(0,2).map(t=>`<span class="chip">#${t.split('/').pop()}</span>`).join('')}</div>
-    <div class="mt-auto pt-1"><button class="pill-btn on" onclick="jumpTo('${n.id}')"><i class="fa-solid fa-location-crosshairs"></i> 在宇宙中定位</button></div>
+    <div class="flex flex-wrap gap-1">${n.tags.slice(0,2).map(t=>`<span class="chip">#${esc(t.split('/').pop())}</span>`).join('')}</div>
+    <div class="mt-auto pt-1"><button class="pill-btn on" onclick="jumpTo('${esc(n.id)}')"><i class="fa-solid fa-location-crosshairs"></i> 在宇宙中定位</button></div>
   </div>`;
 }
 let selectedTag = null;
@@ -1087,6 +1157,8 @@ function tagMatch(n){
   }
   return false;
 }
+/* v2.4：搜索结果从「固定只显示前 60 条」改为可继续显示——按查询/标签记忆已显示数量，换了条件自动回到 60 条 */
+let searchShown = 60, searchKey = '';
 function renderSearch(){
   const q = qEl.value.trim();
   let list = DATA.nodes.filter(tagMatch);
@@ -1094,10 +1166,22 @@ function renderSearch(){
     const ql = q.toLowerCase();
     list = list.filter(n=> n.text.toLowerCase().includes(ql) || n.tags.some(t=>t.toLowerCase().includes(ql)));
   }
+  const key = q + '\u0000' + (selectedTag || '');
+  if(key !== searchKey){ searchKey = key; searchShown = 60; }
+  const shown = Math.min(list.length, searchShown);
   const tagSuffix = selectedTag ? ' · 标签: #'+selectedTag : '';
-  qCount.textContent = (q||selectedTag) ? `找到 ${list.length} 条相关笔记！${tagSuffix}` : `共 ${list.length} 条笔记，输入关键词或点左侧标签开始探索吧`;
-  qRes.innerHTML = list.slice(0,60).map(n=>cardHTML(n,q)).join('') ||
-    '<div class="text-sm py-8 text-center col-span-2" style="color:var(--text2)">没有找到诶……换个关键词试试？🌱</div>';
+  const baseCount = (q||selectedTag) ? `找到 ${list.length} 条相关笔记！${tagSuffix}` : `共 ${list.length} 条笔记，输入关键词或点左侧标签开始探索吧`;
+  qCount.textContent = list.length > shown ? baseCount + ` · 已显示 ${shown} 条` : baseCount;
+  let html = list.slice(0, shown).map(n=>cardHTML(n,q)).join('');
+  if(!html){
+    html = '<div class="text-sm py-8 text-center col-span-2" style="color:var(--text2)">没有找到诶……换个关键词试试？🌱</div>';
+  } else if(list.length > shown){
+    const more = Math.min(60, list.length - shown);
+    html += `<div class="col-span-2 text-center pt-2"><button id="qMoreBtn" class="pill-btn on" title="再显示 ${more} 条">显示更多（还剩 ${list.length - shown} 条）</button></div>`;
+  }
+  qRes.innerHTML = html;
+  const moreBtn = document.getElementById('qMoreBtn');
+  if(moreBtn) moreBtn.onclick = ()=>{ searchShown += 60; renderSearch(); };
 }
 qEl.addEventListener('input', renderSearch);
 
@@ -1130,7 +1214,7 @@ function buildTagTree(){
     }
   }
   const host = document.getElementById('tagTree');
-  function esc2(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function esc2(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   function renderNode(node, depth, parentPath){
     const full = parentPath ? parentPath+'/'+node.name : node.name;
     const kids = Object.values(node.children);
@@ -1191,7 +1275,7 @@ function buildTagTree(){
 function renderActiveTags(){
   const host = document.getElementById('activeTags');
   if(!selectedTag){ host.innerHTML=''; return; }
-  host.innerHTML = '<span class="tag-chip" data-tag="'+selectedTag.replace(/"/g,'&quot;')+'">#'+selectedTag+ ' <span class="tag-chip-x">×</span></span>';
+  host.innerHTML = '<span class="tag-chip" data-tag="'+esc(selectedTag)+'">#'+esc(selectedTag)+ ' <span class="tag-chip-x">×</span></span>';
   host.querySelectorAll('.tag-chip').forEach(c=>{
     c.addEventListener('click', ()=>{
       selectedTag = null;
@@ -1213,6 +1297,8 @@ function bindTagRowColor(){
     btn.addEventListener('click', e=>{
       e.stopPropagation();
       const tag = btn.dataset.colortag;
+      /* v2.4：× 的含义是「清除自定义颜色」（旧版和 🎨 一样只会弹调色器，永远清不掉） */
+      if(btn.classList.contains('is-set')){ clearColorOverride(tag); return; }
       const root = tag.split('/')[0];
       const cur = (window.__colorOverride && window.__colorOverride[tag]) || rootBaseColor(root);
       const onPick = (hex)=>{
@@ -1246,10 +1332,10 @@ renderSearch();
 /* ================= 孤岛 ================= */
 document.getElementById('islandGrid').innerHTML = DATA.islands.map(id=>{
   const n = byId[id];
-  return `<div class="card p-4 cursor-pointer transition-transform hover:scale-[1.02]" onclick="jumpTo('${id}')">
-    <div class="text-[11px] mb-1" style="color:var(--text2)">${n.time.slice(0,16)}</div>
+  return `<div class="card p-4 cursor-pointer transition-transform hover:scale-[1.02]" onclick="jumpTo('${esc(id)}')">
+    <div class="text-[11px] mb-1" style="color:var(--text2)">${esc(n.time.slice(0,16))}</div>
     <div class="text-sm leading-relaxed" style="color:var(--text)">${snippet(n.title,'')}</div>
-    <div class="mt-2 flex flex-wrap gap-1">${n.tags.slice(0,2).map(t=>`<span class="chip">#${t.split('/').pop()}</span>`).join('')}</div>
+    <div class="mt-2 flex flex-wrap gap-1">${n.tags.slice(0,2).map(t=>`<span class="chip">#${esc(t.split('/').pop())}</span>`).join('')}</div>
   </div>`;
 }).join('');
 
@@ -1387,7 +1473,8 @@ document.getElementById('islandGrid').innerHTML = DATA.islands.map(id=>{
         const selfHit = search && node.name.toLowerCase().indexOf(search)>=0;
         const subHit  = hasKids && kids.some(k => hasMatchDeep(k, search));
         const hitSearch = !search || selfHit || subHit;
-        const hiddenCls = (!hitSearch || (!expanded && depth>=2)) ? ' hidden' : '';
+        /* v2.4：搜索时命中项直接显示（旧版被「depth>=2 且未展开」折叠掉，深层标签搜不到）；无搜索才按展开状态 */
+        const hiddenCls = search ? (hitSearch ? '' : ' hidden') : (expanded ? '' : ' hidden');
         const twIcon = hasKids ? (expanded ? '▾' : '▸') : '·';
         const twCls = hasKids ? '' : ' stub';
         const checked = set.tags.indexOf(full)>=0 ? ' on' : '';
@@ -1638,6 +1725,10 @@ window.applyFilter = function(t, v){
   document.querySelectorAll('#tagBar button').forEach(b=>{
     b.classList.toggle('on', filter ? (b.dataset.t===filter.t && b.dataset.v===filter.v) : !!b.dataset.all);
   });
+  /* v2.4：图谱分类树行高亮与实际筛选状态保持同步（取消筛选 / 重置 / 从别处切筛选都清掉残留） */
+  document.querySelectorAll('#gtTree .gt-row').forEach(x=>{
+    x.classList.toggle('sel', !!(filter && filter.t==='tag' && x.dataset.tag===filter.v));
+  });
   const sub = nodes.filter(match);
   matchedN = sub.length;
   if(sub.length) fitView(sub);
@@ -1674,7 +1765,14 @@ function buildTagBar(){
   const all = mk('','','✨ 全部'); all.dataset.all = '1'; all.classList.add('on'); bar.appendChild(all);
 }
 buildTagBar();
-window.__rebuildTagBar = buildTagBar;
+/* v2.4：改色 / 清除颜色 / ★ / 主题 / 增强模式后统一刷新所有依赖颜色的界面。
+   旧版在初始化末尾被覆盖成只重建「全部」胶囊，导致左侧搜索树、图谱分类树的色点与状态不刷新。 */
+window.__rebuildTagBar = function(){
+  try{ buildTagBar(); }catch(e){}
+  try{ buildTagTree(); bindTagRowColor(); }catch(e){}
+  try{ buildGraphTagTree(); }catch(e){}
+  try{ refreshColorPanel(); }catch(e){}
+};
 /* ===== v2.8 图谱内左侧分类树面板（彩色圆点 + ★ + 圆点改色 + 行点击聚焦） ===== */
 /* v2.1.3：记录用户手动展开/收起的节点状态，重渲染时恢复（否则改色/点★ 会把它打回默认两级） */
 window.__treeState = window.__treeState || {};
@@ -1701,12 +1799,13 @@ function buildGraphTagTree(){
       }
     });
   });
-  function esc2(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function esc2(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   function colorOf(full){
     if(O[full]) return O[full];
     if(SC[full]) return SC[full];
     var parts=full.split('/');
-    for(var k=parts.length;k>=1;k--){ var pre=parts.slice(0,k).join('/'); if(SC[pre]) return SC[pre]; if(O[pre]) return O[pre]; }
+    /* v2.4：自定义 override 优先于默认二级色——否则中间层节点（如 那年今日/日记/2026）改色后仍显示默认蓝 */
+    for(var k=parts.length;k>=1;k--){ var pre=parts.slice(0,k).join('/'); if(O[pre]) return O[pre]; if(SC[pre]) return SC[pre]; }
     return pal().cat[full.split('/')[0]] || (dark?'#64748B':'#94A3B8');
   }
   function render(node, depth, parentPath){
@@ -1773,7 +1872,6 @@ function buildGraphTagTree(){
     r.addEventListener('click',function(){
       var tag=r.dataset.tag;
       if(window.applyFilter) window.applyFilter('tag', tag);
-      host.querySelectorAll('.gt-row').forEach(function(x){x.classList.toggle('sel',x.dataset.tag===tag);});
     });
   });
 }
@@ -1991,21 +2089,28 @@ dClose.onclick = ()=> selectNode(null);
 function selectNode(n){
   selN = n;
   if(!n){ detail.classList.add('hidden'); return; }
-  dTime.innerHTML = `<i class="fa-regular fa-clock"></i> ${n.time} · ${n.src==='paste'?'📋 粘贴导入':'✍️ 手动记录'} · 被引用 ${n.cited_by} 次`;
-  dTags.innerHTML = n.tags.map(t=>`<span class="chip">#${t}</span>`).join('');
+  dTime.innerHTML = `<i class="fa-regular fa-clock"></i> ${esc(n.time)} · ${n.src==='paste'?'📋 粘贴导入':(n.src==='import'?'📥 flomo 导入':'✍️ 手动记录')} · 被引用 ${n.cited_by} 次`;
+  dTags.innerHTML = n.tags.map(t=>`<span class="chip">#${esc(t)}</span>`).join('');
   dBody.innerHTML = n.html || '<span style="color:var(--text2)">（无正文）</span>';
   const outs = n.cites.filter(id=>byId[id]);
   const ins = DATA.citeEdges.filter(e=>e.t===n.id).map(e=>e.s);
   let h='';
   if(outs.length) h += `<div class="text-xs font-semibold mb-1" style="color:var(--accent)">🔗 这条笔记引用了：</div>` +
-    outs.map(id=>`<button class="pill-btn accent on mr-1 mb-1" onclick="jumpTo('${id}')">${titleOf(byId[id],16)}</button>`).join('');
+    outs.map(id=>`<button class="pill-btn accent on mr-1 mb-1" onclick="jumpTo('${esc(id)}')">${esc(titleOf(byId[id],16))}</button>`).join('');
   if(ins.length) h += `<div class="text-xs font-semibold mt-2 mb-1" style="color:var(--hi)">✨ 被这些笔记引用：</div>` +
-    ins.map(id=>`<button class="pill-btn mr-1 mb-1" onclick="jumpTo('${id}')">${titleOf(byId[id],16)}</button>`).join('');
+    ins.map(id=>`<button class="pill-btn mr-1 mb-1" onclick="jumpTo('${esc(id)}')">${esc(titleOf(byId[id],16))}</button>`).join('');
   dLinks.innerHTML = h || '<div class="text-xs" style="color:var(--text2)">🏝️ 暂时没有引用连接</div>';
   detail.classList.remove('hidden');
 }
 window.jumpTo = function(id){
   const n = byId[id]; if(!n) return;
+  /* v2.4：时间演化停在过去时，时间线之后的节点尚未出现；跳转时把时间轴推到该笔记创建时间（只前进不倒退） */
+  try{
+    if(typeof gxTcut !== 'undefined' && typeof gxT1 !== 'undefined' && n.ts > gxTcut){
+      gxTcut = Math.min(gxT1, n.ts);
+      if(typeof updateGxUI === 'function') updateGxUI();
+    }
+  }catch(e){}
   selectNode(n);
   cam.x=n.x; cam.y=n.y; cam.k=Math.max(cam.k,1.5);
   document.getElementById('graph').scrollIntoView({behavior:'smooth'});
@@ -2353,9 +2458,7 @@ function buildColorPickerDOM(){
   mask.querySelector('#cpOk').onclick = ()=>{ if(CP.cb){ const hex=cpHex().toUpperCase(); CP.cb(hex); } close(); };
   mask.querySelector('#cpCancel').onclick = close;
   mask.addEventListener('click',(e)=>{ if(e.target===mask) close(); });
-  document.addEventListener('keydown',function escClose(e){
-    if(mask.style.display==='flex' && e.key==='Escape'){ close(); document.removeEventListener('keydown',escClose); }
-  });
+  /* v2.4：删掉旧的一次性 Esc 监听（首次关闭就自删，之后再开按 Esc 没反应）；改由文件末尾统一 Esc 处理调用 #cpCancel */
 }
 
 function openColorPicker(initial, onPick){
@@ -2403,7 +2506,11 @@ function applyColorOverride(key, hex){
   try{ if(typeof draw==='function') requestAnimationFrame(draw); }catch(e){}
 }
 function clearColorOverride(key){
-  delete window.__colorOverride[key];
+  var O = window.__colorOverride || (window.__colorOverride = {});
+  delete O[key];
+  /* v2.4：级联改色会写入所有子路径，清除时必须一起删掉，否则祖先的 × 点了颜色也「不还原」 */
+  var prefix = key + '/';
+  Object.keys(O).forEach(function(k){ if(k.indexOf(prefix) === 0) delete O[k]; });
   try{ localStorage.setItem('nbu-colorOverride', JSON.stringify(window.__colorOverride)); }catch(e){}
   refreshColorPanel();
   if(window.__rebuildTagBar) window.__rebuildTagBar();
@@ -3092,6 +3199,29 @@ function injectMapStyle(){
         '<div class="mp-fallback"><div style="font-size:28px">🗺️</div>认知地图在这个浏览器里没能启动……<br>推荐用 Edge / Chrome 打开试试！其它功能不受影响哦</div>');
     }catch(e2){}
   }
+})();
+
+/* v2.4：统一 Esc 关闭最上层浮层（调色器 > 笔记详情 > 移动端导航）。原调色器监听首次关闭就自删、详情完全没有 Esc */
+(function(){
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape' && e.keyCode !== 27) return;
+    try{
+      var cp = document.getElementById('colorPicker');
+      if(cp && cp.style.display === 'flex'){
+        var cancel = cp.querySelector('#cpCancel');
+        if(cancel) cancel.click();
+        return;
+      }
+      var d = document.getElementById('detail');
+      if(d && !d.classList.contains('hidden')){
+        var dc = document.getElementById('dClose');
+        if(dc) dc.click();
+        return;
+      }
+      var mm = document.getElementById('mobileMenu');
+      if(mm && !mm.classList.contains('hidden')) mm.classList.add('hidden');
+    }catch(err){}
+  });
 })();
 
 

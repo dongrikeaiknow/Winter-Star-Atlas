@@ -48,11 +48,6 @@ body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft
 .nav-link.active{color:#fff;background:var(--primary);font-weight:600}
 [data-theme="dark"] .nav-link.active{color:#0F172A}
 .ver-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:2px 8px;border-radius:9999px;background:linear-gradient(120deg,var(--primary),var(--accent));color:#fff;letter-spacing:.4px;line-height:1.4;margin-left:1px;vertical-align:middle;box-shadow:0 2px 6px rgba(59,130,246,.3)}
-/* v2.1.4 更新日志 */
-.changelog-pill{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:3px 12px;border-radius:9999px;background:linear-gradient(120deg,var(--primary),var(--accent));color:#fff;letter-spacing:.4px;line-height:1.5;box-shadow:0 2px 6px rgba(59,130,246,.3)}
-.changelog-list{list-style:none;margin:0;padding:0}
-.changelog-list li{position:relative;padding:2px 0 2px 16px;font-size:.875rem;line-height:1.75;color:var(--text)}
-.changelog-list li::before{content:'';position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 /* v2.2.0 每日回顾 */
 .rv-label{display:flex;flex-direction:column;gap:4px;font-size:.75rem;color:var(--text2)}
 .rv-select{padding:.38rem .65rem;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.8rem;outline:none;cursor:pointer;transition:border-color .2s}
@@ -166,7 +161,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 2px
 <nav aria-label="主导航" class="nav-glass sticky top-0 z-50">
   <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
     <a href="#top" class="flex items-center gap-2 font-extrabold text-base md:text-lg tracking-wide" style="color:var(--text)">
-      <span>☀️</span><span>冬日星图</span><span class="ver-pill">V2.4.2</span>
+      <span>☀️</span><span>冬日星图</span><span class="ver-pill">V2.4.3</span>
     </a>
     <div class="hidden md:flex items-center gap-1" id="navLinks">
       <a class="nav-link" data-sec="hero" href="#top">首页</a>
@@ -175,7 +170,6 @@ mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 2px
       <a class="nav-link" data-sec="map" href="#map">认知地图</a>
       <a class="nav-link" data-sec="search" href="#search">搜索</a>
       <a class="nav-link" data-sec="islands" href="#islands">孤岛</a>
-      <a class="nav-link" data-sec="changelog" href="#changelog">日志</a>
     </div>
     <div class="flex items-center gap-2">
       <button id="themeBtn" class="icon-btn" aria-label="切换深色/浅色模式" title="切换主题">🌓</button>
@@ -190,7 +184,6 @@ mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 2px
       <a class="nav-link" data-sec="map" href="#map">认知地图</a>
       <a class="nav-link" data-sec="search" href="#search">搜索</a>
       <a class="nav-link" data-sec="islands" href="#islands">孤岛</a>
-      <a class="nav-link" data-sec="changelog" href="#changelog">日志</a>
     </div>
   </div>
 </nav>
@@ -449,243 +442,6 @@ mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 2px
     <p class="mt-2 text-sm md:text-base" style="color:var(--text2)">这些笔记还没有和别的笔记连上线。它们大多是生活碎片与灵感小火花——点开看看，说不定能发现新的连接！</p>
   </div>
   <div id="islandGrid" class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 reveal"></div>
-</section>
-
-<!-- ============ 更新日志 ============ -->
-<section id="changelog" class="pt-16 pb-8" data-sec="changelog">
-  <div class="reveal">
-    <h2 class="text-2xl md:text-3xl font-extrabold">更新日志 📝</h2>
-    <p class="mt-2 text-sm md:text-base" style="color:var(--text2)">从第一版开始，每一次迭代都记在这里。</p>
-  </div>
-  <div class="mt-5 flex flex-col gap-4 reveal">
-
-    <!-- V2.4.2 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">V2.4.2</span>
-        <span class="text-xs" style="color:var(--text2)">2026-12-23</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">页面档案与反馈版</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>右下角新增「页面档案」：可查看本页名片、页面 ID、版本、文件指纹与改版日志</li>
-        <li>顶栏新增「反馈」入口，移动端菜单里同样可以写反馈；提交前可检查会带上的文件路径、版本与 SHA-256</li>
-        <li>笔记数据、交互与主题偏好保持不变</li>
-      </ul>
-    </div>
-
-    <!-- V2.4.1 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">V2.4.1</span>
-        <span class="text-xs" style="color:var(--text2)">2026-12-23</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">更名版 · 冬日星图</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>项目正式更名为「冬日星图」，页面标题、导航栏与主视觉同步更新，版本号升至 V2.4.1</li>
-        <li>功能与交互保持不变；笔记数据、配色与本地保存的设置（localStorage）完整保留</li>
-      </ul>
-    </div>
-
-    <!-- v2.4 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">v2.4</span>
-        <span class="text-xs" style="color:var(--text2)">2026-12-22</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">稳定与体验版 · 把「看得见却不好用」的地方补齐</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>修复深色模式下图谱内的分类树、⚙ 设置面板仍是白底的问题（样式选择器与主题属性对齐）</li>
-        <li>修复改色后搜索树、图谱分类树的色点和「已设色」标记不刷新、勾选「应用到全部子标签」后点 × 颜色无法恢复的问题；清除时会连同全部子标签一起还原</li>
-        <li>修复时间演化到某个日期后，从搜索结果 / 引用 / 回顾跳到一条尚未「出生」的笔记时看不到星星的问题：跳转会先把时间轴推到该笔记的日期</li>
-        <li>修复分类树点同一行第二次取消筛选后仍高亮、以及重置后高亮残留的问题</li>
-        <li>修复每日回顾的标签选择器里，搜索三级及更深的标签时命中项被折叠隐藏的问题</li>
-        <li>「搜一搜」不再只显示前 60 条：底部新增「显示更多」按钮，并显示总条数与已显示条数</li>
-        <li>搜索关键词含 &lt; &gt; &amp; 等字符时，标题里的高亮不再失效</li>
-        <li>导入 flomo 导出文件时，正文先经过白名单净化（去掉脚本、事件属性等）再展示</li>
-        <li>Hero 区新增「用回内置数据」按钮：一键清除本地导入数据、回到页面内置的 355 条笔记快照</li>
-        <li>Esc 键可直接关闭笔记详情；颜色选择器的 Esc 不再只能用一次</li>
-      </ul>
-    </div>
-
-    <!-- v1.0 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">v1.0</span>
-        <span class="text-xs" style="color:var(--text2)">2026-07-12</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">第一版 · 笔记宇宙诞生</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>把 flomo 笔记变成一张「宇宙图」：128 篇笔记是星星，真实引用是光（粉色连线），同主题串珠（淡靛细线）</li>
-        <li>拖动 / 滚轮缩放 / 点星星看全文详情</li>
-        <li>搜一搜：关键词 + 标签都能搜，孤岛笔记也纳入</li>
-        <li>深蓝信息层 + 淡粉氛围层配色，浅色 / 深色主题可切换</li>
-      </ul>
-    </div>
-
-    <!-- v2.0 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">v2.0</span>
-        <span class="text-xs" style="color:var(--text2)">2026-08-11 定型</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">大版本 · 会分类、会生长、能摊成地形</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>笔记量从 128 篇涨到 368 篇（近 3 倍），引用链与共现关系更密</li>
-        <li>宇宙图从「环形星团」升级为「分块团簇」：每个根分类占一个扇区，同主题自然聚成一坨一坨</li>
-        <li>新增认知地图：不依赖手动标签，按正文 + 引用自动摊成主题地形，自动识别出 7 座山峰（复盘 / 设计 / 主干 / 灵感 / 领域 / 痛苦 / 考场），支持 2D 等高线 / 3D 山脊 / 时间河流回放</li>
-        <li>新增时间演化播放器：368 篇笔记按真实创建时间逐个「长」出来，可暂停 / 拖滑块 / 调倍速</li>
-        <li>大目录：宇宙图分类树 + 搜索树，按主题折叠展开</li>
-      </ul>
-    </div>
-
-    <!-- v2.0.x 系列 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">v2.0.x</span>
-        <span class="text-xs" style="color:var(--text2)">2026-08-04 ~ 08-11</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">扩展实验版 · 认知地图 + 时间演化打磨</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>v2.6：主分类开关（可切回内容分类）+ 分类图例恢复系统色</li>
-        <li>v2.7：主分类接管颜色——按标签归属给节点上色，一眼看出哪坨在聊什么</li>
-        <li>v2.8：搜索标签树搬进宇宙图 + 二级配色 + ★ 下沉 + 布局嵌套</li>
-        <li>v2.9 ~ v2.11：顶部标签栏精简，删掉冗余的分类图例大面板</li>
-        <li>v2.12 ~ v2.13：认知地图两代方案（12 座山峰 → 簇状群岛 9 座），修布局 bug 调紧岛屿</li>
-        <li>v2.14：宇宙图时间演化（底部时间轴播放器），并刷新到 368 节点数据</li>
-        <li>v2.0 系列正式合并进主管线</li>
-      </ul>
-    </div>
-
-    <!-- v2.1.0 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">v2.1.0</span>
-        <span class="text-xs" style="color:var(--text2)">2026-08-16</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">★ 激活态修复 · 标签筛选修复</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>修复点击分类树 ★ 没有任何视觉反馈：激活态从淡橙升级为蓝底白字高亮</li>
-        <li>修复点「#日记」只能匹配 2 条：标签筛选从精确匹配改为覆盖所有子路径，101 条日记全部命中</li>
-        <li>分类树可折叠成「🏷️ 分类树」pill 小按钮（后按你要求默认展开）</li>
-      </ul>
-    </div>
-
-    <!-- v2.1.1 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">v2.1.1</span>
-        <span class="text-xs" style="color:var(--text2)">2026-08-16</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">详情面板滚动 · 分类树任意层级</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>详情面板整体可滚动：打开引用多的笔记，引用列表能完整滚到底（之前被裁掉）</li>
-        <li>宇宙图分类树支持任意层级展开：点 ▾ 层层展开到 6 级（之前只能到 2 级）</li>
-        <li>三级及以上默认折叠，保持分类树紧凑</li>
-      </ul>
-    </div>
-
-    <!-- v2.1.2 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">v2.1.2</span>
-        <span class="text-xs" style="color:var(--text2)">2026-08-16</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">改色级联 · 图标放大 · Color Picker 重写</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>改色自动级联：改父级标签时子节点自动跟着变（第一次尝试，后因旧数据残留需 v2.1.3 强制开关兜底）</li>
-        <li>分类树 + 搜索树的展开图标放大（10px → 15px，hover 变蓝）</li>
-        <li>重写 Color Picker：40 色预置面板 + 左右布局（新增/当前色块对比）+ HSV 直接编辑 + ESC 关闭</li>
-      </ul>
-    </div>
-
-    <!-- v2.1.3 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">v2.1.3</span>
-        <span class="text-xs" style="color:var(--text2)">2026-08-16</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">强制改色开关 · 展开状态记忆</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>新增「应用到全部子标签」开关（默认勾选）：改父级标签颜色时强制覆盖所有子标签（如改「日记」→ 97 个日期子节点一起变色）</li>
-        <li>宇宙图分类树 + 搜索树都支持展开状态记忆：手动展开的三级+ 层级，改色/点 ★ 后不再缩回</li>
-        <li>搜索树二级标签现在能正常展开（之前按需渲染导致子节点根本没进 DOM）</li>
-      </ul>
-    </div>
-
-    <!-- v2.1.4 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">v2.1.4</span>
-        <span class="text-xs" style="color:var(--text2)">2026-08-16</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">更新日志区块 · 记录每一次迭代</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>新增「更新日志」区块（放在孤岛笔记后面），从第一版到现在的每一次更新都记在这里</li>
-        <li>导航栏标题旁标注当前版本号 v2.1.4</li>
-      </ul>
-    </div>
-
-    <!-- v2.2.0 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">v2.2.0</span>
-        <span class="text-xs" style="color:var(--text2)">2026-08-16</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">每日回顾 · 让过去的自己增援现在的你</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>新增「每日回顾」区块（放在搜索和孤岛之间，导航栏可直达）：像 flomo 每日回顾一样，从笔记宇宙里随机抽几张过去的笔记</li>
-        <li>回顾范围可设置：内容范围（全部 / 包含指定标签 / 排除指定标签）+ 时间范围（全部 / 1 年 / 6 个月 / 3 个月 / 1 个月）+ 每天条数（4 / 8 / 12 / 16 条），设置会记住</li>
-        <li>卡片显示笔记的「年龄」（X 天前 / X 个月前），点卡片直接跳到宇宙图里定位</li>
-        <li>每日打卡：点亮「完成今日回顾」，记录连续回顾天数（🔥 连续 X 天）</li>
-        <li>顺手修掉 v2.1.4 更新日志区块末尾多出的一个 <code>&lt;/section&gt;</code> 标签</li>
-      </ul>
-    </div>
-
-    <!-- v2.2.1 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">v2.2.1</span>
-        <span class="text-xs" style="color:var(--text2)">2026-08-16</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">回顾位置调整 · 标签选择器换树状多选</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>每日回顾从「搜索 ↔ 孤岛」之间移到「宇宙图 ↔ 认知地图」之间，导航顺序同步调整</li>
-        <li>标签输入从自由文本框升级为仿 flomo 的<b>树状多选选择器</b>：「指定标签(N)」面板 + 已选 chips + 可折叠层级 + 圆圈复选 + 搜索过滤，父标签选中自动覆盖所有子路径</li>
-        <li>设置存储从 string（"日记, WorkBuddy"）升级为数组，<b>兼容旧数据自动迁移</b></li>
-      </ul>
-    </div>
-
-    <!-- v2.3.0 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">v2.3.0</span>
-        <span class="text-xs" style="color:var(--text2)">2026-08-16</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">从 flomo 导出 HTML 自动更新 🚀</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>Hero 区新增「🔄 从 flomo 导出更新」：选一个 flomo 导出的 HTML 文件，宇宙图 + 搜索 + 统计 + 孤岛 + 回顾 + 时间演化全部自动重建</li>
-        <li>解析 flomo 导出格式：按 memo 卡片提取时间 / 标签 / 正文 / 引用链，同秒批量日记用内容指纹精确匹配</li>
-        <li><b>引用链 100% 恢复</b>：与内置节点 id 同体系，旧笔记间的引用关系完整保留，新笔记也能连上旧引用</li>
-        <li>更新后的数据保存在浏览器本地，下次打开自动使用；可随时再次导入覆盖</li>
-        <li>认知地图暂不随导入重算（聚类算法在构建端），导入后显示提示卡而非空白</li>
-      </ul>
-    </div>
-
-    <!-- v2.3.1 -->
-    <div class="card p-5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <span class="changelog-pill">v2.3.1</span>
-        <span class="text-xs" style="color:var(--text2)">2026-08-16</span>
-        <span class="text-xs font-semibold" style="color:var(--primary)">认知地图用新数据重新构建 🗺️</span>
-      </div>
-      <ul class="changelog-list mt-3">
-        <li>用最新导出的 355 条笔记重新计算认知地图：TF-IDF + 聚类 + 密度场全量重跑，自动识别出 <b>7 座新山峰</b>（日记 / 元素 / 主干 / 灵感 / 领域 / 痛苦 / 版本）</li>
-        <li>内置数据同步更新为 355 条新版本（含新笔记），引用链 176 条完整保留</li>
-        <li>若浏览器里已有旧版导入数据，会自动把新认知地图按笔记 id 对齐补上——不用重新导入也能看到最新地形</li>
-      </ul>
-    </div>
-
-  </div>
 </section>
 
 </main>
@@ -3284,7 +3040,7 @@ function injectMapStyle(){
   "pageId": "Winter-Star-Atlas:冬日星图/冬日星图.html",
   "kind": "page",
   "title": "冬日星图",
-  "version": "2.4.2",
+  "version": "2.4.3",
   "updated": "2026-12-23",
   "stem": "A",
   "stemName": "奶油云朵",
@@ -3313,30 +3069,185 @@ function injectMapStyle(){
     {
       "id": "islands",
       "name": "孤岛笔记"
-    },
-    {
-      "id": "changelog",
-      "name": "更新日志"
     }
   ],
-  "summary": "冬日星图 · v2.4.2：把 flomo 笔记变成可探索的星图——每条笔记是一颗星，每次引用是一条光，宇宙图、认知地图与孤岛笔记都在这一页。",
+  "summary": "冬日星图 · v2.4.3：把 flomo 笔记变成可探索的星图——每条笔记是一颗星，每次引用是一条光，宇宙图、认知地图与孤岛笔记都在这一页。",
   "changelog": [
     {
-      "version": "2.4.2",
+      "version": "2.4.3",
       "date": "2026-12-23",
-      "title": "加入页面档案与顶栏反馈",
+      "title": "日志归位 · 主界面瘦身",
       "items": [
-        "右下角新增「页面档案」，可看页面名片、文件指纹与改版日志；顶栏主题按钮左侧新增「反馈」，移动端菜单里也有入口。",
-        "反馈会带上文件名、仓库路径、页面 ID、版本与 SHA-256，提交到本仓库 dongrikeaiknow/Winter-Star-Atlas 的 Issues。",
-        "355 条笔记快照、交互与主题偏好保持不变。"
+        "主界面移除「日志」导航项与「更新日志」区块，正文只保留笔记、星图与回顾内容。",
+        "从第一版到现在的全部更新记录完整迁入本页右下角「页面档案 → 改版日志」，以后统一在那里查看。",
+        "笔记数据、星图交互与主题偏好保持不变。"
       ]
     },
     {
-      "version": "2.4.1",
+      "version": "V2.4.2",
       "date": "2026-12-23",
-      "title": "项目正式更名「冬日星图」",
+      "title": "页面档案与反馈版",
       "items": [
-        "页面标题、导航栏与主视觉更新为「冬日星图」，功能、交互、笔记数据与本地设置未改动。"
+        "右下角新增「页面档案」：可查看本页名片、页面 ID、版本、文件指纹与改版日志",
+        "顶栏新增「反馈」入口，移动端菜单里同样可以写反馈；提交前可检查会带上的文件路径、版本与 SHA-256",
+        "笔记数据、交互与主题偏好保持不变",
+        "反馈会带上文件名、仓库路径、页面 ID、版本与 SHA-256，提交到本仓库 dongrikeaiknow/Winter-Star-Atlas 的 Issues。"
+      ]
+    },
+    {
+      "version": "V2.4.1",
+      "date": "2026-12-23",
+      "title": "更名版 · 冬日星图",
+      "items": [
+        "项目正式更名为「冬日星图」，页面标题、导航栏与主视觉同步更新，版本号升至 V2.4.1",
+        "功能与交互保持不变；笔记数据、配色与本地保存的设置（localStorage）完整保留"
+      ]
+    },
+    {
+      "version": "v2.4",
+      "date": "2026-12-22",
+      "title": "稳定与体验版 · 把「看得见却不好用」的地方补齐",
+      "items": [
+        "修复深色模式下图谱内的分类树、⚙ 设置面板仍是白底的问题（样式选择器与主题属性对齐）",
+        "修复改色后搜索树、图谱分类树的色点和「已设色」标记不刷新、勾选「应用到全部子标签」后点 × 颜色无法恢复的问题；清除时会连同全部子标签一起还原",
+        "修复时间演化到某个日期后，从搜索结果 / 引用 / 回顾跳到一条尚未「出生」的笔记时看不到星星的问题：跳转会先把时间轴推到该笔记的日期",
+        "修复分类树点同一行第二次取消筛选后仍高亮、以及重置后高亮残留的问题",
+        "修复每日回顾的标签选择器里，搜索三级及更深的标签时命中项被折叠隐藏的问题",
+        "「搜一搜」不再只显示前 60 条：底部新增「显示更多」按钮，并显示总条数与已显示条数",
+        "搜索关键词含 < > & 等字符时，标题里的高亮不再失效",
+        "导入 flomo 导出文件时，正文先经过白名单净化（去掉脚本、事件属性等）再展示",
+        "Hero 区新增「用回内置数据」按钮：一键清除本地导入数据、回到页面内置的 355 条笔记快照",
+        "Esc 键可直接关闭笔记详情；颜色选择器的 Esc 不再只能用一次"
+      ]
+    },
+    {
+      "version": "v1.0",
+      "date": "2026-07-12",
+      "title": "第一版 · 笔记宇宙诞生",
+      "items": [
+        "把 flomo 笔记变成一张「宇宙图」：128 篇笔记是星星，真实引用是光（粉色连线），同主题串珠（淡靛细线）",
+        "拖动 / 滚轮缩放 / 点星星看全文详情",
+        "搜一搜：关键词 + 标签都能搜，孤岛笔记也纳入",
+        "深蓝信息层 + 淡粉氛围层配色，浅色 / 深色主题可切换"
+      ]
+    },
+    {
+      "version": "v2.0",
+      "date": "2026-08-11 定型",
+      "title": "大版本 · 会分类、会生长、能摊成地形",
+      "items": [
+        "笔记量从 128 篇涨到 368 篇（近 3 倍），引用链与共现关系更密",
+        "宇宙图从「环形星团」升级为「分块团簇」：每个根分类占一个扇区，同主题自然聚成一坨一坨",
+        "新增认知地图：不依赖手动标签，按正文 + 引用自动摊成主题地形，自动识别出 7 座山峰（复盘 / 设计 / 主干 / 灵感 / 领域 / 痛苦 / 考场），支持 2D 等高线 / 3D 山脊 / 时间河流回放",
+        "新增时间演化播放器：368 篇笔记按真实创建时间逐个「长」出来，可暂停 / 拖滑块 / 调倍速",
+        "大目录：宇宙图分类树 + 搜索树，按主题折叠展开"
+      ]
+    },
+    {
+      "version": "v2.0.x",
+      "date": "2026-08-04 ~ 08-11",
+      "title": "扩展实验版 · 认知地图 + 时间演化打磨",
+      "items": [
+        "v2.6：主分类开关（可切回内容分类）+ 分类图例恢复系统色",
+        "v2.7：主分类接管颜色——按标签归属给节点上色，一眼看出哪坨在聊什么",
+        "v2.8：搜索标签树搬进宇宙图 + 二级配色 + ★ 下沉 + 布局嵌套",
+        "v2.9 ~ v2.11：顶部标签栏精简，删掉冗余的分类图例大面板",
+        "v2.12 ~ v2.13：认知地图两代方案（12 座山峰 → 簇状群岛 9 座），修布局 bug 调紧岛屿",
+        "v2.14：宇宙图时间演化（底部时间轴播放器），并刷新到 368 节点数据",
+        "v2.0 系列正式合并进主管线"
+      ]
+    },
+    {
+      "version": "v2.1.0",
+      "date": "2026-08-16",
+      "title": "★ 激活态修复 · 标签筛选修复",
+      "items": [
+        "修复点击分类树 ★ 没有任何视觉反馈：激活态从淡橙升级为蓝底白字高亮",
+        "修复点「#日记」只能匹配 2 条：标签筛选从精确匹配改为覆盖所有子路径，101 条日记全部命中",
+        "分类树可折叠成「🏷️ 分类树」pill 小按钮（后按你要求默认展开）"
+      ]
+    },
+    {
+      "version": "v2.1.1",
+      "date": "2026-08-16",
+      "title": "详情面板滚动 · 分类树任意层级",
+      "items": [
+        "详情面板整体可滚动：打开引用多的笔记，引用列表能完整滚到底（之前被裁掉）",
+        "宇宙图分类树支持任意层级展开：点 ▾ 层层展开到 6 级（之前只能到 2 级）",
+        "三级及以上默认折叠，保持分类树紧凑"
+      ]
+    },
+    {
+      "version": "v2.1.2",
+      "date": "2026-08-16",
+      "title": "改色级联 · 图标放大 · Color Picker 重写",
+      "items": [
+        "改色自动级联：改父级标签时子节点自动跟着变（第一次尝试，后因旧数据残留需 v2.1.3 强制开关兜底）",
+        "分类树 + 搜索树的展开图标放大（10px → 15px，hover 变蓝）",
+        "重写 Color Picker：40 色预置面板 + 左右布局（新增/当前色块对比）+ HSV 直接编辑 + ESC 关闭"
+      ]
+    },
+    {
+      "version": "v2.1.3",
+      "date": "2026-08-16",
+      "title": "强制改色开关 · 展开状态记忆",
+      "items": [
+        "新增「应用到全部子标签」开关（默认勾选）：改父级标签颜色时强制覆盖所有子标签（如改「日记」→ 97 个日期子节点一起变色）",
+        "宇宙图分类树 + 搜索树都支持展开状态记忆：手动展开的三级+ 层级，改色/点 ★ 后不再缩回",
+        "搜索树二级标签现在能正常展开（之前按需渲染导致子节点根本没进 DOM）"
+      ]
+    },
+    {
+      "version": "v2.1.4",
+      "date": "2026-08-16",
+      "title": "更新日志区块 · 记录每一次迭代",
+      "items": [
+        "新增「更新日志」区块（放在孤岛笔记后面），从第一版到现在的每一次更新都记在这里",
+        "导航栏标题旁标注当前版本号 v2.1.4"
+      ]
+    },
+    {
+      "version": "v2.2.0",
+      "date": "2026-08-16",
+      "title": "每日回顾 · 让过去的自己增援现在的你",
+      "items": [
+        "新增「每日回顾」区块（放在搜索和孤岛之间，导航栏可直达）：像 flomo 每日回顾一样，从笔记宇宙里随机抽几张过去的笔记",
+        "回顾范围可设置：内容范围（全部 / 包含指定标签 / 排除指定标签）+ 时间范围（全部 / 1 年 / 6 个月 / 3 个月 / 1 个月）+ 每天条数（4 / 8 / 12 / 16 条），设置会记住",
+        "卡片显示笔记的「年龄」（X 天前 / X 个月前），点卡片直接跳到宇宙图里定位",
+        "每日打卡：点亮「完成今日回顾」，记录连续回顾天数（🔥 连续 X 天）",
+        "顺手修掉 v2.1.4 更新日志区块末尾多出的一个 `<\/section>` 标签"
+      ]
+    },
+    {
+      "version": "v2.2.1",
+      "date": "2026-08-16",
+      "title": "回顾位置调整 · 标签选择器换树状多选",
+      "items": [
+        "每日回顾从「搜索 ↔ 孤岛」之间移到「宇宙图 ↔ 认知地图」之间，导航顺序同步调整",
+        "标签输入从自由文本框升级为仿 flomo 的树状多选选择器：「指定标签(N)」面板 + 已选 chips + 可折叠层级 + 圆圈复选 + 搜索过滤，父标签选中自动覆盖所有子路径",
+        "设置存储从 string（\"日记, WorkBuddy\"）升级为数组，兼容旧数据自动迁移"
+      ]
+    },
+    {
+      "version": "v2.3.0",
+      "date": "2026-08-16",
+      "title": "从 flomo 导出 HTML 自动更新 🚀",
+      "items": [
+        "Hero 区新增「🔄 从 flomo 导出更新」：选一个 flomo 导出的 HTML 文件，宇宙图 + 搜索 + 统计 + 孤岛 + 回顾 + 时间演化全部自动重建",
+        "解析 flomo 导出格式：按 memo 卡片提取时间 / 标签 / 正文 / 引用链，同秒批量日记用内容指纹精确匹配",
+        "引用链 100% 恢复：与内置节点 id 同体系，旧笔记间的引用关系完整保留，新笔记也能连上旧引用",
+        "更新后的数据保存在浏览器本地，下次打开自动使用；可随时再次导入覆盖",
+        "认知地图暂不随导入重算（聚类算法在构建端），导入后显示提示卡而非空白"
+      ]
+    },
+    {
+      "version": "v2.3.1",
+      "date": "2026-08-16",
+      "title": "认知地图用新数据重新构建 🗺️",
+      "items": [
+        "用最新导出的 355 条笔记重新计算认知地图：TF-IDF + 聚类 + 密度场全量重跑，自动识别出 7 座新山峰（日记 / 元素 / 主干 / 灵感 / 领域 / 痛苦 / 版本）",
+        "内置数据同步更新为 355 条新版本（含新笔记），引用链 176 条完整保留",
+        "若浏览器里已有旧版导入数据，会自动把新认知地图按笔记 id 对齐补上——不用重新导入也能看到最新地形"
       ]
     }
   ],
@@ -3346,10 +3257,10 @@ function injectMapStyle(){
     "repo": "dongrikeaiknow/Winter-Star-Atlas",
     "path": "冬日星图/冬日星图.html",
     "commit": null,
-    "sha256": "007f0d5fbff2805619486b3656ab7fcf0e5fa8e93e514a183747fb9d21639c15"
+    "sha256": "d914d914a9cc83fde2a323b32bb19ea959e8d8891113825162df3117497585a1"
   },
   "page": {
-    "sha256": "08490d3b3a4e301e20284946b7e468b544899f26419fd3b801141a1ffe80c466"
+    "sha256": "031b75609dbebd2ff8d5b142052c80d160e1bd6e1f78c6a0a54afb88a6c5e96f"
   },
   "feedback": {
     "repo": "dongrikeaiknow/Winter-Star-Atlas",

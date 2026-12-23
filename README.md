@@ -6,6 +6,8 @@
 
 直接用浏览器打开 [冬日星图.html](冬日星图/冬日星图.html)（单文件网页，无需联网、无需构建）。
 
+在线打开：<https://dongrikeaiknow.github.io/Winter-Star-Atlas/>（根目录 `index.html` 会跳转到冬日星图）。
+
 ## 文件
 
 - [冬日星图.html](冬日星图/冬日星图.html) — 主页面（V2.4.2，内置 355 条笔记快照）

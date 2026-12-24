@@ -20,16 +20,18 @@
 
 四个入口共享英文文件名与目录命名，但**页面显示文字、文章正文都保持中文**；历史更新日志、维护手册的标题与内容也保留原样。
 
+自 V2.7.0 起，总首页是三个功能的统一入口；星图、读书笔记、手记各自是独立页面。三个功能页的顶栏不再放站点品牌和四页总导航，只保留「返回首页」、反馈与主题开关，避免和页面自己的目录叠在一起。
+
 ## 文件
 
 - [index.html](./index.html) — 站点首页
 - [assets/site.css](./assets/site.css) — 全站共用的基础样式：首页、星图、读书笔记、手记的暖纸配色、页头与页脚
 - [assets/page-kit.css](./assets/page-kit.css) — 全站页面套件的样式：右下角页面档案入口、档案弹层与反馈表单
 - [assets/page-kit.js](./assets/page-kit.js) — 全站页面套件：读取页面的 `page-meta`，生成右下角「页面档案」入口、更新日志弹层与 GitHub Issue 反馈草稿
-- [assets/site.js](./assets/site.js) — 主题切换与移动端导航；主题变化会通知星图画布同步换色
+- [assets/site.js](./assets/site.js) — 主题切换与总首页的移动端导航；主题变化会通知星图画布同步换色
 - [assets/theme.js](./assets/theme.js) — 首屏前应用主题，沿用 `nbu-theme`，避免闪白
 - [assets/atlas.css](./assets/atlas.css) — 星图页专属的新外观与响应式规则，把星图接到全站暖纸风格上
-- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图主页面（V2.6.1，内置 355 条笔记快照）
+- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图独立页面（V2.7.0，内置 355 条笔记快照）
 - [Winter-Star-Atlas/changelog.md](./Winter-Star-Atlas/changelog.md) — 版本更新记录（历史文档）
 - [Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md) — 项目维护交接手册（历史文档）
 - [reading-notes/index.html](./reading-notes/index.html) — 读书笔记页
@@ -48,6 +50,8 @@
 ## 页面档案与反馈
 
 四个页面共用同一套页面套件：顶栏都有「反馈」入口，右下角都有固定的「页面档案」按钮。点「页面档案」默认打开更新日志，弹层分为「更新日志」和「反馈」两部分，还可以查看本页名片、文件路径、版本与更新记录。
+
+V2.7.0 之后，星图、读书笔记、手记的独立页眉只占一行：左边是「返回首页」，右边是反馈与主题开关（星图还保留分类设置）。星图页内自己的目录下滑时会贴到窗口顶部，原来的总导航页眉不再固定在顶部，所以页面上不会同时叠着两条目录。总首页本身仍保留完整导航，作为三个房间的入口。
 
 写好的反馈会提交到本仓库的 Issues，并自动带上页面 ID、版本、文件路径与当前地址，方便定位是哪个页面。更新日志不再单独设页内栏目，也不占导航项：总首页、读书笔记、手记和星图各自的日志，都收在本页右下角的「页面档案」里；位置与交互对齐 `HTML-template` 的页面模块，日志内容仍各记各的。
 

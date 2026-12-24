@@ -9,6 +9,7 @@
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/page-kit.css">
+<link rel="stylesheet" href="../assets/library.css">
 </head>
 <body class="inner-page page-reading">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -35,14 +36,14 @@
   <section class="page-hero" aria-labelledby="page-title">
     <p class="eyebrow"><span class="eyebrow-line"></span> READING NOTES · 读书成果</p>
     <h1 class="page-title" id="page-title">读书<em>笔记</em></h1>
-    <p class="page-lede">有些书读完就过去了，有些句子会留下来，改变一点看事情的方式。这里收着读过的书，以及它们留下的痕迹。</p>
+    <p class="page-lede">有些书读完就过去了，有些句子会留下来，改变一点看事情的方式。这里收着读过的书，以及它们留下的痕迹；每本书都有摘要、原文与可视化助读。</p>
   </section>
 
-  <section class="book-shelf" aria-labelledby="shelf-heading">
+  <section class="book-shelf" id="bookshelf" aria-labelledby="shelf-heading">
     <h2 class="section-label" id="shelf-heading">
       <span class="eyebrow-line"></span>
-      书架上的第一本
-      <span class="mono">/ NOW READING</span>
+      已经收下的笔记
+      <span class="mono">/ ON THE SHELF</span>
     </h2>
 
     <article class="book-card" aria-labelledby="book-title">
@@ -53,15 +54,19 @@
       <div class="book-body">
         <div class="book-meta">
           <span>G791-BK01 / 读书笔记</span>
-          <span class="status-pill">整理中</span>
+          <span class="status-pill">已收录</span>
         </div>
         <h2 id="book-title">笔记的方法</h2>
         <p class="book-line">开始阅读 · 2026.07.06</p>
-        <p class="book-desc">这本书的详细笔记正在整理中，之后会按书里的脉络，慢慢补到这里。</p>
+        <p class="book-desc">从应用、记录、收集到心法，把「怎样记笔记」拆成一套可以照着做的工作流：用自己的话记录，用标签慢慢分类，再通过回顾持续刺激，让笔记在未来的某一天真正帮到你。</p>
         <div class="book-tags" aria-label="书目信息">
           <span>G791</span>
           <span>学习方法</span>
           <span>读书成果</span>
+        </div>
+        <div class="entry-actions" aria-label="两种阅读方式">
+          <a class="action-pill action-pill--primary" href="./articles/notes-method.html">读原文 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="action-pill" href="./articles/notes-method.visual.html">可视化阅读 <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
@@ -84,9 +89,9 @@
 {
   "pageId": "winter-star-atlas:reading-notes",
   "title": "读书笔记 · 冬日星图",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "updated": "2026-12-24",
-  "summary": "读书笔记自己的房间：读过的书，以及它们留下的痕迹。这里是独立页面，只记录读书成果。",
+  "summary": "读书笔记自己的房间：收着读过的书与读书成果。每本书提供摘要、原文与可视化助读两个入口；原文是完整底稿。",
   "file": { "path": "reading-notes/index.html", "repo": "dongrikeaiknow/Winter-Star-Atlas" },
   "feedback": { "repo": "dongrikeaiknow/Winter-Star-Atlas" },
   "sections": [
@@ -94,6 +99,16 @@
     { "id": "bookshelf", "name": "书架" }
   ],
   "changelog": [
+    {
+      "version": "0.4.0",
+      "date": "2026-12-24",
+      "title": "《笔记的方法》原文与可视化助读上线",
+      "items": [
+        "把飞书读书笔记原文完整搬入独立页面，保留原稿正文与多级标题，加上统一页首、侧边目录与阅读外框。",
+        "新增「四站笔记工坊」可视化助读页，提炼记录建议、标签分类、收集加减法与回顾三问；原文与助读可直接互相切换。",
+        "书架卡片只保留摘要和「读原文」「可视化阅读」两个入口，后续内容仍以原文为唯一底稿更新。"
+      ]
+    },
     {
       "version": "0.3.0",
       "date": "2026-12-24",

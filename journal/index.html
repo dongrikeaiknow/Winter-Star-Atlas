@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>手记 · 冬日星图</title>
-<meta name="description" content="冬日星图的手记：关于感想、计划和重要日子的记录。">
+<meta name="description" content="冬日星图的手记：关于感想、计划和重要日子的记录。每封信都有摘要、原文与可视化助读。">
 <meta name="theme-color" content="#f4f1ea">
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/page-kit.css">
+<link rel="stylesheet" href="../assets/library.css">
 </head>
 <body class="inner-page page-journal">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -38,21 +39,25 @@
     <p class="page-lede">不是每件事都要成为文章。有些只是当下的想法、还没成形的计划，或者一个不想忘记的日子。把它们放在这里，慢慢说清。</p>
   </section>
 
-  <section class="letter-wall" aria-labelledby="letter-heading">
+  <section class="letter-wall" id="letters" aria-labelledby="letter-heading">
     <h2 class="section-label" id="letter-heading">
       <span class="eyebrow-line"></span>
       第一封
-      <span class="mono">/ LETTER 01 · 即将收录</span>
+      <span class="mono">/ LETTER 01 · 已收录</span>
     </h2>
 
     <article class="letter-card" aria-labelledby="letter-title">
       <div class="letter-card__body">
         <div class="letter-card__meta">
           <span>TO · 十岁</span>
-          <span>一封信 · 整理中</span>
+          <span>2026.04.22 · 一封信</span>
         </div>
         <h2 id="letter-title">给10岁的一封信</h2>
-        <p>一封写给十岁的信。正文还没到这里，先留一个位置，等它慢慢展开。</p>
+        <p>二十岁的自己回头写给十岁的自己：世界、幸福、经济、朋友、职业与意义都在变化，但有些东西值得留下来——好奇、梦想、真实的感受，以及慢慢长大的勇气。</p>
+        <div class="entry-actions" aria-label="两种阅读方式">
+          <a class="action-pill action-pill--primary" href="./articles/letter-to-ten.html">读原文 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="action-pill" href="./articles/letter-to-ten.visual.html">可视化阅读 <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
       </div>
       <div class="letter-seal" aria-hidden="true">
         <div>十岁<small>LETTER · 01</small></div>
@@ -77,9 +82,9 @@
 {
   "pageId": "winter-star-atlas:journal",
   "title": "手记 · 冬日星图",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "updated": "2026-12-24",
-  "summary": "手记自己的房间：关于感想、计划和重要日子的记录。这里是独立页面，只记录手记的进展。",
+  "summary": "手记自己的房间：关于感想、计划和重要日子的记录。《给10岁的一封信》已收录原文与可视化助读，卡片保留摘要和两种阅读入口。",
   "file": { "path": "journal/index.html", "repo": "dongrikeaiknow/Winter-Star-Atlas" },
   "feedback": { "repo": "dongrikeaiknow/Winter-Star-Atlas" },
   "sections": [
@@ -87,6 +92,16 @@
     { "id": "letters", "name": "第一封" }
   ],
   "changelog": [
+    {
+      "version": "0.4.0",
+      "date": "2026-12-24",
+      "title": "第一封信，摆上了书架",
+      "items": [
+        "《给10岁的一封信》的飞书原文完整收入独立页面，保留原有段落，加上统一页首与阅读外框。",
+        "新增可视化助读页：从十岁到二十岁的成长、变化、不变的东西与生日提醒，原文与助读可直接互相切换。",
+        "手记首页的卡片只留下摘要和「读原文」「可视化阅读」两个入口。"
+      ]
+    },
     {
       "version": "0.3.0",
       "date": "2026-12-24",

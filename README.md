@@ -45,7 +45,7 @@
 - [assets/library.css](./assets/library.css) — 原文页、可视化助读、输出成果列表与临时目录的专属样式，沿用全站配色变量
 - [assets/library.js](./assets/library.js) — 原文页的侧边目录高亮与移动端目录开关
 - [assets/outline.js](./assets/outline.js) — 临时目录页的搜索、层级展开与节点计数
-- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图独立页面（V2.7.0，内置 355 条笔记快照）
+- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图入口薄壳（V2.9.0，约 71 KB）；应用逻辑与 355 条笔记索引在 [assets/atlas-app.js](./assets/atlas-app.js)，完整正文在首屏后由 [assets/atlas-notes.js](./assets/atlas-notes.js) 按需载入
 - [Winter-Star-Atlas/changelog.md](./Winter-Star-Atlas/changelog.md) — 版本更新记录（历史文档）
 - [Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md) — 项目维护交接手册（历史文档）
 - [reading-notes/index.html](./reading-notes/index.html) — 读书笔记页
@@ -75,7 +75,37 @@ V2.7.0 之后，各独立功能页的页眉只占一行：左边是「返回首�
 
 自 V2.6.0 起，各页面的暖纸配色、宋体标题、细线标签与圆角卡片保持一致；V2.8.0 的原文页、可视化助读与目录页也沿用同一套视觉。星图的宇宙图、每日回顾、认知地图、搜索与孤岛笔记功能保留，并补齐了手机端与夜间模式。
 
-## 性能说明（V2.4.4）
+## 性能说明
+
+### V2.9.0：拆分数据与按需绘制
+
+issue #3 的进一步处理。之前虽然去掉了外链，但每次打开星图仍要一次性下载并解析整个 2.44 MB 的 HTML，里面 2.23 MB 都是 355 条笔记的全文；同时力导向图、认知地图和绘制循环会在后台持续重画，旧内容占用了首屏的解析与主线程时间。
+
+现在的结构：
+
+- **入口薄壳**：`Winter-Star-Atlas/Winter-Star-Atlas.html` 只保留页面骨架、样式引用与元数据，约 71 KB（gzip 约 22 KB）。
+- **索引与交互外置**：`assets/atlas-app.js`（约 296 KB，gzip 约 116 KB）装索引、短摘要和全部星图逻辑，使用 `defer` 加载；首屏不必解析 2.2 MB 的正文。
+- **正文按需载入**：`assets/atlas-notes.js`（约 385 KB，gzip 约 270 KB）在首屏之后单独载入。在此之前，搜索先用摘要，点开长笔记先显示一句「原文载入中」，载入后自动补上；355 条正文都已打包在本地，离线打开也不会丢内容。
+- **按需绘制**：`draw()` 不再自己排队空转，力导向图在拖拽、点击、缩放后唤醒，稳定即停；时间轴暂停、认知地图空闲时同样停止 rAF。图谱初始坐标已预置，不再在启动时跑多轮预热计算。
+- 各项功能与数据保持：宇宙图、每日回顾、认知地图、搜索、孤岛笔记、主题切换、分类配色、页面档案、反馈和 flomo 导入都在；导入到本地的数据仍优先于内置快照。355 条正文与标题已逐条比对，无丢失。
+
+首次传输的压缩体积从约 460 KB 降到约 160 KB（约为原来的三分之一），全文另在首屏后载入；总流量最终仍会包含 270 KB 的正文包。这说明它主要省的是**首屏加载、解析和主线程时间**，不是把正文变没了。
+
+本机无头 Edge 对比（同一台机器、同一套无头参数、每次新开临时用户资料且禁用缓存、正式测量前先丢弃一次预热、CPU 1× / 4× 各 5 轮并交替测试前后版本；通过 `file://` 打开，因此**不含 GitHub Pages 的网络传输耗时**）：
+
+| 指标（中位数） | 1× 改前 | 1× 改后 | 4× 改前 | 4× 改后 |
+| --- | ---: | ---: | ---: | ---: |
+| DOMContentLoaded | 456 ms | 124 ms（3.68×） | 2203 ms | 646 ms（3.41×） |
+| load 事件 | 457 ms | 153 ms（2.99×） | 2208 ms | 785 ms（2.81×） |
+| 首次内容绘制（FCP） | 96 ms | 88 ms（1.09×） | 380 ms | 304 ms（1.25×） |
+| 从导航到 load 的长任务总时长 | 323 ms | 76 ms（4.25×） | 1875 ms | 528 ms（3.55×） |
+| 全部长任务总时长 | 323 ms | 76 ms（4.25×） | 2663 ms | 784 ms（3.40×） |
+
+结论要说清楚：**这是一轮约 3–4 倍的真实提速，不是 50–100 倍。** 静态页的 FCP 原本就由很短的首屏 HTML 决定，网络延迟和浏览器启动占了大头；剩余时间主要花在解析约 296 KB 的应用脚本和创建约 4,800 个 DOM 节点上。要把 CPU 侧再提高一个量级，需要继续把下方模块拆成按视口懒初始化并重写 DOM 生成，收益会递减、交互回归风险更高。国内访问还受 GitHub Pages 线路影响，前端拆分不能替代网络线路本身的优化。
+
+以后从外部重灌全量快照时，要保持 `assets/atlas-app.js` 顶部的 `window.__ATLAS_INDEX__` 索引和 `assets/atlas-notes.js` 的 `window.__ATLAS_CONTENT__` 正文包同步；只改笔记文字时，改 `assets/atlas-notes.js` 对应的 `id` 条目即可，不要只删正文包里的条目，否则该条笔记会只剩摘要。页面内「从 flomo 导出更新」走的是本地 `localStorage` 数据，不受这套打包方式影响。
+
+### V2.4.4：去外链
 
 针对 issue #3「有的时候加载不快」，星图页面去掉了运行时的外链依赖：
 
@@ -96,7 +126,7 @@ V2.7.0 之后，各独立功能页的页眉只占一行：左边是「返回首�
 
 ### 以后改样式怎么重新生成
 
-页面打开不需要构建。V2.6.0 重新排版了星图页面：暖纸底色、页头页脚、字体与卡片外观由 `assets/site.css` 和 `assets/atlas.css` 控制，旧版 Tailwind 编译样式不再作为星图主样式；图谱、搜索、页内交互仍由页面内嵌脚本驱动。新增页面结构或改样式时直接改这几个手写 CSS 即可。页面内仍保留少量旧版工具 class 与图标规则，新增图标可在页面的 `atl-icons` 段按相同 mask 规则追加。
+页面打开不需要构建。V2.6.0 重新排版了星图页面：暖纸底色、页头页脚、字体与卡片外观由 `assets/site.css` 和 `assets/atlas.css` 控制，旧版 Tailwind 编译样式不再作为星图主样式；图谱、搜索、页内交互由 `assets/atlas-app.js` 驱动（V2.9.0 起从 HTML 内联脚本拆出）。新增页面结构或改样式时直接改这几个手写 CSS 即可。页面内仍保留少量旧版工具 class 与图标规则，新增图标可在页面的 `atl-icons` 段按相同 mask 规则追加。
 
 全站通用样式与星图专属样式分开维护：`assets/site.css` 管四页共同的基础样式，`assets/atlas.css` 只管星图页的布局与组件，`assets/page-kit.css` 管档案弹层与日志。
 

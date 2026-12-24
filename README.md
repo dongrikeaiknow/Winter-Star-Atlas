@@ -24,12 +24,12 @@
 
 - [index.html](./index.html) — 站点首页
 - [assets/site.css](./assets/site.css) — 全站共用的基础样式：首页、星图、读书笔记、手记的暖纸配色、页头与页脚
-- [assets/page-kit.css](./assets/page-kit.css) — 全站页面套件的样式：页面档案弹层、反馈表单、页脚操作与页内更新日志
-- [assets/page-kit.js](./assets/page-kit.js) — 全站页面套件：读取页面的 `page-meta`，生成页面档案、更新日志与 GitHub Issue 反馈草稿
+- [assets/page-kit.css](./assets/page-kit.css) — 全站页面套件的样式：右下角页面档案入口、档案弹层与反馈表单
+- [assets/page-kit.js](./assets/page-kit.js) — 全站页面套件：读取页面的 `page-meta`，生成右下角「页面档案」入口、更新日志弹层与 GitHub Issue 反馈草稿
 - [assets/site.js](./assets/site.js) — 主题切换与移动端导航；主题变化会通知星图画布同步换色
 - [assets/theme.js](./assets/theme.js) — 首屏前应用主题，沿用 `nbu-theme`，避免闪白
 - [assets/atlas.css](./assets/atlas.css) — 星图页专属的新外观与响应式规则，把星图接到全站暖纸风格上
-- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图主页面（V2.6.0，内置 355 条笔记快照）
+- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图主页面（V2.6.1，内置 355 条笔记快照）
 - [Winter-Star-Atlas/changelog.md](./Winter-Star-Atlas/changelog.md) — 版本更新记录（历史文档）
 - [Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md) — 项目维护交接手册（历史文档）
 - [reading-notes/index.html](./reading-notes/index.html) — 读书笔记页
@@ -41,15 +41,15 @@
 
 - 读书笔记：在 [reading-notes/index.html](./reading-notes/index.html) 里继续添加 `.book-card` 书目块；有正文后再把整理好的笔记放进来。
 - 手记：在 [journal/index.html](./journal/index.html) 里继续添加 `.letter-card` 手记卡片；《给10岁的一封信》目前只是占位卡，收到正文后再替换。
-- 每个页面都内嵌一份 `<script type="application/json" id="page-meta">` 名片；星图页的「本页更新」入口在概览卡片底部，其余三页的入口在页脚。修改页面后，在该页 `changelog` 数组的最前面追加一条 `{ version, date, title, items }`，并更新同处的 `version` 与 `updated` 即可；不需要改页面正文里的其他内容。
-- 四份日志彼此独立：总首页记全站级改动，读书笔记只记读书页，手记只记手记页，星图保留自己从第一版起的完整更新史。页内可见的日志、档案弹层里的日志都读取同一份 `page-meta`，不会出现两处对不上。
+- 每个页面都内嵌一份 `<script type="application/json" id="page-meta">` 名片；日志不再单列页内栏目，统一从页面右下角固定的「页面档案」入口打开。修改页面后，在该页 `changelog` 数组的最前面追加一条 `{ version, date, title, items }`，并更新同处的 `version` 与 `updated` 即可；不需要改页面正文里的其他内容。
+- 四份日志彼此独立：总首页记全站级改动，读书笔记只记读书页，手记只记手记页，星图保留自己从第一版起的完整更新史。右下角「页面档案」里的日志读取各页自己的 `page-meta`，不会混在一起。
 - 首页入口与三个页面都使用相对路径，直接打开本地文件或在 GitHub Pages 上访问都能工作。
 
 ## 页面档案与反馈
 
-四个页面共用同一套页面套件：顶栏主题按钮旁都有「反馈」入口；首页、读书笔记、手记的页脚各有「本页更新」和「提一句反馈」，星图页则在概览卡片底部有「本页更新」。弹层分为「更新日志」和「反馈」两部分，页面档案里可以查看本页名片、文件路径、版本与更新记录。
+四个页面共用同一套页面套件：顶栏都有「反馈」入口，右下角都有固定的「页面档案」按钮。点「页面档案」默认打开更新日志，弹层分为「更新日志」和「反馈」两部分，还可以查看本页名片、文件路径、版本与更新记录。
 
-写好的反馈会提交到本仓库的 Issues，并自动带上页面 ID、版本、文件路径与当前地址，方便定位是哪个页面。更新日志不再额外占用独立的导航项：读书笔记、手记和总首页在页脚上方显示本页的紧凑日志，星图的完整更新史仍在「本页更新」弹层里。
+写好的反馈会提交到本仓库的 Issues，并自动带上页面 ID、版本、文件路径与当前地址，方便定位是哪个页面。更新日志不再单独设页内栏目，也不占导航项：总首页、读书笔记、手记和星图各自的日志，都收在本页右下角的「页面档案」里；位置与交互对齐 `HTML-template` 的页面模块，日志内容仍各记各的。
 
 自 V2.6.0 起，四个页面的暖纸配色、宋体标题、细线标签与圆角卡片保持一致；星图的宇宙图、每日回顾、认知地图、搜索与孤岛笔记功能保留，并补齐了手机端与夜间模式。
 

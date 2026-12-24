@@ -8,7 +8,7 @@
 
   var FALLBACK_REPO = 'dongrikeaiknow/Winter-Star-Atlas';
   var TYPES = ['没看懂', '有错', '想加内容', '风格建议', '其他'];
-  var state = { overlay: null, dialog: null, tab: 'log', prevFocus: null };
+  var state = { overlay: null, dialog: null, tab: 'log', prevFocus: null, launcher: null };
 
   function h(tag, cls, text) {
     var node = document.createElement(tag);
@@ -60,7 +60,8 @@
       feedback: 'M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z',
       arrow: 'M5 12h14M13 6l6 6-6 6',
       copy: 'M9 9h11v11H9zM4 4h11v3M4 4v11h3',
-      close: 'M6 6l12 12M18 6 6 18'
+      close: 'M6 6l12 12M18 6 6 18',
+      dossier: 'M7 3.5h7l4 4V20H7zM14 3.5V8h4M9.5 12.5h6M9.5 16h4'
     };
     var svg = document.createElementNS(svgNS, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
@@ -106,22 +107,6 @@
     container.appendChild(list);
   }
 
-  function renderInlineLogs() {
-    var hosts = document.querySelectorAll('[data-pk-inline-log]');
-    Array.prototype.forEach.call(hosts, function (host) {
-      var limit = parseInt(host.getAttribute('data-pk-inline-limit') || '0', 10);
-      if (limit > 0) {
-        var all = meta.changelog || [];
-        var preview = h('div', 'pk-log-list');
-        all.slice(0, limit).forEach(function (entry) { preview.appendChild(entryNode(entry)); });
-        host.innerHTML = '';
-        host.appendChild(preview);
-        return;
-      }
-      fillLog(host, '');
-    });
-  }
-
   function fillDossier(dl) {
     dl.innerHTML = '';
     var file = meta.file || {};
@@ -162,6 +147,7 @@
     overlay.hidden = true;
 
     var dialog = h('section', 'pk-dialog');
+    dialog.id = 'pk-dialog';
     dialog.setAttribute('role', 'dialog');
     dialog.setAttribute('aria-modal', 'true');
     dialog.setAttribute('aria-labelledby', 'pk-dialog-title');
@@ -451,6 +437,7 @@
     state.prevFocus = document.activeElement;
     state.overlay.hidden = false;
     document.body.classList.add('pk-modal-open');
+    if (state.launcher) state.launcher.setAttribute('aria-expanded', 'true');
     setTab(tab || 'log');
     window.setTimeout(function () {
       if (state.dialog) {
@@ -463,6 +450,7 @@
     if (!state.overlay || state.overlay.hidden) return;
     state.overlay.hidden = true;
     document.body.classList.remove('pk-modal-open');
+    if (state.launcher) state.launcher.setAttribute('aria-expanded', 'false');
     if (state.prevFocus && state.prevFocus.focus) {
       try { state.prevFocus.focus({ preventScroll: true }); } catch (e) { state.prevFocus.focus(); }
     }
@@ -513,8 +501,23 @@
     }
   });
 
+  function mountLauncher() {
+    if (state.launcher) return;
+    var btn = h('button', 'pk-launch');
+    btn.type = 'button';
+    btn.setAttribute('data-pk-open', 'log');
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-controls', 'pk-dialog');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.title = '页面档案：改版日志与页面信息';
+    btn.appendChild(icon('dossier'));
+    btn.appendChild(h('span', null, '页面档案'));
+    document.body.appendChild(btn);
+    state.launcher = btn;
+  }
+
   function init() {
-    renderInlineLogs();
+    mountLauncher();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

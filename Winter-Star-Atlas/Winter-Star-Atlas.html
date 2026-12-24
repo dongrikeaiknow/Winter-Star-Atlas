@@ -175,7 +175,7 @@ i.fa-solid,i.fa-regular{display:inline-block;width:1em;height:1em;font-style:nor
         <span class="brand-name">冬日星图</span>
         <span class="brand-slug">Winter Star Atlas</span>
       </span>
-      <span class="ver-pill">v2.6.0</span>
+      <span class="ver-pill">v2.6.1</span>
     </a>
     <nav class="site-nav" id="site-menu" aria-label="主导航">
       <a href="../index.html">首页</a>
@@ -242,7 +242,6 @@ i.fa-solid,i.fa-regular{display:inline-block;width:1em;height:1em;font-style:nor
       <p class="atlas-panel__stamp" id="buildStamp"></p>
       <div class="atlas-panel__foot">
         <span>把零散的日子，慢慢收好。</span>
-        <button class="atlas-textlink" type="button" data-pk-open="log">本页更新 <span aria-hidden="true">↗</span></button>
       </div>
     </aside>
   </section>
@@ -485,10 +484,6 @@ i.fa-solid,i.fa-regular{display:inline-block;width:1em;height:1em;font-style:nor
     <div class="site-footer__lead">
       <span class="site-footer__motto">所有知识都可以连在一起，慢慢长成自己的星空。</span>
       <span>© 2026 冬日星图 · Winter Star Atlas</span>
-    </div>
-    <div class="site-footer__actions">
-      <button class="pk-action" type="button" data-pk-open="log">本页更新</button>
-      <button class="pk-action" type="button" data-pk-open="feedback">提一句反馈</button>
     </div>
   </div>
   <p class="site-footer__fineprint">数据来自 flomo · 由夏日可爱制作 · 星图只是换了一身纸色，思考都还在原来的位置。</p>
@@ -3091,9 +3086,9 @@ function injectMapStyle(){
   "schema": 1,
   "pageId": "winter-star-atlas:atlas",
   "title": "冬日星图 · 星图",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "updated": "2026-12-24",
-  "summary": "把 flomo 笔记画成可漫游的宇宙图、认知地图与每日回顾；v2.6.0 起星图页换上站点统一的纸页外观，数据与交互不变。",
+  "summary": "把 flomo 笔记画成可漫游的宇宙图、认知地图与每日回顾；星图页已换上站点统一的纸页外观，数据与交互不变。",
   "file": {
     "name": "Winter-Star-Atlas/Winter-Star-Atlas.html",
     "path": "Winter-Star-Atlas/Winter-Star-Atlas.html",
@@ -3126,6 +3121,15 @@ function injectMapStyle(){
     }
   ],
   "changelog": [
+    {
+      "version": "2.6.1",
+      "date": "2026-12-24",
+      "title": "更新日志搬进页面档案",
+      "items": [
+        "按 HTML-template 的页面模块约定，概览卡片底部的「本页更新」按钮与页脚操作按钮已移除；更新日志统一收进右下角固定的「页面档案」。",
+        "顶栏反馈入口保留；星图的数据、图谱、认知地图与回顾功能没有改动。"
+      ]
+    },
     {
       "version": "2.6.0",
       "date": "2026-12-24",

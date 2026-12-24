@@ -72,15 +72,6 @@
     </article>
   </section>
 
-  <section class="updates" id="updates" aria-labelledby="updates-title">
-    <div class="updates__head">
-      <span class="pk-rule" aria-hidden="true"></span>
-      <h2 class="pk-zh" id="updates-title">手记更新</h2>
-      <span class="mono">/ JOURNAL LOG</span>
-      <span class="pk-rule" aria-hidden="true"></span>
-    </div>
-    <div data-pk-inline-log></div>
-  </section>
 </main>
 
 <footer class="site-footer">
@@ -88,10 +79,6 @@
     <div class="site-footer__lead">
       <span class="site-footer__motto">把此刻写下来，就是给未来的一封信。</span>
       <span>© 2026 冬日星图 · Winter Star Atlas</span>
-    </div>
-    <div class="site-footer__actions">
-      <button class="pk-action" type="button" data-pk-open="log">手记更新</button>
-      <button class="pk-action" type="button" data-pk-open="feedback">提一句反馈</button>
     </div>
   </div>
   <p class="site-footer__fineprint">感想 · 计划 · 重要日子 · 单独放在手记里</p>
@@ -102,17 +89,25 @@
 {
   "pageId": "winter-star-atlas:journal",
   "title": "手记 · 冬日星图",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "updated": "2026-12-24",
   "summary": "手记自己的房间：关于感想、计划和重要日子的记录。这里只记录手记的进展。",
   "file": { "path": "journal/index.html", "repo": "dongrikeaiknow/Winter-Star-Atlas" },
   "feedback": { "repo": "dongrikeaiknow/Winter-Star-Atlas" },
   "sections": [
     { "id": "main", "name": "本页导语" },
-    { "id": "letters", "name": "第一封" },
-    { "id": "updates", "name": "手记更新" }
+    { "id": "letters", "name": "第一封" }
   ],
   "changelog": [
+    {
+      "version": "0.2.1",
+      "date": "2026-12-24",
+      "title": "更新日志搬进页面档案",
+      "items": [
+        "按全站约定，页内的「手记更新」栏目与页脚操作按钮已移除；更新固定收进右下角「页面档案」。",
+        "手记卡片与占位内容保持原样；日志仍只记手记自己的进展。"
+      ]
+    },
     {
       "version": "0.2.0",
       "date": "2026-12-24",

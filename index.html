@@ -202,15 +202,6 @@
     </div>
   </section>
 
-  <section class="updates" id="updates" aria-labelledby="updates-title">
-    <div class="updates__head">
-      <span class="pk-rule" aria-hidden="true"></span>
-      <h2 class="pk-zh" id="updates-title">总站更新</h2>
-      <span class="mono">/ SITE LOG</span>
-      <span class="pk-rule" aria-hidden="true"></span>
-    </div>
-    <div data-pk-inline-log></div>
-  </section>
 </main>
 
 <footer class="site-footer">
@@ -218,10 +209,6 @@
     <div class="site-footer__lead">
       <span class="site-footer__motto">慢慢读，慢慢写，慢慢长成自己的样子。</span>
       <span>© 2026 冬日星图 · Winter Star Atlas</span>
-    </div>
-    <div class="site-footer__actions">
-      <button class="pk-action" type="button" data-pk-open="log">总站更新</button>
-      <button class="pk-action" type="button" data-pk-open="feedback">提一句反馈</button>
     </div>
   </div>
   <p class="site-footer__fineprint">四个房间 · 四份更新日志 · 一套页面套件</p>
@@ -232,17 +219,25 @@
 {
   "pageId": "winter-star-atlas:home",
   "title": "冬日星图 · 总首页",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "updated": "2026-12-24",
   "summary": "冬日星图的总入口：星图、读书笔记、手记三个房间，以及整个站点的更新记录。",
   "file": { "path": "index.html", "repo": "dongrikeaiknow/Winter-Star-Atlas" },
   "feedback": { "repo": "dongrikeaiknow/Winter-Star-Atlas" },
   "sections": [
     { "id": "top", "name": "首页主视觉" },
-    { "id": "shelf", "name": "三个入口" },
-    { "id": "updates", "name": "总站更新" }
+    { "id": "shelf", "name": "三个入口" }
   ],
   "changelog": [
+    {
+      "version": "2.6.1",
+      "date": "2026-12-24",
+      "title": "把更新日志收进右下角的页面档案",
+      "items": [
+        "对齐 HTML-template 的页面模块：更新日志不再单列成页内栏目，改由右下角固定的「页面档案」入口打开。",
+        "总站日志、读书笔记日志、手记日志与星图日志仍各自独立记录；顶栏反馈入口保持不变。"
+      ]
+    },
     {
       "version": "2.6.0",
       "date": "2026-12-24",

@@ -70,16 +70,25 @@
 </footer>
 
 <script src="../assets/site.js"></script>
+<!-- ============================================================
+     页面档案：元数据（page-meta）
+     改版本、日期、日志、仓库与指纹只动这一块；它不参与文件 SHA-256。
+     ============================================================ -->
 <script type="application/json" id="page-meta">
 {
   "pageId": "winter-star-atlas:directory",
   "title": "目录（拓展） · 冬日星图",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "updated": "2026-12-24",
   "summary": "《目录（拓展）》暂时挂入总入口：一份 2,392 条的知识大纲，可搜索、展开和收起。",
   "file": {
     "path": "directory/index.html",
-    "repo": "dongrikeaiknow/Winter-Star-Atlas"
+    "repo": "dongrikeaiknow/Winter-Star-Atlas",
+    "name": "index.html",
+    "sha256": "3b97bb72e146a579988411f9180fa7a3ef4fcc61595a650505c2f12bd9ab2fbb"
+  },
+  "page": {
+    "sha256": "5fa3b2db0a4f174480e7d3e56e608c729920e87b5ccd7144a4efd4a139f64de2"
   },
   "feedback": {
     "repo": "dongrikeaiknow/Winter-Star-Atlas"
@@ -96,6 +105,16 @@
   ],
   "changelog": [
     {
+      "version": "0.2.0",
+      "date": "2026-12-24",
+      "title": "页面档案加上两枚 SHA-256 指纹",
+      "items": [
+        "「页面档案」新增文件指纹：同时显示文件 SHA-256 与页面内容 SHA-256，可分别复制，也可一键复制包含两枚指纹的页面引用。",
+        "反馈草稿与 GitHub Issue 模板自动附带两枚 SHA-256，方便定位到具体页面版本。",
+        "文件指纹按去掉页面档案元数据块后的整页计算；页面内容指纹再去掉全部脚本、样式与注释，只认正文。只改日志、版本号或指纹本身，不会改变它们自己。"
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-24",
       "title": "目录（拓展）暂时住进总入口",
@@ -108,6 +127,7 @@
   ]
 }
 </script>
+<!-- /页面档案 -->
 <script src="../assets/page-kit.js"></script>
 <script src="../assets/outline.js"></script>
 </body>

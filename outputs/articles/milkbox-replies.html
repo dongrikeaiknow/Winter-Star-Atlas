@@ -210,16 +210,25 @@
 </footer>
 
 <script src="../../assets/site.js"></script>
+<!-- ============================================================
+     页面档案：元数据（page-meta）
+     改版本、日期、日志、仓库与指纹只动这一块；它不参与文件 SHA-256。
+     ============================================================ -->
 <script type="application/json" id="page-meta">
 {
   "pageId": "winter-star-atlas:outputs:milkbox-replies",
   "title": "回答在牛奶箱里，在信中坚持 · 原文 · 冬日星图",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updated": "2026-12-24",
   "summary": "《解忧杂货店》读后感原文页：三个故事、空白地图与最后的回答；按飞书原稿收录。",
   "file": {
     "path": "outputs/articles/milkbox-replies.html",
-    "repo": "dongrikeaiknow/Winter-Star-Atlas"
+    "repo": "dongrikeaiknow/Winter-Star-Atlas",
+    "name": "milkbox-replies.html",
+    "sha256": "7d5635c58f57a5736fadb76b08ff693e0029ec13763a41395616fb1b1912a3b4"
+  },
+  "page": {
+    "sha256": "930bc4ec900b6ff8e7f052aee224278a4e144db6737fdd81bcd36eb52b899316"
   },
   "feedback": {
     "repo": "dongrikeaiknow/Winter-Star-Atlas"
@@ -232,6 +241,16 @@
   ],
   "changelog": [
     {
+      "version": "1.1.0",
+      "date": "2026-12-24",
+      "title": "页面档案加上两枚 SHA-256 指纹",
+      "items": [
+        "「页面档案」新增文件指纹：同时显示文件 SHA-256 与页面内容 SHA-256，可分别复制，也可一键复制包含两枚指纹的页面引用。",
+        "反馈草稿与 GitHub Issue 模板自动附带两枚 SHA-256，方便定位到具体页面版本。",
+        "文件指纹按去掉页面档案元数据块后的整页计算；页面内容指纹再去掉全部脚本、样式与注释，只认正文。只改日志、版本号或指纹本身，不会改变它们自己。"
+      ]
+    },
+    {
       "version": "1.0.0",
       "date": "2026-12-24",
       "title": "《解忧杂货店》读后感原文收录",
@@ -243,6 +262,7 @@
   ]
 }
 </script>
+<!-- /页面档案 -->
 <script src="../../assets/page-kit.js"></script>
 <script src="../../assets/library.js"></script>
 </body>

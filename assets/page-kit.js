@@ -27,6 +27,7 @@
       sections: [],
       changelog: [],
       file: {},
+      page: {},
       feedback: {}
     };
     if (!raw) return base;
@@ -125,6 +126,65 @@
     });
   }
 
+  function shaRow(label, value, kind) {
+    var row = h('div', 'pk-fp-row');
+    var head = h('div', 'pk-fp-row__head');
+    head.appendChild(h('span', 'pk-fp-label', label));
+    var copy = h('button', 'pk-fp-copy', '复制');
+    copy.type = 'button';
+    copy.setAttribute('data-pk-copy-sha', kind);
+    copy.setAttribute('aria-label', '复制' + label);
+    if (!value) copy.disabled = true;
+    head.appendChild(copy);
+    row.appendChild(head);
+    var code = h('code', 'pk-fp-hash' + (value ? '' : ' is-empty'), value || '尚未写入指纹');
+    row.appendChild(code);
+    return row;
+  }
+
+  function buildFingerprint() {
+    var file = meta.file || {};
+    var page = meta.page || {};
+    var wrap = h('section', 'pk-fp');
+    wrap.setAttribute('aria-label', '文件指纹');
+    var head = h('div', 'pk-fp__head');
+    var heading = h('div', 'pk-fp__heading');
+    heading.appendChild(h('p', 'pk-fp__kicker', 'FILE FINGERPRINT / 文件指纹'));
+    heading.appendChild(h('h3', 'pk-fp__title', '两枚 SHA-256'));
+    head.appendChild(heading);
+    var copyAll = h('button', 'pk-fp-copy pk-fp-copy--cite');
+    copyAll.type = 'button';
+    copyAll.setAttribute('data-pk-copy-cite', '');
+    copyAll.appendChild(icon('copy'));
+    copyAll.appendChild(document.createTextNode('复制引用'));
+    head.appendChild(copyAll);
+    wrap.appendChild(head);
+    var grid = h('div', 'pk-fp__grid');
+    grid.appendChild(shaRow('文件 SHA-256', file.sha256 || '', 'file'));
+    grid.appendChild(shaRow('页面内容 SHA-256', page.sha256 || '', 'page'));
+    wrap.appendChild(grid);
+    wrap.appendChild(h('p', 'pk-fp__note', '文件指纹按去掉页面档案元数据块后的整页 HTML 计算；页面内容指纹再去掉全部脚本、样式与注释，只认正文。只改版本号、日志或这两枚指纹，不会改变它们自己。'));
+    var status = h('p', 'pk-fp-status');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    wrap.appendChild(status);
+    return wrap;
+  }
+
+  function citationText() {
+    var file = meta.file || {};
+    var page = meta.page || {};
+    return [
+      '冬日星图 · 页面引用',
+      '页面：' + (meta.title || '冬日星图'),
+      '版本：' + (versionLabel(meta.version) || '未标版本'),
+      '文件：' + (file.path || file.name || '未知'),
+      '页面 ID：' + (meta.pageId || '未知'),
+      '文件 SHA-256：' + (file.sha256 || '未记录'),
+      '页面内容 SHA-256：' + (page.sha256 || '未记录')
+    ].join('\n');
+  }
+
   function setTab(name) {
     if (!state.overlay) return;
     var tab = name === 'feedback' ? 'feedback' : 'log';
@@ -205,6 +265,7 @@
     var dossier = h('dl', 'pk-dossier');
     dossier.id = 'pk-dossier';
     panelLog.appendChild(dossier);
+    panelLog.appendChild(buildFingerprint());
     var logHost = h('div', 'pk-log-host');
     panelLog.appendChild(logHost);
     var foot = h('p', 'pk-dialog__foot');
@@ -378,6 +439,25 @@
     target.className = 'pk-feedback-status' + (kind ? ' is-' + kind : '');
   }
 
+  function setFingerprintStatus(message, kind) {
+    var target = state.dialog && state.dialog.querySelector('.pk-fp-status');
+    if (!target) return;
+    target.textContent = message;
+    target.className = 'pk-fp-status' + (kind ? ' is-' + kind : '');
+  }
+
+  function copyToClipboard(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        done(true);
+      }, function () {
+        done(fallbackCopy(text));
+      });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
   function fallbackCopy(text) {
     var ta = document.createElement('textarea');
     ta.value = text;
@@ -409,6 +489,7 @@
       return null;
     }
     var file = meta.file || {};
+    var page = meta.page || {};
     var title = '[反馈] ' + (meta.title || '冬日星图') + ' · ' + section + ' · ' + type;
     var info = [
       '- 页面：' + (meta.title || '冬日星图'),
@@ -416,6 +497,8 @@
       '- 页面版本：' + (versionLabel(meta.version) || '未标版本'),
       '- 文件：' + (file.path || file.name || '未知'),
       '- 页面 ID：' + (meta.pageId || '未知'),
+      '- 文件 SHA-256：' + (file.sha256 || '未记录'),
+      '- 页面内容 SHA-256：' + (page.sha256 || '未记录'),
       '- 地址：' + window.location.href.split('#')[0]
     ].join('\n');
     var body = [
@@ -473,6 +556,30 @@
     var tabBtn = target.closest && target.closest('[data-pk-tab]');
     if (tabBtn) {
       setTab(tabBtn.getAttribute('data-pk-tab'));
+      return;
+    }
+    var copySha = target.closest && target.closest('[data-pk-copy-sha]');
+    if (copySha) {
+      event.preventDefault();
+      var kind = copySha.getAttribute('data-pk-copy-sha');
+      var file = meta.file || {};
+      var page = meta.page || {};
+      var text = kind === 'file' ? file.sha256 : page.sha256;
+      if (!text) {
+        setFingerprintStatus('这一页尚未写入对应的 SHA-256。', 'warn');
+        return;
+      }
+      copyToClipboard(text, function (ok) {
+        setFingerprintStatus(ok ? (kind === 'file' ? '文件 SHA-256 已复制。' : '页面内容 SHA-256 已复制。') : '没能自动复制，请手动选中哈希文字复制。', ok ? 'ok' : 'warn');
+      });
+      return;
+    }
+    var copyCite = target.closest && target.closest('[data-pk-copy-cite]');
+    if (copyCite) {
+      event.preventDefault();
+      copyToClipboard(citationText(), function (ok) {
+        setFingerprintStatus(ok ? '引用信息已复制（含标题、版本与两枚 SHA-256）。' : '没能自动复制，请手动选中文字复制。', ok ? 'ok' : 'warn');
+      });
     }
   });
 

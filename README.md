@@ -45,7 +45,8 @@
 - [assets/library.css](./assets/library.css) — 原文页、可视化助读、输出成果列表与临时目录的专属样式，沿用全站配色变量
 - [assets/library.js](./assets/library.js) — 原文页的侧边目录高亮与移动端目录开关
 - [assets/outline.js](./assets/outline.js) — 临时目录页的搜索、层级展开与节点计数
-- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图入口薄壳（V2.9.0，约 71 KB）；应用逻辑与 355 条笔记索引在 [assets/atlas-app.js](./assets/atlas-app.js)，完整正文在首屏后由 [assets/atlas-notes.js](./assets/atlas-notes.js) 按需载入
+- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图入口薄壳（V2.10.0，约 73 KB）；应用逻辑与 355 条笔记索引在 [assets/atlas-app.js](./assets/atlas-app.js)，完整正文在首屏后由 [assets/atlas-notes.js](./assets/atlas-notes.js) 按需载入
+- [tools/fingerprint.py](./tools/fingerprint.py) — 两枚 SHA-256 指纹的计算、写回与校验工具（只用 Python 标准库）
 - [Winter-Star-Atlas/changelog.md](./Winter-Star-Atlas/changelog.md) — 版本更新记录（历史文档）
 - [Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md) — 项目维护交接手册（历史文档）
 - [reading-notes/index.html](./reading-notes/index.html) — 读书笔记页
@@ -61,7 +62,7 @@
 - 新增一篇文章时，先在对应房间的 `articles/` 下建一份**原文页**（保留原文结构，套用现有文章外壳与页头、目录、切换按钮），再建对应的 `.visual.html` 助读页，两页互链。
 - 读书笔记、输出成果、手记的列表页只放卡片摘要和两个入口，不重复粘正文；改内容时以原文页为准，再同步摘要与助读。
 - 《目录（拓展）》目前是临时入口，位置确定后再迁移；它和四间房的日志、反馈各自独立。
-- 每个页面都内嵌一份 `<script type="application/json" id="page-meta">` 名片；日志不再单列页内栏目，统一从页面右下角固定的「页面档案」入口打开。修改页面后，在该页 `changelog` 数组的最前面追加一条 `{ version, date, title, items }`，并更新同处的 `version` 与 `updated` 即可；不需要改页面正文里的其他内容。
+- 每个页面都内嵌一份 `<script type="application/json" id="page-meta">` 名片，整块被「页面档案：元数据（page-meta）」注释包住；日志不再单列页内栏目，统一从页面右下角固定的「页面档案」入口打开。修改页面后，在该页 `changelog` 数组的最前面追加一条 `{ version, date, title, items }`，并更新同处的 `version` 与 `updated`。只改日志、版本号、仓库登记或指纹本身时，两枚 SHA-256 不会变，不必重算；只要动了正文、排版或其他可见/被引用内容，就跑下面的指纹工具。
 - 四间房的日志彼此独立：总首页记全站级改动，读书笔记、输出成果、手记只记各自房间，星图保留自己从第一版起的完整更新史；临时目录也有自己的页面名片与日志。右下角「页面档案」里的日志读取各页自己的 `page-meta`，不会混在一起。
 - 首页入口、各功能页与文章页都使用相对路径，直接打开本地文件或在 GitHub Pages 上访问都能工作。
 
@@ -71,7 +72,25 @@
 
 V2.7.0 之后，各独立功能页的页眉只占一行：左边是「返回首页」，右边是反馈与主题开关（星图还保留分类设置）；原文页和可视化页同样使用这套简洁页首，并把返回列表与原文/助读切换放在文章自己的顶栏里。星图页内自己的目录下滑时会贴到窗口顶部，原来的总导航页眉不再固定在顶部，所以页面上不会同时叠着两条目录。总首页本身仍保留完整导航，作为四个房间的入口。
 
-写好的反馈会提交到本仓库的 Issues，并自动带上页面 ID、版本、文件路径与当前地址，方便定位是哪个页面。更新日志不再单独设页内栏目，也不占导航项：总首页、读书笔记、手记和星图各自的日志，都收在本页右下角的「页面档案」里；位置与交互对齐 `HTML-template` 的页面模块，日志内容仍各记各的。
+写好的反馈会提交到本仓库的 Issues，并自动带上页面 ID、版本、文件路径、两枚 SHA-256 与当前地址，方便定位是哪个页面。更新日志不再单独设页内栏目，也不占导航项：总首页、读书笔记、手记和星图各自的日志，都收在本页右下角的「页面档案」里；位置与交互对齐 `HTML-template` 的页面模块，日志内容仍各记各的。
+
+## 页面指纹（SHA-256）
+
+本次改版起，全部 14 个页面都按 `HTML-template` 的发布模块规则带上了两枚指纹，写在页面 `page-meta` 的 `file.sha256` 与 `page.sha256`：
+
+- **文件 SHA-256**：把「页面档案：元数据（page-meta）」从开标记到闭合标记整块拿掉，再把 `</body>` 前的空白收紧为一个换行，对剩下的整页 HTML 取 SHA-256。
+- **页面内容 SHA-256**：在上面那层的 `<body>` 里再去掉全部 `<script>`、`<style>` 与 HTML 注释，按首尾裁剪后的正文取 SHA-256。脚本外链标签本身不进入正文指纹。
+- 两枚都先统一为 LF 换行、UTF-8 文本，写入 64 位小写十六进制，不带前缀。去掉的元数据块只包含这一页的版本、日志、仓库登记与两枚指纹，所以写回指纹不会改变被哈希的内容。
+- 右下角「页面档案」的日志上方直接显示这两枚指纹，可分别复制，也可点「复制引用」一次复制标题、版本、文件路径与两枚 SHA-256。档案块放在独立的 HTML 注释里，页面正文与交互都不变。
+
+维护时在仓库根目录运行（不需要安装依赖）：
+
+```powershell
+python tools/fingerprint.py           # 核对全部页面，不一致会列出 FAIL
+python tools/fingerprint.py --write   # 改完页面后重新计算并写回
+```
+
+不要手工改哈希，也不要删掉页面档案块的注释标记；否则工具会指出缺标记或指纹不一致。模板里的独立规则见 `HTML-template` 仓库的 `RULES.md`。
 
 自 V2.6.0 起，各页面的暖纸配色、宋体标题、细线标签与圆角卡片保持一致；V2.8.0 的原文页、可视化助读与目录页也沿用同一套视觉。星图的宇宙图、每日回顾、认知地图、搜索与孤岛笔记功能保留，并补齐了手机端与夜间模式。
 

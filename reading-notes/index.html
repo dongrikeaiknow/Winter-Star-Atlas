@@ -85,20 +85,35 @@
 </footer>
 
 <script src="../assets/site.js"></script>
+<!-- ============================================================
+     页面档案：元数据（page-meta）
+     改版本、日期、日志、仓库与指纹只动这一块；它不参与文件 SHA-256。
+     ============================================================ -->
 <script type="application/json" id="page-meta">
 {
   "pageId": "winter-star-atlas:reading-notes",
   "title": "读书笔记 · 冬日星图",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "updated": "2026-12-24",
   "summary": "读书笔记自己的房间：收着读过的书与读书成果。每本书提供摘要、原文与可视化助读两个入口；原文是完整底稿。",
-  "file": { "path": "reading-notes/index.html", "repo": "dongrikeaiknow/Winter-Star-Atlas" },
+  "file": { "path": "reading-notes/index.html", "repo": "dongrikeaiknow/Winter-Star-Atlas", "name": "index.html", "sha256": "e28baf1a19041d34273b9126e81f6f5ecabf38dd3f4dd6df925ae65d7267e56d" },
+  "page": { "sha256": "100030a3d13307b8060cde2447bb654867e0e131608b55009712dec0af6551f3" },
   "feedback": { "repo": "dongrikeaiknow/Winter-Star-Atlas" },
   "sections": [
     { "id": "main", "name": "本页导语" },
     { "id": "bookshelf", "name": "书架" }
   ],
   "changelog": [
+    {
+      "version": "0.5.0",
+      "date": "2026-12-24",
+      "title": "页面档案加上两枚 SHA-256 指纹",
+      "items": [
+        "「页面档案」新增文件指纹：同时显示文件 SHA-256 与页面内容 SHA-256，可分别复制，也可一键复制包含两枚指纹的页面引用。",
+        "反馈草稿与 GitHub Issue 模板自动附带两枚 SHA-256，方便定位到具体页面版本。",
+        "文件指纹按去掉页面档案元数据块后的整页计算；页面内容指纹再去掉全部脚本、样式与注释，只认正文。只改日志、版本号或指纹本身，不会改变它们自己。"
+      ]
+    },
     {
       "version": "0.4.0",
       "date": "2026-12-24",
@@ -149,6 +164,7 @@
   ]
 }
 </script>
+<!-- /页面档案 -->
 <script src="../assets/page-kit.js"></script>
 </body>
 </html>

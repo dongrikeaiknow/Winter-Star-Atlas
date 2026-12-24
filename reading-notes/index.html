@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#f4f1ea">
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/page-kit.css">
 </head>
 <body class="inner-page page-reading">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -28,6 +29,9 @@
       <a href="../journal/index.html">手记</a>
     </nav>
     <div class="header-tools">
+      <button class="pk-feedback-link" type="button" data-pk-open="feedback" aria-label="给读书笔记反馈" title="给读书笔记反馈">
+        <span class="pk-feedback-link__dot" aria-hidden="true"></span>反馈
+      </button>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换明暗模式" title="切换明暗模式">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
@@ -74,15 +78,70 @@
       </div>
     </article>
   </section>
+
+  <section class="updates" id="updates" aria-labelledby="updates-title">
+    <div class="updates__head">
+      <span class="pk-rule" aria-hidden="true"></span>
+      <h2 class="pk-zh" id="updates-title">读书笔记更新</h2>
+      <span class="mono">/ READING LOG</span>
+      <span class="pk-rule" aria-hidden="true"></span>
+    </div>
+    <div data-pk-inline-log></div>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span class="site-footer__motto">书会读完，笔记会继续长。</span>
-    <span>© 2026 冬日星图 · Winter Star Atlas</span>
+    <div class="site-footer__lead">
+      <span class="site-footer__motto">书会读完，笔记会继续长。</span>
+      <span>© 2026 冬日星图 · Winter Star Atlas</span>
+    </div>
+    <div class="site-footer__actions">
+      <button class="pk-action" type="button" data-pk-open="log">读书笔记更新</button>
+      <button class="pk-action" type="button" data-pk-open="feedback">提一句反馈</button>
+    </div>
   </div>
+  <p class="site-footer__fineprint">读书成果 · 单独成册 · 慢慢读，慢慢记</p>
 </footer>
 
 <script src="../assets/site.js"></script>
+<script type="application/json" id="page-meta">
+{
+  "pageId": "winter-star-atlas:reading-notes",
+  "title": "读书笔记 · 冬日星图",
+  "version": "0.2.0",
+  "updated": "2026-12-24",
+  "summary": "读书笔记自己的房间：读过的书，以及它们留下的痕迹。这里只记录读书成果。",
+  "file": { "path": "reading-notes/index.html", "repo": "dongrikeaiknow/Winter-Star-Atlas" },
+  "feedback": { "repo": "dongrikeaiknow/Winter-Star-Atlas" },
+  "sections": [
+    { "id": "main", "name": "本页导语" },
+    { "id": "bookshelf", "name": "书架" },
+    { "id": "updates", "name": "读书笔记更新" }
+  ],
+  "changelog": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-24",
+      "title": "第一本书，有了自己的门牌",
+      "items": [
+        "接入全站统一的页面套件：读书笔记有了自己的更新日志、页面档案和反馈入口。",
+        "页内新增「读书笔记更新」，以后读书、整理、补笔记都记在这里，不混进星图或手记。",
+        "沿用总首页的暖纸、宋体标题与细线风格，手机和夜间模式一并适配。"
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-24",
+      "title": "读书笔记第一版",
+      "items": [
+        "搭建独立的读书笔记页，与星图、手记并列。",
+        "上架第一本书：《笔记的方法》 · G791-BK01，开始阅读 2026.07.06。"
+      ]
+    }
+  ]
+}
+</script>
+<script src="../assets/page-kit.js"></script>
 </body>
 </html>

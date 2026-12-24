@@ -24,6 +24,7 @@
       localStorage.setItem(THEME_KEY, next);
     } catch (err) { /* 无痕模式或本地文件环境可能不允许写入，忽略即可。 */ }
     syncThemeButtons();
+    document.dispatchEvent(new CustomEvent('nbu:themechange', { detail: { theme: next } }));
   }
 
   var nav = document.getElementById('site-menu');

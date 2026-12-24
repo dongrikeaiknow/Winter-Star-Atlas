@@ -14,37 +14,44 @@
 
 | 入口 | 地址 | 说明 |
 | --- | --- | --- |
-| 星图 | [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) | 来自 flomo 的 355 条笔记快照，可拖动、缩放、搜索、回顾、查看引用关系。 |
+| 星图 | [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) | 来自 flomo 的 355 条笔记快照，可拖动、缩放、搜索、回顾、查看引用关系；页面外观与全站统一。 |
 | 读书笔记 | [reading-notes/index.html](./reading-notes/index.html) | 读书成果。当前第一张书目卡是《笔记的方法》（G791-BK01），详细笔记整理中。 |
 | 手记 | [journal/index.html](./journal/index.html) | 感想、计划、重要的日记。当前为《给10岁的一封信》预留了位置，正文尚未收录。 |
 
-三个页面共享文件名与目录命名（英文），但**页面显示文字、文章正文都保持中文**；历史更新日志、维护手册的标题与内容也保留原样。
+四个入口共享英文文件名与目录命名，但**页面显示文字、文章正文都保持中文**；历史更新日志、维护手册的标题与内容也保留原样。
 
 ## 文件
 
 - [index.html](./index.html) — 站点首页
-- [assets/site.css](./assets/site.css) — 站点首页、读书笔记、手记共用的样式
-- [assets/site.js](./assets/site.js) — 主题切换与移动端导航
+- [assets/site.css](./assets/site.css) — 全站共用的基础样式：首页、星图、读书笔记、手记的暖纸配色、页头与页脚
+- [assets/page-kit.css](./assets/page-kit.css) — 全站页面套件的样式：页面档案弹层、反馈表单、页脚操作与页内更新日志
+- [assets/page-kit.js](./assets/page-kit.js) — 全站页面套件：读取页面的 `page-meta`，生成页面档案、更新日志与 GitHub Issue 反馈草稿
+- [assets/site.js](./assets/site.js) — 主题切换与移动端导航；主题变化会通知星图画布同步换色
 - [assets/theme.js](./assets/theme.js) — 首屏前应用主题，沿用 `nbu-theme`，避免闪白
-- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图主页面（V2.5.0，内置 355 条笔记快照）
+- [assets/atlas.css](./assets/atlas.css) — 星图页专属的新外观与响应式规则，把星图接到全站暖纸风格上
+- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图主页面（V2.6.0，内置 355 条笔记快照）
 - [Winter-Star-Atlas/changelog.md](./Winter-Star-Atlas/changelog.md) — 版本更新记录（历史文档）
 - [Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md) — 项目维护交接手册（历史文档）
 - [reading-notes/index.html](./reading-notes/index.html) — 读书笔记页
 - [journal/index.html](./journal/index.html) — 手记页
 
-## 以后怎么加内容
+## 以后怎么加内容、怎么记更新
 
 目前内容直接写在页面里，没有接飞书或数据库，也不需要构建。
 
 - 读书笔记：在 [reading-notes/index.html](./reading-notes/index.html) 里继续添加 `.book-card` 书目块；有正文后再把整理好的笔记放进来。
 - 手记：在 [journal/index.html](./journal/index.html) 里继续添加 `.letter-card` 手记卡片；《给10岁的一封信》目前只是占位卡，收到正文后再替换。
+- 每个页面都内嵌一份 `<script type="application/json" id="page-meta">` 名片；星图页的「本页更新」入口在概览卡片底部，其余三页的入口在页脚。修改页面后，在该页 `changelog` 数组的最前面追加一条 `{ version, date, title, items }`，并更新同处的 `version` 与 `updated` 即可；不需要改页面正文里的其他内容。
+- 四份日志彼此独立：总首页记全站级改动，读书笔记只记读书页，手记只记手记页，星图保留自己从第一版起的完整更新史。页内可见的日志、档案弹层里的日志都读取同一份 `page-meta`，不会出现两处对不上。
 - 首页入口与三个页面都使用相对路径，直接打开本地文件或在 GitHub Pages 上访问都能工作。
 
 ## 页面档案与反馈
 
-星图页面右下角有「页面档案」，可以查看本页名片、文件指纹和改版日志；顶栏的主题按钮旁也有「反馈」入口。写好的反馈会提交到本仓库的 Issues，并自动带上文件名、仓库路径、页面 ID、版本与 SHA-256。
+四个页面共用同一套页面套件：顶栏主题按钮旁都有「反馈」入口；首页、读书笔记、手记的页脚各有「本页更新」和「提一句反馈」，星图页则在概览卡片底部有「本页更新」。弹层分为「更新日志」和「反馈」两部分，页面档案里可以查看本页名片、文件路径、版本与更新记录。
 
-自 V2.4.3 起，星图主页面不再单独设置「更新日志」区块或导航项；从第一版到现在的全部更新记录都统一收在右下角「页面档案 → 改版日志」中。站点 V2.5.0 的改动也已记入这份日志。
+写好的反馈会提交到本仓库的 Issues，并自动带上页面 ID、版本、文件路径与当前地址，方便定位是哪个页面。更新日志不再额外占用独立的导航项：读书笔记、手记和总首页在页脚上方显示本页的紧凑日志，星图的完整更新史仍在「本页更新」弹层里。
+
+自 V2.6.0 起，四个页面的暖纸配色、宋体标题、细线标签与圆角卡片保持一致；星图的宇宙图、每日回顾、认知地图、搜索与孤岛笔记功能保留，并补齐了手机端与夜间模式。
 
 ## 性能说明（V2.4.4）
 
@@ -67,9 +74,9 @@
 
 ### 以后改样式怎么重新生成
 
-页面打开不需要构建，但**新增或修改星图页面的 Tailwind class 后必须重新生成 `tw-compiled`**，否则新 class 不会生效。当前 CSS 由 Tailwind CSS v3.4.17 编译，配置为 `darkMode: ['selector', '[data-theme="dark"]']`；扫描前要排除 `<script id="nbu-data">` 的整行 JSON（避免把笔记正文当作 class 扫描），生成后压缩并整体替换 `<style id="tw-compiled">` 内容。该 style 需保持在自定义 `<style>` 之后，以维持原有的层叠顺序。新增图标时，在 `<style id="atl-icons">` 中按相同的 mask 规则追加即可。
+页面打开不需要构建。V2.6.0 重新排版了星图页面：暖纸底色、页头页脚、字体与卡片外观由 `assets/site.css` 和 `assets/atlas.css` 控制，旧版 Tailwind 编译样式不再作为星图主样式；图谱、搜索、页内交互仍由页面内嵌脚本驱动。新增页面结构或改样式时直接改这几个手写 CSS 即可。页面内仍保留少量旧版工具 class 与图标规则，新增图标可在页面的 `atl-icons` 段按相同 mask 规则追加。
 
-站点首页、读书笔记页和手记页的样式在 `assets/site.css`，是独立手写 CSS，不需要 Tailwind 构建。
+全站通用样式与星图专属样式分开维护：`assets/site.css` 管四页共同的基础样式，`assets/atlas.css` 只管星图页的布局与组件，`assets/page-kit.css` 管档案弹层与日志。
 
 ## 更名与目录说明
 

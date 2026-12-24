@@ -1,17 +1,211 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>冬日星图 · Winter-Star-Atlas</title>
-<meta http-equiv="refresh" content="0; url=./冬日星图/冬日星图.html">
-<style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0E0B16;color:#F3EEFF;font-family:ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center}
-  a{color:#9D7BFF}
-</style>
+<title>冬日星图 · 把读过的、想过的，慢慢收好</title>
+<meta name="description" content="冬日星图的入口：一张可以漫游的笔记星图、读书笔记，以及记录感想、计划和重要日子的手记。">
+<meta name="theme-color" content="#f4f1ea">
+<script src="./assets/theme.js"></script>
+<link rel="stylesheet" href="./assets/site.css">
 </head>
-<body>
-  <p>正在打开 <a href="./冬日星图/冬日星图.html">冬日星图 · Winter-Star-Atlas</a>…</p>
-  <script>location.replace('./冬日星图/冬日星图.html');</script>
+<body class="home-page">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-text">
+        <span class="brand-name">冬日星图</span>
+        <span class="brand-slug">Winter Star Atlas</span>
+      </span>
+    </a>
+    <nav class="site-nav" id="site-menu" aria-label="主导航">
+      <a href="./index.html" aria-current="page">首页</a>
+      <a href="./Winter-Star-Atlas/Winter-Star-Atlas.html">星图</a>
+      <a href="./reading-notes/index.html">读书笔记</a>
+      <a href="./journal/index.html">手记</a>
+    </nav>
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换明暗模式" title="切换明暗模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-label="打开导航" aria-expanded="false" aria-controls="site-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="home-main" id="main">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-hero__copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> A SMALL UNIVERSE, GROWING SLOWLY</p>
+      <h1 id="home-title">把读过的、想过的，<br><em>慢慢收好</em>。</h1>
+      <p class="lede">这里是冬日星图。一边是可以漫游的笔记星图，一边是认真读完的书，还有那些关于感想、计划和重要日子的手记。</p>
+      <div class="hero-foot">
+        <span class="line"></span>
+        <span>从一个念头，到一片星空</span>
+      </div>
+    </div>
+
+    <div class="orbit-art" aria-hidden="true">
+      <svg viewBox="0 0 420 420" focusable="false">
+        <ellipse cx="210" cy="210" rx="184" ry="76" transform="rotate(-22 210 210)" fill="none" stroke="var(--hair-strong)" stroke-width="1"/>
+        <ellipse cx="210" cy="210" rx="146" ry="56" transform="rotate(34 210 210)" fill="none" stroke="var(--hair-strong)" stroke-dasharray="3 9" opacity=".72"/>
+        <ellipse cx="210" cy="210" rx="112" ry="42" transform="rotate(-48 210 210)" fill="none" stroke="var(--hair-strong)" opacity=".68"/>
+        <circle cx="74" cy="114" r="4" fill="var(--pink)"/>
+        <circle cx="74" cy="114" r="12" fill="var(--pink)" opacity=".14"/>
+        <circle cx="346" cy="298" r="4" fill="var(--amber)"/>
+        <circle cx="346" cy="298" r="12" fill="var(--amber)" opacity=".16"/>
+        <circle cx="332" cy="118" r="2.5" fill="var(--blue)"/>
+        <circle cx="112" cy="330" r="2.5" fill="var(--blue)"/>
+        <circle cx="376" cy="204" r="2" fill="var(--ink-soft)" opacity=".5"/>
+        <circle cx="38" cy="250" r="2" fill="var(--ink-soft)" opacity=".5"/>
+        <path d="M14 66h1M390 54h1M202 16h1M362 372h1M28 340h1" stroke="var(--ink-soft)" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+      </svg>
+      <div class="orbit-core">
+        <span class="orbit-core__mark">星</span>
+        <small>WINTER</small>
+      </div>
+      <span class="orbit-node node--atlas">星图</span>
+      <span class="orbit-node node--reading">读书笔记</span>
+      <span class="orbit-node node--journal">手记</span>
+      <span class="orbit-spark orbit-spark--1">✦</span>
+      <span class="orbit-spark orbit-spark--2">✧</span>
+      <span class="orbit-spark orbit-spark--3">✦</span>
+      <span class="orbit-spark orbit-spark--4">✧</span>
+    </div>
+  </section>
+
+  <section class="shelf" aria-labelledby="shelf-label">
+    <h2 class="shelf-label" id="shelf-label">
+      <span class="eyebrow-line"></span>
+      这里有三个入口
+      <span class="mono">/ THREE ROOMS</span>
+      <span class="eyebrow-line"></span>
+    </h2>
+
+    <div class="shelf-grid">
+      <a class="shelf-card shelf-card--atlas" href="./Winter-Star-Atlas/Winter-Star-Atlas.html">
+        <div class="card-meta">
+          <span>01 / ATLAS</span>
+          <span class="num">01</span>
+        </div>
+        <h3 class="card-title">星图</h3>
+        <p class="card-desc">把散落的念头，放回它们之间。看看哪些想法，正在彼此发光。</p>
+        <span class="card-link">进入星图 <span class="arrow" aria-hidden="true">→</span></span>
+        <div class="card-art atlas-art" aria-hidden="true">
+          <svg viewBox="0 0 300 220" focusable="false">
+            <defs>
+              <radialGradient id="atlas-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#5b8cff" stop-opacity=".36"/>
+                <stop offset="1" stop-color="#5b8cff" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="atlas-line" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#3a6fe8"/>
+                <stop offset=".55" stop-color="#8f86e8"/>
+                <stop offset="1" stop-color="#e5669d"/>
+              </linearGradient>
+            </defs>
+            <circle cx="160" cy="110" r="118" fill="url(#atlas-glow)"/>
+            <g fill="none" stroke="var(--hair-strong)" opacity=".62">
+              <ellipse cx="150" cy="112" rx="132" ry="50" transform="rotate(-21 150 112)"/>
+              <ellipse cx="150" cy="112" rx="104" ry="38" transform="rotate(32 150 112)" stroke-dasharray="3 8"/>
+            </g>
+            <g fill="none" stroke="url(#atlas-line)" stroke-linecap="round">
+              <path d="M24 168 64 116 108 136 146 66 192 94 250 38" stroke-width="1.8"/>
+              <path d="M64 116 88 184 146 66M192 94 232 156" stroke-width="1.1" opacity=".42"/>
+            </g>
+            <g fill="var(--card)" stroke="var(--blue)" stroke-width="2">
+              <circle cx="24" cy="168" r="4"/>
+              <circle cx="64" cy="116" r="5"/>
+              <circle cx="108" cy="136" r="3.5"/>
+              <circle cx="146" cy="66" r="6"/>
+              <circle cx="192" cy="94" r="4"/>
+              <circle cx="250" cy="38" r="3.5"/>
+              <circle cx="88" cy="184" r="3"/>
+              <circle cx="232" cy="156" r="3"/>
+            </g>
+            <circle cx="146" cy="66" r="14" fill="var(--pink)" opacity=".15"/>
+            <circle cx="250" cy="38" r="10" fill="var(--blue)" opacity=".12"/>
+            <path d="M276 108h.5M114 28h.5M198 186h.5" stroke="var(--ink-soft)" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+          </svg>
+        </div>
+      </a>
+
+      <a class="shelf-card shelf-card--reading" href="./reading-notes/index.html">
+        <div class="card-meta">
+          <span>02 / READING</span>
+          <span class="num">02</span>
+        </div>
+        <h3 class="card-title">读书笔记</h3>
+        <p class="card-desc">读过的书，留下来的不只是页码，是慢慢长出来的判断。</p>
+        <span class="card-link">翻开笔记 <span class="arrow" aria-hidden="true">→</span></span>
+        <div class="card-art reading-art" aria-hidden="true">
+          <svg viewBox="0 0 220 170" focusable="false">
+            <defs>
+              <radialGradient id="reading-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#e5669d" stop-opacity=".32"/>
+                <stop offset="1" stop-color="#e5669d" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="116" cy="92" r="92" fill="url(#reading-glow)"/>
+            <g transform="rotate(7 110 92)">
+              <path d="M26 55Q68 38 110 57Q152 38 194 55L194 135Q152 117 110 137Q68 117 26 135Z" fill="var(--card)" stroke="var(--ink-soft)" stroke-opacity=".48" stroke-width="1.4"/>
+              <path d="M26 139Q68 122 110 142Q152 122 194 139" fill="none" stroke="var(--ink-soft)" stroke-opacity=".35" stroke-width="1.1"/>
+              <path d="M110 57V137" stroke="var(--ink-soft)" stroke-opacity=".45" stroke-width="1.2"/>
+              <g fill="none" stroke="var(--ink-soft)" stroke-linecap="round" opacity=".42">
+                <path d="M44 72Q68 64 94 75M44 86Q70 78 94 89M44 100Q64 93 84 101" stroke-width="1.6"/>
+                <path d="M126 75Q152 64 176 72M126 89Q150 78 176 86M126 103Q146 93 166 100" stroke-width="1.6"/>
+              </g>
+              <path d="M158 42v34l-8-7-8 7V42Z" fill="var(--pink)" opacity=".86"/>
+            </g>
+          </svg>
+        </div>
+      </a>
+
+      <a class="shelf-card shelf-card--journal" href="./journal/index.html">
+        <div class="card-meta">
+          <span>03 / JOURNAL</span>
+          <span class="num">03</span>
+        </div>
+        <h3 class="card-title">手记</h3>
+        <p class="card-desc">感想、计划、重要的日子，都可以在一页纸上慢慢说清。</p>
+        <span class="card-link">展开手记 <span class="arrow" aria-hidden="true">→</span></span>
+        <div class="card-art journal-art" aria-hidden="true">
+          <svg viewBox="0 0 220 170" focusable="false">
+            <defs>
+              <radialGradient id="journal-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#cf8325" stop-opacity=".3"/>
+                <stop offset="1" stop-color="#cf8325" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="110" cy="92" r="92" fill="url(#journal-glow)"/>
+            <g transform="rotate(-7 110 92)">
+              <rect x="30" y="46" width="160" height="104" rx="10" fill="var(--card)" stroke="var(--ink-soft)" stroke-opacity=".48" stroke-width="1.4"/>
+              <path d="M34 55L110 104L186 55" fill="none" stroke="var(--ink-soft)" stroke-opacity=".48" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M34 140L84 96M186 140L136 96" fill="none" stroke="var(--ink-soft)" stroke-opacity=".25" stroke-width="1.1"/>
+              <circle cx="170" cy="136" r="19" fill="#cf8325"/>
+              <circle cx="170" cy="136" r="19" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+              <path d="m170 127 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z" fill="#fff8ec" opacity=".92"/>
+            </g>
+          </svg>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span class="site-footer__motto">慢慢读，慢慢写，慢慢长成自己的样子。</span>
+    <span>© 2026 冬日星图 · Winter Star Atlas</span>
+  </div>
+</footer>
+
+<script src="./assets/site.js"></script>
 </body>
 </html>

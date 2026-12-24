@@ -165,8 +165,8 @@ i.fa-solid,i.fa-regular{display:inline-block;width:1em;height:1em;font-style:nor
 <!-- ============ 导航栏 ============ -->
 <nav aria-label="主导航" class="nav-glass sticky top-0 z-50">
   <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
-    <a href="#top" class="flex items-center gap-2 font-extrabold text-base md:text-lg tracking-wide" style="color:var(--text)">
-      <span>☀️</span><span>冬日星图</span><span class="ver-pill">V2.4.4</span>
+    <a href="../index.html" class="flex items-center gap-2 font-extrabold text-base md:text-lg tracking-wide" style="color:var(--text)" title="返回冬日星图首页">
+      <span>☀️</span><span>冬日星图</span><span class="ver-pill">V2.5.0</span>
     </a>
     <div class="hidden md:flex items-center gap-1" id="navLinks">
       <a class="nav-link" data-sec="hero" href="#top">首页</a>
@@ -175,6 +175,8 @@ i.fa-solid,i.fa-regular{display:inline-block;width:1em;height:1em;font-style:nor
       <a class="nav-link" data-sec="map" href="#map">认知地图</a>
       <a class="nav-link" data-sec="search" href="#search">搜索</a>
       <a class="nav-link" data-sec="islands" href="#islands">孤岛</a>
+      <a class="nav-link" href="../reading-notes/index.html">读书笔记</a>
+      <a class="nav-link" href="../journal/index.html">手记</a>
     </div>
     <div class="flex items-center gap-2">
       <button id="themeBtn" class="icon-btn" aria-label="切换深色/浅色模式" title="切换主题">🌓</button>
@@ -189,6 +191,8 @@ i.fa-solid,i.fa-regular{display:inline-block;width:1em;height:1em;font-style:nor
       <a class="nav-link" data-sec="map" href="#map">认知地图</a>
       <a class="nav-link" data-sec="search" href="#search">搜索</a>
       <a class="nav-link" data-sec="islands" href="#islands">孤岛</a>
+      <a class="nav-link" href="../reading-notes/index.html">读书笔记</a>
+      <a class="nav-link" href="../journal/index.html">手记</a>
     </div>
   </div>
 </nav>
@@ -3042,10 +3046,10 @@ function injectMapStyle(){
 <script id="cpk-meta" type="application/json">
 {
   "schema": 1,
-  "pageId": "Winter-Star-Atlas:冬日星图/冬日星图.html",
+  "pageId": "Winter-Star-Atlas:Winter-Star-Atlas/Winter-Star-Atlas.html",
   "kind": "page",
   "title": "冬日星图",
-  "version": "2.4.4",
+  "version": "2.5.0",
   "updated": "2026-12-24",
   "stem": "A",
   "stemName": "奶油云朵",
@@ -3076,8 +3080,19 @@ function injectMapStyle(){
       "name": "孤岛笔记"
     }
   ],
-  "summary": "冬日星图 · v2.4.4：把 flomo 笔记变成可探索的星图——每条笔记是一颗星，每次引用是一条光；页面已去除外链，加载更快。",
+  "summary": "冬日星图 · v2.5.0：把 flomo 笔记变成可探索的星图——每条笔记是一颗星，每次引用是一条光；站点现有星图、读书笔记、手记三个入口。",
   "changelog": [
+    {
+      "version": "2.5.0",
+      "date": "2026-12-24",
+      "title": "三个入口 · 站点合页",
+      "items": [
+        "根目录改为站点首页：星图、读书笔记、手记三个入口并排呈现；星图保留原地址与全部功能，页面不再自动跳转。",
+        "新增读书笔记页与手记页：前者先收录《笔记的方法》（G791-BK01）书目卡，后者先为《给10岁的一封信》留位置，正文尚未收录。",
+        "项目目录与文件名改为英文命名（Winter-Star-Atlas/Winter-Star-Atlas.html、changelog.md、maintenance-guide.md）；页面显示文字与笔记数据保持原样。",
+        "星图顶栏的品牌可返回站点首页，并增加「读书笔记」「手记」入口；本次未改动 flomo 笔记数据、图谱交互、搜索、主题与页面档案。"
+      ]
+    },
     {
       "version": "2.4.4",
       "date": "2026-12-24",
@@ -3267,10 +3282,10 @@ function injectMapStyle(){
     }
   ],
   "file": {
-    "name": "冬日星图/冬日星图.html",
+    "name": "Winter-Star-Atlas/Winter-Star-Atlas.html",
     "location": "Winter-Star-Atlas · 冬日星图目录（单文件页面，内置 355 条笔记快照）",
     "repo": "dongrikeaiknow/Winter-Star-Atlas",
-    "path": "冬日星图/冬日星图.html",
+    "path": "Winter-Star-Atlas/Winter-Star-Atlas.html",
     "commit": null,
     "sha256": "d914d914a9cc83fde2a323b32bb19ea959e8d8891113825162df3117497585a1"
   },

@@ -14,7 +14,7 @@
 
 | 入口 | 地址 | 说明 |
 | --- | --- | --- |
-| 星图 | [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) | 来自 flomo 的 355 条笔记快照，可拖动、缩放、搜索、回顾、查看引用关系；页面外观与全站统一。 |
+| 星图 | [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) | 来自 flomo 的 83 条笔记快照（数据至 2026-08-30），可拖动、缩放、搜索、回顾、查看引用关系；页面外观与全站统一。 |
 | 读书笔记 | [reading-notes/index.html](./reading-notes/index.html) | 读书成果。收录《笔记的方法》（G791-BK01）：卡片只放摘要，正文与可视化阅读各自独立成页。 |
 | 输出成果 | [outputs/index.html](./outputs/index.html) | 读完书后写下的文章。收录《浅薄：你是互联网的奴隶还是主宰者》与《解忧杂货店》读后感，各有一份原文和一份可视化助读。 |
 | 手记 | [journal/index.html](./journal/index.html) | 感想、计划、重要的日子。收录《给10岁的一封信》，同样有原文与可视化助读两种阅读方式。 |
@@ -45,7 +45,7 @@
 - [assets/library.css](./assets/library.css) — 原文页、可视化助读、输出成果列表与临时目录的专属样式，沿用全站配色变量
 - [assets/library.js](./assets/library.js) — 原文页的侧边目录高亮与移动端目录开关
 - [assets/outline.js](./assets/outline.js) — 临时目录页的搜索、层级展开与节点计数
-- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图入口薄壳（V2.10.0，约 73 KB）；应用逻辑与 355 条笔记索引在 [assets/atlas-app.js](./assets/atlas-app.js)，完整正文在首屏后由 [assets/atlas-notes.js](./assets/atlas-notes.js) 按需载入
+- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图入口薄壳（V2.11.0，约 74 KB）；应用逻辑与 83 条笔记索引在 [assets/atlas-app.js](./assets/atlas-app.js)，完整正文在首屏后由 [assets/atlas-notes.js](./assets/atlas-notes.js) 按需载入
 - [tools/fingerprint.py](./tools/fingerprint.py) — 两枚 SHA-256 指纹的计算、写回与校验工具（只用 Python 标准库）
 - [Winter-Star-Atlas/changelog.md](./Winter-Star-Atlas/changelog.md) — 版本更新记录（历史文档）
 - [Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md) — 项目维护交接手册（历史文档）
@@ -94,9 +94,20 @@ python tools/fingerprint.py --write   # 改完页面后重新计算并写回
 
 自 V2.6.0 起，各页面的暖纸配色、宋体标题、细线标签与圆角卡片保持一致；V2.8.0 的原文页、可视化助读与目录页也沿用同一套视觉。星图的宇宙图、每日回顾、认知地图、搜索与孤岛笔记功能保留，并补齐了手机端与夜间模式。
 
+## 最新数据（V2.11.0）
+
+2026-12-25 用最新一次 flomo 导出重灌内置快照：
+
+- 内置 **83 条笔记、45 条引用连接、35 条同主题串珠、24 个主题星团、17 座孤岛**，覆盖 2026-05-16 至 2026-08-30。不是旧数据里删掉 272 条再硬塞新数据，而是整份快照同步为本次导出：旧快照里已不在本次导出中的笔记与失效连接一并清理。
+- 宇宙图按新数据重新布局并预置坐标；认知地图重新生成 7 座山峰：笔记的方法、认知逻辑、灵感问答、夜读成长、索引工具、灵光碎片、食品科学。
+- 重修了「从 flomo 导出更新」的解析：过去带 data-tags 属性的 memo 块会解析不全，现在这份导出可以直接触发导入，得到同样的 83 条。
+- 当前 `assets/atlas-app.js` 约 221 KB（索引与逻辑，索引 83 条），`assets/atlas-notes.js` 约 52 KB。V2.9.0 拆包后的架构没有变，只是包袱轻了：正文包从约 385 KB 降到 52 KB，应用脚本里的索引也从 355 条缩到 83 条，以后再加笔记也沿用同一加载方式。
+
 ## 性能说明
 
-### V2.9.0：拆分数据与按需绘制
+### V2.9.0：拆分数据与按需绘制（当时内置 355 条）
+
+> 以下数字是 V2.9.0 当时的 355 条数据与实测结果，保留作历史对照；当前 83 条数据见上一节。
 
 issue #3 的进一步处理。之前虽然去掉了外链，但每次打开星图仍要一次性下载并解析整个 2.44 MB 的 HTML，里面 2.23 MB 都是 355 条笔记的全文；同时力导向图、认知地图和绘制循环会在后台持续重画，旧内容占用了首屏的解析与主线程时间。
 

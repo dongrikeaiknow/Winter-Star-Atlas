@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>手记 · 冬日星图</title>
-<meta name="description" content="冬日星图的手记：关于感想、计划和重要日子的记录。每封信都有摘要、原文与可视化助读。">
+<meta name="description" content="冬日星图的手记：把想做的事放进计划，把此刻的想法放进感想，把不舍得忘记的一天放进日记。">
 <meta name="theme-color" content="#f4f1ea">
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
@@ -34,35 +34,113 @@
 
 <main class="page-main" id="main">
   <section class="page-hero" aria-labelledby="page-title">
-    <p class="eyebrow"><span class="eyebrow-line"></span> JOURNAL · 感想 / 计划 / 重要日记</p>
+    <p class="eyebrow"><span class="eyebrow-line"></span> JOURNAL · 计划 / 感想 / 日记</p>
     <h1 class="page-title" id="page-title">手<em>记</em></h1>
-    <p class="page-lede">不是每件事都要成为文章。有些只是当下的想法、还没成形的计划，或者一个不想忘记的日子。把它们放在这里，慢慢说清。</p>
+    <p class="page-lede">有些是准备去做的事，有些是此刻的想法，还有些只是不想忘记的一天。把它们分开放在这里：计划、感想、日记，各自慢慢长。</p>
   </section>
 
-  <section class="letter-wall" id="letters" aria-labelledby="letter-heading">
-    <h2 class="section-label" id="letter-heading">
-      <span class="eyebrow-line"></span>
-      第一封
-      <span class="mono">/ LETTER 01 · 已收录</span>
-    </h2>
+  <nav class="journal-jumps" aria-label="手记分类">
+    <a class="journal-jump" href="#plans">
+      <span class="journal-jump__num" aria-hidden="true">01</span>
+      <span class="journal-jump__text"><strong>计划</strong><small>想做的事，先铺一条路</small></span>
+      <span class="journal-jump__arrow" aria-hidden="true">↓</span>
+    </a>
+    <a class="journal-jump" href="#reflections">
+      <span class="journal-jump__num" aria-hidden="true">02</span>
+      <span class="journal-jump__text"><strong>感想</strong><small>读完后留下的回声</small></span>
+      <span class="journal-jump__arrow" aria-hidden="true">↓</span>
+    </a>
+    <a class="journal-jump" href="#diary">
+      <span class="journal-jump__num" aria-hidden="true">03</span>
+      <span class="journal-jump__text"><strong>日记</strong><small>不想忘记的寻常一天</small></span>
+      <span class="journal-jump__arrow" aria-hidden="true">↓</span>
+    </a>
+  </nav>
 
-    <article class="letter-card" aria-labelledby="letter-title">
-      <div class="letter-card__body">
-        <div class="letter-card__meta">
-          <span>TO · 十岁</span>
-          <span>2026.04.22 · 一封信</span>
+  <!-- 01 · 计划 -->
+  <section class="journal-section journal-section--plans" id="plans" aria-labelledby="plans-heading">
+    <header class="journal-section__head">
+      <h2 class="journal-section__title" id="plans-heading">计划</h2>
+      <p class="journal-section__sub">PLANS · 01</p>
+    </header>
+    <p class="journal-section__desc">想去的地方、想做的事，以及为它们铺好的路。计划写下来，是为了慢慢把它过成日常。</p>
+
+    <article class="plan-card" aria-labelledby="plan-knowledge-title">
+      <div class="plan-card__body">
+        <div class="plan-card__meta">
+          <span>HAND NOTE · 大计划</span>
+          <span>2026.12.25 收录</span>
         </div>
-        <h2 id="letter-title">给10岁的一封信</h2>
-        <p>二十岁的自己回头写给十岁的自己：世界、幸福、经济、朋友、职业与意义都在变化，但有些东西值得留下来——好奇、梦想、真实的感受，以及慢慢长大的勇气。</p>
-        <div class="entry-actions" aria-label="两种阅读方式">
-          <a class="action-pill action-pill--primary" href="./articles/letter-to-ten.html">读原文 <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="action-pill" href="./articles/letter-to-ten.visual.html">可视化阅读 <span class="arrow" aria-hidden="true">→</span></a>
+        <h3 id="plan-knowledge-title">知识管理系统 · 大计划</h3>
+        <p>从六色标注、笔记、索引、思维导图，到输出、flomo 与「生成核」：一套会生长、也更温柔的学习系统。把读过的、想过的，慢慢长成自己的知识。</p>
+        <div class="plan-card__tags" aria-label="计划概览">
+          <span>7 个章节</span>
+          <span>6 则附录</span>
+          <span>6 色标注</span>
+        </div>
+        <div class="entry-actions">
+          <a class="action-pill action-pill--primary" href="./plans/knowledge-system.html">打开大计划 <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
-      <div class="letter-seal" aria-hidden="true">
-        <div>十岁<small>LETTER · 01</small></div>
+      <div class="plan-card__paper" aria-hidden="true">
+        <div class="plan-card__sheet">
+          <span>HAND NOTE · 01</span>
+          <strong>大<br>计划</strong>
+          <span>2026.12.25</span>
+        </div>
       </div>
     </article>
+  </section>
+
+  <!-- 02 · 感想 -->
+  <section class="journal-section journal-section--reflections" id="reflections" aria-labelledby="reflections-heading">
+    <header class="journal-section__head">
+      <h2 class="journal-section__title" id="reflections-heading">感想</h2>
+      <p class="journal-section__sub">REFLECTIONS · 02</p>
+    </header>
+    <p class="journal-section__desc">读书、生活里被什么触动了，就留在这里。不是每件事都要成为文章，有些只是当下的回声。</p>
+
+    <div class="letter-wall" id="letters" aria-labelledby="letter-heading">
+      <h3 class="section-label" id="letter-heading">
+        <span class="eyebrow-line"></span>
+        第一封
+        <span class="mono">/ LETTER 01 · 已收录</span>
+      </h3>
+
+      <article class="letter-card" aria-labelledby="letter-title">
+        <div class="letter-card__body">
+          <div class="letter-card__meta">
+            <span>TO · 十岁</span>
+            <span>2026.04.22 · 一封信</span>
+          </div>
+          <h2 id="letter-title">给10岁的一封信</h2>
+          <p>二十岁的自己回头写给十岁的自己：世界、幸福、经济、朋友、职业与意义都在变化，但有些东西值得留下来——好奇、梦想、真实的感受，以及慢慢长大的勇气。</p>
+          <div class="entry-actions" aria-label="两种阅读方式">
+            <a class="action-pill action-pill--primary" href="./articles/letter-to-ten.html">读原文 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="action-pill" href="./articles/letter-to-ten.visual.html">可视化阅读 <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="letter-seal" aria-hidden="true">
+          <div>十岁<small>LETTER · 01</small></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 · 日记 -->
+  <section class="journal-section journal-section--diary" id="diary" aria-labelledby="diary-heading">
+    <header class="journal-section__head">
+      <h2 class="journal-section__title" id="diary-heading">日记</h2>
+      <p class="journal-section__sub">DIARY · 03</p>
+    </header>
+    <p class="journal-section__desc">不必等特别的日子。想记下的天气、心情和小事，都可以放在这里。</p>
+    <div class="journal-empty">
+      <div class="journal-empty__mark" aria-hidden="true">日</div>
+      <div>
+        <h3>这一栏，先留白。</h3>
+        <p>日记还没开始写。等一个不舍得忘记的日子，再来放第一篇。</p>
+      </div>
+    </div>
   </section>
 
 </main>
@@ -74,7 +152,7 @@
       <span>© 2026 冬日星图 · Winter Star Atlas</span>
     </div>
   </div>
-  <p class="site-footer__fineprint">感想 · 计划 · 重要日子 · 单独放在手记里</p>
+  <p class="site-footer__fineprint">计划 · 感想 · 日记 · 各自放在手记里</p>
 </footer>
 
 <script src="../assets/site.js"></script>
@@ -86,17 +164,28 @@
 {
   "pageId": "winter-star-atlas:journal",
   "title": "手记 · 冬日星图",
-  "version": "0.5.0",
-  "updated": "2026-12-24",
-  "summary": "手记自己的房间：关于感想、计划和重要日子的记录。《给10岁的一封信》已收录原文与可视化助读，卡片保留摘要和两种阅读入口。",
-  "file": { "path": "journal/index.html", "repo": "dongrikeaiknow/Winter-Star-Atlas", "name": "index.html", "sha256": "842d40a524f87832a60dbfad0142e4c940ff09e6c5c0e54b192ed80eb1bd7217" },
-  "page": { "sha256": "446b24f55bc17adfdbf48c7cb56febd30e8e81f194f8c990ffa04f3f3788c8ff" },
+  "version": "0.6.0",
+  "updated": "2026-12-25",
+  "summary": "手记重新分为「计划」「感想」「日记」三类：计划收录第一份《知识管理系统 · 大计划》，感想收录《给10岁的一封信》，日记暂时留白。",
+  "file": { "path": "journal/index.html", "repo": "dongrikeaiknow/Winter-Star-Atlas", "name": "index.html", "sha256": "c9e6e82cc2f9aef8720ac98dd3d0eeb90c474478bc4ed23a7882350afe617748" },
+  "page": { "sha256": "74e63f4219c30fbda4e61e170b5a23b2e4e75666e0469c75ce143356e3d30caf" },
   "feedback": { "repo": "dongrikeaiknow/Winter-Star-Atlas" },
   "sections": [
     { "id": "main", "name": "本页导语" },
-    { "id": "letters", "name": "第一封" }
+    { "id": "plans", "name": "计划" },
+    { "id": "reflections", "name": "感想" },
+    { "id": "diary", "name": "日记" }
   ],
   "changelog": [
+    {
+      "version": "0.6.0",
+      "date": "2026-12-25",
+      "title": "手记分成三栏，大计划也住进来了",
+      "items": [
+        "手记分为「计划」「感想」「日记」三栏：感想栏继续收录《给10岁的一封信》，日记栏暂时留白，等第一篇日记再开张。",
+        "新栏目「计划」收录第一份大计划《知识管理系统 · 大计划》：一张从头到尾都保留原文的计划页，同时把六色标注、批注规则、快速启动与七章结构整理成可读的视觉页面。"
+      ]
+    },
     {
       "version": "0.5.0",
       "date": "2026-12-24",

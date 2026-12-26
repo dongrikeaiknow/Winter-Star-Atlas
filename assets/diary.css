@@ -1,0 +1,846 @@
+/* ============================================================
+   diary.css · 冬日星图
+   手记「日记」时间线，以及独立日记原文页
+   只服务于 journal/index.html #diary 与 journal/diary/*.html；
+   不改写 markdown-export 与 library 的既有行为。
+   ============================================================ */
+
+/* ---------- 手记页 · 日记时间线 ---------- */
+
+.diary-timeline {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  position: relative;
+  max-width: 900px;
+}
+
+.diary-timeline::before {
+  content: "";
+  position: absolute;
+  left: 108px;
+  top: 16px;
+  bottom: 30px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--teal) 0%, var(--hair-strong) 16%, var(--hair-strong) 84%, transparent 100%);
+  opacity: 0.75;
+}
+
+.diary-year {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 34px 0 14px 134px;
+  padding: 0;
+}
+
+.diary-year:first-child {
+  margin-top: 8px;
+}
+
+.diary-year__num {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+}
+
+.diary-year__count {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.diary-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 26px;
+  padding: 7px 0 16px;
+}
+
+.diary-row::before {
+  content: "";
+  position: absolute;
+  left: 104px;
+  top: 31px;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--amber);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 5px var(--paper);
+}
+
+.diary-row--feature::before {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.diary-row__when {
+  padding-top: 23px;
+  text-align: right;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.diary-row__when time {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.diary-row__when span {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  opacity: 0.82;
+}
+
+.diary-note {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 22px 26px 20px;
+  border: 1px solid var(--hair);
+  border-radius: 24px;
+  background: linear-gradient(140deg, var(--card-soft), var(--card) 58%);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.diary-row--feature .diary-note {
+  border-color: var(--hair-strong);
+  background:
+    radial-gradient(120% 150% at 100% 0%, var(--amber-soft) 0%, transparent 58%),
+    linear-gradient(140deg, var(--card-journal-a), var(--card) 74%);
+  box-shadow: 0 18px 44px -34px rgba(30, 37, 52, 0.42);
+}
+
+.diary-row--feature .diary-note::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 24px;
+  bottom: 24px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--amber), var(--pink));
+}
+
+@media (hover: hover) {
+  .diary-note:hover {
+    transform: translateY(-2px);
+    border-color: var(--hair-strong);
+    box-shadow: 0 22px 42px -32px rgba(30, 37, 52, 0.38);
+  }
+}
+
+.diary-note__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 9px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+}
+
+.diary-note__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+}
+
+.diary-note__title {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.diary-note__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.diary-note__title a:hover,
+.diary-note__title a:focus-visible {
+  color: var(--amber);
+}
+
+.diary-row--feature .diary-note__title {
+  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+}
+
+.diary-note__excerpt {
+  max-width: 39em;
+  margin: 0 0 15px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+
+.diary-note__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.diary-note__range {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+}
+
+.diary-note__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.diary-note__link .arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.diary-note__link:hover,
+.diary-note__link:focus-visible {
+  color: var(--amber);
+  border-bottom-color: var(--amber);
+}
+
+.diary-note__link:hover .arrow,
+.diary-note__link:focus-visible .arrow {
+  transform: translateX(3px);
+}
+
+.diary-timeline__note {
+  max-width: 900px;
+  margin: 30px 0 0 134px;
+  padding: 13px 18px;
+  border-left: 2px solid var(--hair-strong);
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.diary-timeline__note strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* 手记页 · 第二封信的间距与印章色 */
+.letter-wall .letter-card + .section-label {
+  margin-top: 46px;
+}
+
+.letter-card__meta .letter-card__kind {
+  color: var(--ink-soft);
+}
+
+.letter-card--second {
+  background:
+    radial-gradient(110% 140% at 100% 0%, var(--teal-soft) 0%, transparent 58%),
+    linear-gradient(135deg, var(--card) 0%, var(--paper) 100%);
+}
+
+.letter-card--second .letter-seal {
+  background: linear-gradient(145deg, var(--teal) 0%, #1f756b 100%);
+  color: #fff;
+}
+
+.letter-card__summary {
+  margin-bottom: 4px;
+}
+
+.letter-card__note {
+  margin: -2px 0 0;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  line-height: 1.8;
+}
+
+/* 感想数量的小提示（不取代原有 section-label） */
+.reflection-count {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- 独立日记原文页 ---------- */
+
+.diary-page .diary-main {
+  --accent: var(--amber);
+  --accent-soft: var(--amber-soft);
+}
+
+.diary-topbar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.diary-topbar-link:hover,
+.diary-topbar-link:focus-visible {
+  color: var(--amber);
+  border-bottom-color: var(--amber);
+}
+
+.diary-hero .article-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18em;
+  overflow-wrap: anywhere;
+}
+
+.diary-hero .article-title__code {
+  margin: 0;
+  font-size: clamp(0.68rem, 1.2vw, 0.82rem);
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+}
+
+.diary-hero-title {
+  display: block;
+  font-size: clamp(1.95rem, 5vw, 3.6rem);
+  line-height: 1.28;
+  letter-spacing: 0.02em;
+}
+
+.diary-hero .article-dek {
+  max-width: 38em;
+  margin-bottom: 22px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.diary-range-banner {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 3px 14px;
+  max-width: 100%;
+  margin: 0 0 22px;
+  padding: 12px 18px;
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  background: var(--card-soft);
+  line-height: 1.6;
+}
+
+.diary-range-banner--month {
+  grid-template-columns: auto auto;
+}
+
+.diary-range-banner__label {
+  grid-column: 1 / -1;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.diary-range-banner strong {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+
+.diary-range-banner small {
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.diary-page--featured .diary-range-banner {
+  border-color: transparent;
+  background:
+    linear-gradient(135deg, var(--amber-soft), var(--card) 78%);
+  box-shadow: 0 14px 34px -30px rgba(30, 37, 52, 0.35);
+}
+
+.diary-page--featured .diary-range-banner__label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.diary-page--featured .diary-range-banner strong {
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.diary-page--featured .diary-main > .diary-hero {
+  position: relative;
+}
+
+.diary-page--featured .diary-main > .diary-hero::after {
+  content: "TEMPORARY · MONTHLY REVIEW";
+  position: absolute;
+  top: 4px;
+  right: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  opacity: 0.78;
+}
+
+.diary-paper {
+  margin: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.diary-paper > :first-child {
+  margin-top: 0;
+}
+
+.diary-paper > h2:not(:first-child),
+.diary-paper > h3:not(:first-child),
+.diary-paper > h4:not(:first-child) {
+  margin-top: 1.65em;
+}
+
+.diary-paper p {
+  margin: 0 0 1.05em;
+}
+
+.diary-paper h2,
+.diary-paper h3,
+.diary-paper h4 {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.diary-paper h2 {
+  font-size: 1.24em;
+  line-height: 1.55;
+}
+
+.diary-paper h3 {
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+.diary-paper h4 {
+  font-size: 1.02em;
+  line-height: 1.65;
+}
+
+.diary-paper .diary-ol {
+  padding-left: 1.5em;
+  margin: 0.5em 0 1.1em;
+  color: var(--ink);
+  font-size: 0.98em;
+  line-height: 2.04;
+}
+
+.diary-paper .diary-ol > li {
+  margin: 0.35em 0;
+  padding-left: 0.25em;
+}
+
+.diary-paper .diary-ol > li::marker {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.diary-paper .diary-circle-list {
+  list-style: none;
+  margin: 0.35em 0 0.8em;
+  padding: 0;
+  line-height: 2.04;
+}
+
+.diary-paper .diary-circle-list > li {
+  margin: 0.42em 0;
+}
+
+.diary-paper .diary-circle-list > li::marker {
+  color: var(--amber);
+}
+
+.diary-paper .diary-image-note {
+  margin: 1.15em 0;
+  color: var(--ink-soft);
+  font-size: 0.9em;
+  line-height: 1.9;
+}
+
+.diary-image-marker {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border: 1px dashed var(--hair-strong);
+  border-radius: 999px;
+  background: var(--card-soft);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  letter-spacing: 0.03em;
+}
+
+.diary-source-note {
+  margin-top: 26px;
+}
+
+.diary-paper + .source-note {
+  margin-top: 26px;
+}
+
+.diary-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 760px;
+  margin: 38px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+.diary-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 15px 18px;
+  border: 1px solid var(--hair);
+  border-radius: 18px;
+  background: var(--card-soft);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.diary-pager__link:hover,
+.diary-pager__link:focus-visible {
+  border-color: var(--hair-strong);
+  background: var(--card);
+  transform: translateY(-1px);
+}
+
+.diary-pager__dir {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+}
+
+.diary-pager__link strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.diary-pager__link--next {
+  text-align: right;
+}
+
+.diary-pager__empty {
+  display: flex;
+  align-items: center;
+  min-height: 70px;
+  padding: 15px 18px;
+  border: 1px dashed var(--hair);
+  border-radius: 18px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.diary-pager__empty--next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.diary-switch {
+  max-width: 760px;
+}
+
+.diary-switch .article-switch__actions .action-pill {
+  white-space: normal;
+  text-align: center;
+}
+
+/* 日记页 · Markdown 导出按钮与原文纸面的轻微收边（不改导出组件自身样式） */
+.diary-page .markdown-tools {
+  margin-bottom: 14px;
+}
+
+.diary-page .original-paper.diary-paper {
+  background:
+    radial-gradient(100% 70% at 100% 0%, var(--card-soft) 0%, transparent 62%),
+    var(--card);
+}
+
+.diary-page--featured .original-paper.diary-paper {
+  background:
+    radial-gradient(100% 70% at 100% 0%, var(--amber-soft) 0%, transparent 58%),
+    var(--card);
+}
+
+/* 长英文/公式在手机上也不会撑破纸面 */
+.diary-paper blockquote,
+.diary-paper code,
+.diary-paper pre {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.diary-paper pre {
+  overflow-x: auto;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 760px) {
+  .diary-timeline::before {
+    left: 7px;
+    top: 14px;
+    bottom: 24px;
+  }
+
+  .diary-year {
+    margin: 28px 0 11px 28px;
+    gap: 9px;
+  }
+
+  .diary-year:first-child {
+    margin-top: 6px;
+  }
+
+  .diary-year__num {
+    font-size: 1.55rem;
+  }
+
+  .diary-year__count {
+    font-size: 9px;
+  }
+
+  .diary-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0 0 14px 28px;
+  }
+
+  .diary-row::before {
+    left: 1px;
+    top: 32px;
+    width: 9px;
+    height: 9px;
+    box-shadow: 0 0 0 4px var(--paper);
+  }
+
+  .diary-row__when {
+    padding: 0 0 7px 2px;
+    text-align: left;
+  }
+
+  .diary-row__when time {
+    display: inline;
+    font-size: 11px;
+  }
+
+  .diary-row__when span {
+    display: inline;
+    margin-left: 8px;
+    font-size: 9px;
+  }
+
+  .diary-note {
+    padding: 19px 18px 17px;
+    border-radius: 21px;
+  }
+
+  .diary-row--feature .diary-note::before {
+    top: 19px;
+    bottom: 19px;
+  }
+
+  .diary-note__title {
+    font-size: 1.42rem;
+  }
+
+  .diary-row--feature .diary-note__title {
+    font-size: 1.6rem;
+  }
+
+  .diary-note__excerpt {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .diary-note__foot {
+    gap: 6px 12px;
+  }
+
+  .diary-timeline__note {
+    margin: 24px 0 0 28px;
+    padding: 11px 14px;
+    font-size: 11.5px;
+  }
+
+  .letter-wall .letter-card + .section-label {
+    margin-top: 36px;
+  }
+
+  .diary-page .diary-main {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .diary-topbar-link {
+    font-size: 9px;
+  }
+
+  .diary-range-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    width: 100%;
+    padding: 11px 14px;
+  }
+
+  .diary-range-banner strong {
+    font-size: 12px;
+  }
+
+  .diary-page--featured .diary-main > .diary-hero::after {
+    display: none;
+  }
+
+  .diary-page--featured .diary-range-banner strong {
+    font-size: 14px;
+  }
+
+  .diary-page .original-paper.diary-paper {
+    padding: 23px 18px;
+    border-radius: 21px;
+  }
+
+  .diary-paper {
+    font-size: 15px;
+  }
+
+  .diary-paper h2 {
+    font-size: 1.14em;
+  }
+
+  .diary-pager {
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .diary-pager__link {
+    padding: 12px 13px;
+    border-radius: 16px;
+  }
+
+  .diary-pager__link strong {
+    font-size: 14px;
+  }
+
+  .diary-pager__empty {
+    min-height: 62px;
+    padding: 12px 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .diary-pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .diary-pager__link--next {
+    text-align: left;
+  }
+
+  .diary-pager__empty--next {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .diary-note__foot {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diary-note,
+  .diary-note__link,
+  .diary-note__link .arrow,
+  .diary-pager__link,
+  .diary-topbar-link {
+    transition: none;
+  }
+
+  .diary-note:hover,
+  .diary-pager__link:hover {
+    transform: none;
+  }
+
+  .diary-note__link:hover .arrow {
+    transform: none;
+  }
+}

@@ -775,9 +775,20 @@ html[data-theme="dark"] .atlas-page .pill-btn.on.accent {
   color: var(--ink);
 }
 
-/* 旧分类树浮层 */
+/* ============================================================
+   v2.14 图谱内左侧分类树（整体重建，样式只在这里维护）
+   暖纸浮层 + 圆点按钮 + ★ 主分类标记；明暗主题都用站点 token。
+   ============================================================ */
 
 .atlas-page .graph-tagtree {
+  position: absolute;
+  left: 12px;
+  top: 100px;
+  width: 236px;
+  max-height: calc(100% - 118px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px 8px 10px;
   border: 1px solid var(--hair);
   border-radius: 18px;
   background: var(--glass-card);
@@ -785,15 +796,341 @@ html[data-theme="dark"] .atlas-page .pill-btn.on.accent {
   box-shadow: var(--shadow-soft);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
+  font-size: 12px;
+  z-index: 35;
+  scrollbar-width: thin;
 }
 
 .atlas-page .graph-tagtree .gt-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 4px;
+  padding: 3px 5px 7px;
+  border-bottom: 1px solid var(--hair);
   color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.atlas-page .graph-tagtree .gt-ico {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.atlas-page .graph-tagtree .gt-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.atlas-page .graph-tagtree .gt-toggle {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.atlas-page .graph-tagtree .gt-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.atlas-page .graph-tagtree .gt-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 5px;
+  border-radius: 9px;
+  color: var(--ink);
+  line-height: 1.55;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .atlas-page .graph-tagtree .gt-row:hover {
-  border-radius: 8px;
   background: var(--blue-soft);
+}
+
+.atlas-page .graph-tagtree .gt-row:focus-visible {
+  box-shadow: 0 0 0 2px var(--blue);
+}
+
+.atlas-page .graph-tagtree .gt-row.sel {
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.atlas-page .graph-tagtree .gt-row.hidden {
+  display: none;
+}
+
+.atlas-page .graph-tagtree .gt-tw {
+  flex: 0 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.62;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease, color 0.15s ease;
+}
+
+.atlas-page .graph-tagtree .gt-tw:hover {
+  opacity: 1;
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.atlas-page .graph-tagtree .gt-tw:focus-visible,
+.atlas-page .graph-tagtree .gt-dot:focus-visible,
+.atlas-page .graph-tagtree .gt-star:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.atlas-page .graph-tagtree .gt-tw.stub {
+  opacity: 0.25;
+  cursor: default;
+  background: none;
+  color: inherit;
+  pointer-events: none;
+}
+
+.atlas-page .graph-tagtree .gt-dot {
+  flex: 0 0 11px;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(30, 37, 52, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.atlas-page .graph-tagtree .gt-dot:hover {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 3px var(--blue-soft),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+[data-theme="dark"] .atlas-page .graph-tagtree .gt-dot {
+  box-shadow: 0 0 0 1px rgba(237, 242, 251, 0.22),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.28);
+}
+
+.atlas-page .graph-tagtree .gt-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.atlas-page .graph-tagtree .gt-cnt {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-left: 2px;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  opacity: 0.58;
+}
+
+.atlas-page .graph-tagtree .gt-star {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--amber);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.22;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.atlas-page .graph-tagtree .gt-row:hover .gt-star {
+  opacity: 0.65;
+}
+
+.atlas-page .graph-tagtree .gt-star:hover {
+  opacity: 1;
+  background: rgba(207, 131, 37, 0.12);
+}
+
+.atlas-page .graph-tagtree .gt-row.primary .gt-star {
+  opacity: 1;
+  color: #fff;
+  background: var(--amber);
+  box-shadow: 0 1px 4px rgba(207, 131, 37, 0.35);
+  font-weight: 700;
+}
+
+.atlas-page .graph-tagtree .gt-row.primary .gt-name {
+  font-weight: 700;
+}
+
+.atlas-page .graph-tagtree .gt-star.stub {
+  opacity: 0.16;
+  color: var(--ink-soft);
+  cursor: default;
+  pointer-events: none;
+  background: transparent;
+}
+
+/* v2.14：自定义色清除（树圆点、搜索树与调色板共用同一份 override，清除后所有视图一起回落） */
+.atlas-page .graph-tagtree .gt-clear {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 18px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.62;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.atlas-page .graph-tagtree .gt-clear:hover,
+.atlas-page .graph-tagtree .gt-clear:focus-visible {
+  opacity: 1;
+  color: var(--ink);
+  background: rgba(127, 127, 127, 0.14);
+}
+
+.atlas-page .graph-tagtree .gt-clear:focus-visible {
+  outline: 2px solid var(--cat-blue, #3a6fe8);
+  outline-offset: 1px;
+}
+
+/* 收起态：只留一颗胶囊 */
+
+.atlas-page .graph-tagtree.collapsed {
+  left: 12px;
+  top: 12px;
+  width: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.atlas-page .graph-tagtree.collapsed:hover {
+  transform: translateY(-1px);
+}
+
+.atlas-page .graph-tagtree.collapsed .gt-tree {
+  display: none;
+}
+
+.atlas-page .graph-tagtree.collapsed .gt-head {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: 4px;
+}
+
+.atlas-page .graph-tagtree.collapsed .gt-head .gt-toggle {
+  display: none;
+}
+
+.atlas-page .graph-tagtree.collapsed .gt-head .gt-text {
+  flex: 0 0 auto;
+  color: var(--ink);
+}
+
+/* 选中笔记后的详情：连通星群说明行 */
+
+.atlas-page .comp-note {
+  margin: 2px 16px 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  background: linear-gradient(120deg, var(--paper), var(--blue-soft));
+  color: var(--ink);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.atlas-page .comp-note.is-muted {
+  background: var(--paper);
+  color: var(--ink-soft);
+}
+
+[data-theme="dark"] .atlas-page .comp-note {
+  background: linear-gradient(120deg, var(--paper), var(--blue-soft));
+}
+
+/* 孤岛 / 不可见时的温和提示条 */
+
+.atlas-page .gx-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 104px;
+  transform: translate(-50%, 6px);
+  max-width: calc(100% - 28px);
+  padding: 8px 14px;
+  border: 1px solid var(--hair);
+  border-radius: 9999px;
+  background: var(--glass-card);
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+  z-index: 41;
+}
+
+.atlas-page .gx-toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
 }
 
 /* ---------- 每日回顾 / 搜索 / 孤岛 ---------- */
@@ -1028,13 +1365,24 @@ html[data-theme="dark"] .atlas-page .pill-btn.on.accent {
   .atlas-page #graphWrap .graph-tagtree {
     top: 88px;
     left: 10px;
-    width: min(228px, calc(100% - 20px));
+    width: min(220px, calc(100% - 20px));
     max-height: calc(100% - 178px);
+    font-size: 11.5px;
   }
 
   .atlas-page #graphWrap .graph-tagtree.collapsed {
     top: 88px;
     left: 10px;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 5px 10px;
+  }
+
+  .atlas-page #graphWrap .gx-toast {
+    bottom: 72px;
+    padding: 7px 12px;
+    font-size: 11px;
   }
 
   /* 时间演化条：允许滑杆收缩，日期不再把布局撑破 */

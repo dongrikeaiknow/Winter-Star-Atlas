@@ -766,3 +766,21 @@ html[data-theme="dark"] .plan-appendix[open] .plan-appendix__toggle { color: #18
   .plan-progress__bar, .plan-sheet, .legend-card, .quick-step { transition: none !important; }
   .plan-sheet { transform: none !important; }
 }
+
+/* ---------- 原文 ⇄ 可视化 的页顶切换 ---------- */
+
+.plan-main > .plan-topbar {
+  max-width: none;
+  margin: 2px 0 -4px;
+}
+
+@media (max-width: 600px) {
+  .plan-main > .plan-topbar {
+    margin-bottom: 0;
+  }
+}
+
+/* ---------- 宽屏桌面（如 1024px）下隔离既有装饰溢出，避免整页横向滚动 ---------- */
+.plan-main {
+  overflow-x: clip;
+}

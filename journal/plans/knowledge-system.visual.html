@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识管理系统 · 可视化总览 · 冬日星图</title>
+<meta name="description" content="《知识管理系统 · 大计划》可视化助读：四站主轨与三条暗线、六色标注、笔记与索引、思维导图、输出、flomo、生成核、学习闭环与原文地图。">
+<meta name="theme-color" content="#f4f1ea">
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/page-kit.css">
+<link rel="stylesheet" href="../../assets/library.css">
+<link rel="stylesheet" href="../../assets/knowledge-map.css">
+</head>
+<body class="inner-page page-journal visual-page vis-kmap">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header site-header--subpage">
+  <div class="site-header__inner">
+    <a class="site-back" href="../../index.html" aria-label="返回冬日星图首页">
+      <span class="site-back__arrow" aria-hidden="true">←</span>
+      <span>返回首页</span>
+    </a>
+    <div class="header-tools">
+      <button class="pk-feedback-link" type="button" data-pk-open="feedback" aria-label="给手记反馈" title="给手记反馈">
+        <span class="pk-feedback-link__dot" aria-hidden="true"></span>反馈
+      </button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换明暗模式" title="切换明暗模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="visual-main" id="main">
+  <div class="article-topbar">
+    <a class="breadcrumb" href="../index.html"><span class="breadcrumb__arrow" aria-hidden="true">←</span>手记</a>
+    <nav class="reading-switch" aria-label="阅读模式">
+      <a href="./knowledge-system.html">原文<span class="reading-switch__tag">READ</span></a>
+      <a href="./knowledge-system.visual.html" aria-current="page">可视化<span class="reading-switch__tag">VISUAL</span></a>
+    </nav>
+  </div>
+
+  <header class="visual-hero">
+    <svg class="kmap-sky" viewBox="0 0 300 210" fill="none" aria-hidden="true" focusable="false">
+      <circle cx="212" cy="72" r="58" stroke="var(--k-amber)" stroke-opacity=".16" stroke-dasharray="2 7"/>
+      <circle cx="212" cy="72" r="34" stroke="var(--k-amber)" stroke-opacity=".14"/>
+      <path d="M42 168 L94 118 L138 132 L182 82 L212 72 L250 40 M182 82 L236 118 L262 154" stroke="var(--k-amber)" stroke-opacity=".32" stroke-width="1.2" stroke-dasharray="1 6" stroke-linecap="round"/>
+      <path d="M138 132 L164 172 M94 118 L68 82" stroke="var(--k-amber)" stroke-opacity=".2" stroke-width="1.1" stroke-dasharray="1 6" stroke-linecap="round"/>
+      <circle cx="42" cy="168" r="3.2" fill="var(--k-amber)" fill-opacity=".5"/>
+      <circle cx="94" cy="118" r="4" fill="var(--k-pink-solid)" fill-opacity=".64"/>
+      <circle cx="138" cy="132" r="3.2" fill="var(--k-blue-solid)" fill-opacity=".58"/>
+      <circle cx="182" cy="82" r="4.4" fill="var(--k-amber)" fill-opacity=".62"/>
+      <circle cx="212" cy="72" r="6" fill="var(--k-green-solid)" fill-opacity=".5"/>
+      <circle cx="250" cy="40" r="2.8" fill="var(--k-purple-solid)" fill-opacity=".55"/>
+      <circle cx="262" cy="154" r="3" fill="var(--k-amber)" fill-opacity=".45"/>
+      <circle cx="236" cy="118" r="2.2" fill="var(--k-amber)" fill-opacity=".45"/>
+      <circle cx="68" cy="82" r="2.2" fill="var(--k-amber)" fill-opacity=".4"/>
+      <circle cx="164" cy="172" r="2.4" fill="var(--k-amber)" fill-opacity=".4"/>
+      <path d="M272 34 v8 M268 38 h8 M72 196 v6 M69 199 h6" stroke="var(--k-amber)" stroke-opacity=".4" stroke-linecap="round"/>
+    </svg>
+    <p class="eyebrow"><span class="eyebrow-line"></span> VISUAL READING · 知识管理系统</p>
+    <h1>把读过的，<br><em>收成自己的星图</em><span class="visual-hero__sub">《知识管理系统 · 大计划》可视化助读 · 从看书标注到生成核</span></h1>
+    <p class="visual-hero__dek">六种颜色、七章方法、六则工具。这张星图不复述全文，只把《知识管理系统 · 大计划》里最关键的模块、顺序与回路摊开：先看见全貌，再决定从哪一站上车。</p>
+    <div class="visual-hero__tags"><span class="visual-tag">系统全景</span><span class="visual-tag">六色标注</span><span class="visual-tag">笔记 · 索引 · 导图</span><span class="visual-tag">输出 · flomo</span><span class="visual-tag">生成核</span><span class="visual-tag">原文地图</span></div>
+    <p class="kmap-hero-note"><b>读图约定</b> 本页只做提炼与串联，原文才是唯一底稿；每一节右上方都有回到原文的坐标。</p>
+  </header>
+
+  <div class="visual-layout">
+
+    <!-- 01 · 系统全景 -->
+    <section class="kmap-section" id="visual-1">
+      <header class="kmap-head">
+        <div class="kmap-head__main">
+          <span class="kmap-num" aria-hidden="true">01</span>
+          <div class="kmap-head__text">
+            <p class="kmap-kicker">THE WHOLE MAP · 系统全景</p>
+            <h2>一张星图：四站主轨，三条暗线</h2>
+          </div>
+        </div>
+        <a class="kmap-origin" href="./knowledge-system.html#appendix-06"><span class="kmap-origin__label">原文</span> 附录六 · 系统总览<span class="kmap-origin__arrow" aria-hidden="true">↗</span></a>
+      </header>
+      <p class="kmap-lede">这套系统要解决的不是“怎么记得更多”，而是让看过的内容经过<strong>筛选、消化、结构化与表达</strong>，最后找得到、连得上、用得出。先看主线上的四站，再看托住它的三条线。</p>
+      <div class="kmap-map">
+        <ol class="kmap-track" aria-label="知识管理系统四站主轨">
+          <li class="kmap-station kmap-station--pink">
+            <span class="kmap-station__dot" aria-hidden="true"></span>
+            <a class="kmap-station__card" href="./knowledge-system.html#part-03">
+              <span class="kmap-station__step">STATION 01 · 读</span>
+              <span class="kmap-station__glyph" aria-hidden="true">标</span>
+              <span class="kmap-station__role">识别与初筛 · 选矿</span>
+              <h3>看书标注</h3>
+              <p>六色笔不是在书上做摘抄，而是在阅读时完成第一轮筛选，并给未来的笔记写下加工指令。</p>
+              <span class="kmap-station__go">原文 · 第三部分 <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li class="kmap-station kmap-station--blue">
+            <span class="kmap-station__dot" aria-hidden="true"></span>
+            <a class="kmap-station__card" href="./knowledge-system.html#part-01">
+              <span class="kmap-station__step">STATION 02 · 炼</span>
+              <span class="kmap-station__glyph" aria-hidden="true">记</span>
+              <span class="kmap-station__role">深度加工与重构 · 熔炼</span>
+              <h3>笔记</h3>
+              <p>合上书，用自己的话把核心复述出来，把难点推演、疑问与联想写成自己的血肉。</p>
+              <span class="kmap-station__go">原文 · 第一部分 <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li class="kmap-station kmap-station--green">
+            <span class="kmap-station__dot" aria-hidden="true"></span>
+            <a class="kmap-station__card" href="./knowledge-system.html#part-04">
+              <span class="kmap-station__step">STATION 03 · 联</span>
+              <span class="kmap-station__glyph" aria-hidden="true">图</span>
+              <span class="kmap-station__role">结构整理与联结 · 地图</span>
+              <h3>思维导图</h3>
+              <p>从笔记中提炼关键词与层级，把线性的理解变成能看见的结构与跨项目连接。</p>
+              <span class="kmap-station__go">原文 · 第四部分 <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li class="kmap-station kmap-station--purple">
+            <span class="kmap-station__dot" aria-hidden="true"></span>
+            <a class="kmap-station__card" href="./knowledge-system.html#part-05">
+              <span class="kmap-station__step">STATION 04 · 传</span>
+              <span class="kmap-station__glyph" aria-hidden="true">讲</span>
+              <span class="kmap-station__role">表达与分享 · 出炉</span>
+              <h3>输出</h3>
+              <p>把读到的重新讲成自己的话：先老老实实复述，再关联、建模、落地。</p>
+              <span class="kmap-station__go">原文 · 第五部分 <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ol>
+        <p class="kmap-caption"><span>选矿</span><i aria-hidden="true">→</i><span>熔炼</span><i aria-hidden="true">→</i><span>地图</span><i aria-hidden="true">→</i><span>出炉</span></p>
+
+        <div class="kmap-bedrock">
+          <p class="kmap-bedrock__eyebrow">BENEATH THE TRACK <span>· 让四站转起来的三条线</span></p>
+          <div class="kmap-supports">
+            <article class="kmap-support kmap-support--index">
+              <p class="kmap-support__kicker">INDEX · 第二部分</p>
+              <h3>索引系统</h3>
+              <p class="kmap-support__claim">给每一页一个坐标：中图法定位，混合简码连接，双向传送门把人带回上下文。</p>
+              <ul class="kmap-support__chips"><li>中图法简码</li><li>混合简码</li><li>双向传送门</li><li>电子总索引表</li></ul>
+              <a class="kmap-support__more" href="./knowledge-system.html#part-02">看索引怎么建 <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="kmap-support kmap-support--flomo">
+              <p class="kmap-support__kicker">FLOMO · 第六部分</p>
+              <h3>flomo 笔记系统</h3>
+              <p class="kmap-support__claim">在标注、笔记与输出之间做捕捉与轻连接：让想法有地方落脚，而且指得出去。</p>
+              <ul class="kmap-support__chips"><li>总索引</li><li>章笔记</li><li>观点</li><li>四轴标签</li></ul>
+              <a class="kmap-support__more" href="./knowledge-system.html#part-06">看 flomo 怎么用 <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="kmap-support kmap-support--core">
+              <p class="kmap-support__kicker">GENERATIVE CORE · 第七部分</p>
+              <h3>“生成核”学习法</h3>
+              <p class="kmap-support__claim">回到「为什么这样学」：不止背下结论，而是找到那个能推导出整章的「核」。</p>
+              <ul class="kmap-support__chips"><li>核</li><li>第一推导环</li><li>种子 → 树苗 → 确认</li></ul>
+              <a class="kmap-support__more" href="./knowledge-system.html#part-07">看生成核怎么用 <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+        <p class="kmap-mapfoot"><b>原文里的两种画法：</b>附录六把总览画成四环——看书标注 → 笔记 → 思维导图 → 索引系统；正文主线则把「输出」放在第四站。<br>两条线不矛盾：<b>输出是主轨的终点，也是新的起点</b>；索引、flomo 与生成核，让这条链越跑越顺。</p>
+      </div>
+    </section>
+
+    <!-- 02 · 六色标注 -->
+    <section class="kmap-section" id="visual-2">
+      <header class="kmap-head">
+        <div class="kmap-head__main">
+          <span class="kmap-num" aria-hidden="true">02</span>
+          <div class="kmap-head__text">
+            <p class="kmap-kicker">READING MARKS · 第三部分</p>
+            <h2>六色标注：每一种颜色，都是一条笔记指令</h2>
+          </div>
+        </div>
+        <a class="kmap-origin" href="./knowledge-system.html#part-03"><span class="kmap-origin__label">原文</span> 第三部分 · 看书标注<span class="kmap-origin__arrow" aria-hidden="true">↗</span></a>
+      </header>
+      <p class="kmap-lede">颜色不是在书上“涂得好看”。原文把每种颜色绑定到一个明确的笔记写作指令：当你合上书翻开笔记本，看到的不是一堆无差别的彩色线条，而是<strong>一组清晰的微指令</strong>。约 80% 的标注只用粉、蓝，其他四色有感才用。</p>
+      <ol class="kmap-inks">
+        <li class="kmap-ink kmap-ink--pink">
+          <div class="kmap-ink__top"><span class="kmap-ink__swatch" aria-hidden="true">⭐⭐</span><div class="kmap-ink__title"><p class="kmap-ink__color">PINK · 粉</p><h3>核心内容（经典）</h3></div></div>
+          <p class="kmap-ink__cmd">闭卷默写<span aria-hidden="true">→ 合书讲清一句话</span></p>
+          <p class="kmap-ink__desc">全书的绝对骨架。关上书，必须能用最直白、最核心的一句话把它讲清楚，并用费曼法完整复述。</p>
+        </li>
+        <li class="kmap-ink kmap-ink--blue">
+          <div class="kmap-ink__top"><span class="kmap-ink__swatch" aria-hidden="true">⭐</span><div class="kmap-ink__title"><p class="kmap-ink__color">BLUE · 蓝</p><h3>关键内容（重点）</h3></div></div>
+          <p class="kmap-ink__cmd">提炼逻辑链<span aria-hidden="true">→ 列出 1、2、3 步</span></p>
+          <p class="kmap-ink__desc">支撑核心结论的关键论证步骤。关上书能列出逻辑步骤，也是思维导图次级节点的来源。</p>
+        </li>
+        <li class="kmap-ink kmap-ink--green">
+          <div class="kmap-ink__top"><span class="kmap-ink__swatch" aria-hidden="true">△</span><div class="kmap-ink__title"><p class="kmap-ink__color">GREEN · 绿</p><h3>深奥内容（难点）</h3></div></div>
+          <p class="kmap-ink__cmd">记录攻克路径<span aria-hidden="true">→ 可边看边写</span></p>
+          <p class="kmap-ink__desc">当前读不懂、但必须搞懂的地方。写成“难点攻克档案”，记下从困惑到理解的推演过程，而不只是抄答案。</p>
+        </li>
+        <li class="kmap-ink kmap-ink--orange">
+          <div class="kmap-ink__top"><span class="kmap-ink__swatch" aria-hidden="true">？</span><div class="kmap-ink__title"><p class="kmap-ink__color">ORANGE · 橙</p><h3>存疑内容（疑点）</h3></div></div>
+          <p class="kmap-ink__cmd">锁定具体疑问<span aria-hidden="true">→ 写成完整问题</span></p>
+          <p class="kmap-ink__desc">不只是写“我不懂”，而是提炼出一个可以去查资料、问老师的完整问题，并标注后续的查证方向。</p>
+        </li>
+        <li class="kmap-ink kmap-ink--yellow">
+          <div class="kmap-ink__top"><span class="kmap-ink__swatch" aria-hidden="true">❤</span><div class="kmap-ink__title"><p class="kmap-ink__color">YELLOW · 黄</p><h3>待研内容（亮点）</h3></div></div>
+          <p class="kmap-ink__cmd">写下行动灵感<span aria-hidden="true">→ 什么场景用得上</span></p>
+          <p class="kmap-ink__desc">“这个点太妙了，以后能用上。”记下它为什么妙，以及你打算在什么场景里应用它。</p>
+        </li>
+        <li class="kmap-ink kmap-ink--purple">
+          <div class="kmap-ink__top"><span class="kmap-ink__swatch" aria-hidden="true">↷</span><div class="kmap-ink__title"><p class="kmap-ink__color">PURPLE · 紫</p><h3>关注内容（拓展）</h3></div></div>
+          <p class="kmap-ink__cmd">捕捉思维火花<span aria-hidden="true">→ 立刻记下联想</span></p>
+          <p class="kmap-ink__desc">由一句话联想到其他领域的知识。不论多粗糙都立刻记下来——这是个人创造力的发源地。</p>
+        </li>
+      </ol>
+
+      <div class="kmap-rules">
+        <div class="kmap-rule"><p class="kmap-rule__tag">80 / 20 法则</p><p>约 <strong>80%</strong> 的标注只用粉 + 蓝；绿、橙、黄、紫只在有强烈感觉时才动用，不强求把六种颜色都用满。</p></div>
+        <div class="kmap-rule"><p class="kmap-rule__tag">先粉后蓝</p><p>第一遍只用粉笔标出绝对核心；读完一个完整的逻辑单元，再用蓝笔补上支撑论证。顺序本身就是一次筛选。</p></div>
+        <div class="kmap-rule"><p class="kmap-rule__tag">允许降级</p><p>原以为是核心、读完发现只是铺垫？<strong>不必擦掉</strong>。保留原标注，在旁补上最终确认的颜色即可。</p></div>
+        <div class="kmap-rule"><p class="kmap-rule__tag">分书而用</p><p>教材与学术著作严格执行六色；求知型课外书大多只用粉 + 紫；小说、散文、传记等体验型阅读，可以完全关闭系统。</p></div>
+      </div>
+
+      <div class="kmap-finepanel">
+        <div class="kmap-finecol">
+          <p class="kmap-finecol__title">页边批注 · 三种符号，把“原文”和“自己的想法”分开</p>
+          <p class="kmap-sign"><code>&gt;&gt;</code><span><b>批注起始符</b>　放在任何批改、补充、个人思考的最开头，告诉未来的自己：从这里开始不是原书骨架。</span></p>
+          <p class="kmap-sign"><code>&gt;</code><span><b>批注延续符</b>　批注很长、另起一段时，在新段开头再画一个，避免和正文混淆。</span></p>
+          <p class="kmap-sign"><code>“ ”</code><span><b>原文引用符</b>　成对使用，标明中间的文字是直接摘录的原文，与概括、转述、批注严格区分。</span></p>
+        </div>
+        <div class="kmap-finecol">
+          <p class="kmap-finecol__title">新内容 · 先速标，再颜色加工（读完一节或一章后回看升级）</p>
+          <p class="kmap-sign"><code>＊</code><span><b>下划线 / 星号</b>　核心定义、关键结论先插旗；确认是本节核心 → 粉 ⭐⭐，确认是支撑论证 → 蓝 ⭐。</span></p>
+          <p class="kmap-sign"><code>？</code><span><b>卡住不懂</b>　读完后想通了，只是当时的难点 → 绿 △；读完后依然存疑 → 橙 ？。</span></p>
+          <p class="kmap-sign"><code>！</code><span><b>惊艳的案例或方法</b>　画感叹号；回看时升级为黄 ❤，顺手写下行动灵感。</span></p>
+          <p class="kmap-sign"><code>+</code><span><b>跨学科联想</b>　画加号；回看时升级为紫 ↷，立刻记下联想关键词。</span></p>
+        </div>
+      </div>
+      <p class="kmap-callout"><strong>一个可选补充：◇ 硬数据</strong><span>在粉色标注基础上加空心菱形 ◇，指令是「精准记忆」。例：◇ Aw &lt; 0.60，几乎所有微生物都无法生长。单独摘录，甚至做成记忆卡片。已熟悉的内容可以跳过速标，边读边直接上色。</span></p>
+    </section>
+
+    <!-- 03 · 笔记 -->
+    <section class="kmap-section" id="visual-3">
+      <header class="kmap-head">
+        <div class="kmap-head__main">
+          <span class="kmap-num" aria-hidden="true">03</span>
+          <div class="kmap-head__text">
+            <p class="kmap-kicker">NOTES · 第一部分</p>
+            <h2>笔记：合上书，用自己的话把书讲一遍</h2>
+          </div>
+        </div>
+        <a class="kmap-origin" href="./knowledge-system.html#part-01"><span class="kmap-origin__label">原文</span> 第一部分 · 笔记系统<span class="kmap-origin__arrow" aria-hidden="true">↗</span></a>
+      </header>
+      <p class="kmap-lede">笔记不是抄书，而是对标注的回应：“<strong>标注提出问题，笔记回答问题</strong>。”它站在看书标注与思维导图之间：笔记是血肉，导图是骨架；笔记核对完成后的句号，才是导图的开端。</p>
+      <div class="kmap-card">
+        <p class="kmap-card__kicker">FEYNMAN NOTES · 费曼笔记法</p>
+        <h3>四步，把书上的话变成自己的话</h3>
+        <p class="kmap-card__sub">每一步都对应不同的颜色：粉与蓝合书默写，绿允许边看边推演，紫的联想无需回书核对。</p>
+        <ol class="kmap-steps">
+          <li><b>读标注</b><p>先看一遍标注过的那一页书，让彩色的指令带你回到当时的阅读现场。</p></li>
+          <li><b>合书复述</b><p>粉、蓝合上书凭记忆写；绿可边看边写推演；紫不必翻书，立刻记下闪过的联想。</p></li>
+          <li><b>用自己的话</b><p>把作者的书面语翻译成自己的日常语言。写不出来，就是还没懂——这是费曼法的铁律。</p></li>
+          <li><b>核对补漏</b><p>写完打开书核对粉、蓝，把漏掉的细节补在预留的编辑区，用 ①、② 锚点连回正文；绿确认推理，紫留着，那是你自己的火花。</p></li>
+        </ol>
+      </div>
+      <div class="kmap-two" style="margin-top:16px">
+        <article class="kmap-card">
+          <p class="kmap-card__kicker">PAGE HEADER · 抬头五项</p>
+          <h3>每页先写清：这一页是谁</h3>
+          <p class="kmap-card__sub">抬头写在第一页，是这一本笔记的身份证，也是以后能定位、能连接的前提。</p>
+          <ul class="kmap-fields">
+            <li><b>项目名称</b>　明确标注是哪本书或哪个项目。</li>
+            <li><b>完结日期</b>　完成「阅读—笔记—导图」完整闭环的日期。</li>
+            <li><b>开始日期</b>　开始阅读的日期，标记项目的起点。</li>
+            <li><b>系统编码</b>　中图法分类号 + 项目代码 + 内部层级编号。</li>
+            <li><b>关联分类</b>　跨学科关联的其他中图法分类号。</li>
+          </ul>
+        </article>
+        <article class="kmap-card">
+          <p class="kmap-card__kicker">TWO LAYERS · 两层作用</p>
+          <h3>从“台词润色”到“角色小传”</h3>
+          <p class="kmap-card__sub"><b>第一层 · 台词润色：</b>把作者的书面语翻译成自己的日常语言，确保理解了字面意思与基本逻辑。这是基础。</p>
+          <p class="kmap-card__sub"><b>第二层 · 角色小传：</b>把孤立的知识点串成一个完整、动态的系统——难点记下突破过程，疑问写成完整表述，联想无条件接纳。这才是笔记真正价值所在。</p>
+          <p class="kmap-card__sub kmap-card__sub--last"><b>验收标准：</b>不看原书，只看笔记和思维导图，就能完整还原书的核心轮廓；导图上的每个关键词，都能在笔记里找到血肉。</p>
+        </article>
+      </div>
+      <p class="kmap-callout"><strong>三句话记住分工</strong><span>标注 ＝ 提出问题；笔记 ＝ 解答问题；思维导图 ＝ 展示答案的框架。</span></p>
+    </section>
+
+    <!-- 04 · 索引 -->
+    <section class="kmap-section" id="visual-4">
+      <header class="kmap-head">
+        <div class="kmap-head__main">
+          <span class="kmap-num" aria-hidden="true">04</span>
+          <div class="kmap-head__text">
+            <p class="kmap-kicker">INDEX · 第二部分</p>
+            <h2>索引：给每一页笔记一个坐标</h2>
+          </div>
+        </div>
+        <a class="kmap-origin" href="./knowledge-system.html#part-02"><span class="kmap-origin__label">原文</span> 第二部分 · 索引系统<span class="kmap-origin__arrow" aria-hidden="true">↗</span></a>
+      </header>
+      <p class="kmap-lede">知识库变大以后，真正稀缺的不是“记下来”，而是“找得到、连得上”。索引系统用<strong>混合简码</strong>给知识单元编号，用<strong>系统编码</strong>给项目与层级定位，再用手写的索引页与飞书电子总索引表，把“任何入口都能回到原文那一页”这件事做扎实。</p>
+      <div class="kmap-index-top">
+        <article class="kmap-card">
+          <p class="kmap-card__kicker">MIXED SHORT CODE · 混合简码</p>
+          <h3>W-Aw-1，一眼知道它是什么</h3>
+          <p class="kmap-card__sub">知识点的“身份证号”：领域缩写 + 核心词简拼 + 数字序号。在整个知识库中，同一个概念只用同一个简码。</p>
+          <div class="kmap-code">
+            <span class="kmap-code__label">格式 · [领域缩写]-[核心词简拼]-[数字序号]</span>
+            <div class="kmap-code__row">
+              <span class="kmap-code__seg kmap-code__seg--blue"><b>W</b><small>领域缩写</small></span>
+              <span class="kmap-code__dash" aria-hidden="true">–</span>
+              <span class="kmap-code__seg kmap-code__seg--green"><b>Aw</b><small>核心词简拼</small></span>
+              <span class="kmap-code__dash" aria-hidden="true">–</span>
+              <span class="kmap-code__seg kmap-code__seg--amber"><b>1</b><small>数字序号</small></span>
+            </div>
+            <p class="kmap-code__note">W ＝ 水分；Aw ＝ 水分活度；1 ＝ 定义与概述。例：<b>W-Aw-1</b>（水分活度定义）；<b>W-Aw-2</b>（影响因素）。序号按 1 定义、2 机理、3 应用、4 实验 顺排，不补零。</p>
+          </div>
+          <p class="kmap-card__sub kmap-card__sub--last">同一简码贯穿笔记、思维导图与复习：导图节点旁写精简简码，回到笔记时沿简码索引直达对应段落。</p>
+        </article>
+        <article class="kmap-card">
+          <p class="kmap-card__kicker">SYSTEM CODE · 系统编码</p>
+          <h3>一个编号，定位到页</h3>
+          <p class="kmap-card__sub">三层，各回答一个问题：在哪个书架？哪个项目？项目内哪一层？</p>
+          <div class="kmap-code kmap-code--index">
+            <span class="kmap-code__label">示例 · TS201.2-BK01-1.3.2</span>
+            <div class="kmap-code__row">
+              <span class="kmap-code__seg kmap-code__seg--blue"><b>TS201.2</b><small>中图法简码</small></span>
+              <span class="kmap-code__dash" aria-hidden="true">–</span>
+              <span class="kmap-code__seg kmap-code__seg--green"><b>BK01</b><small>项目代码+序号</small></span>
+              <span class="kmap-code__dash" aria-hidden="true">–</span>
+              <span class="kmap-code__seg kmap-code__seg--amber"><b>1.3.2</b><small>内部层级编号</small></span>
+            </div>
+            <p class="kmap-code__note">食品化学教材 · 书本（BK）第 01 个项目 · 第 1 章第 3 节第 2 个知识点</p>
+          </div>
+          <p class="kmap-card__sub kmap-card__sub--last">第一层是长期稳定的学科锚点；第二层的流水号只增不减、永久唯一；第三层与导图节点共用。</p>
+        </article>
+      </div>
+      <ul class="kmap-pcodes" aria-label="四大项目类型">
+        <li><b>BK</b><span>书本项目</span></li>
+        <li><b>PA</b><span>论文项目</span></li>
+        <li><b>TP</b><span>主题项目</span></li>
+        <li><b>PR</b><span>实践项目</span></li>
+      </ul>
+      <p class="kmap-pcodes__note"><b>一切皆是项目。</b>一本完整的书、一篇里程碑式的核心论文、一个聚合多源信息的主题、一次实验或产品开发的复盘——按类型编排流水号，各自拥有唯一的系统编码。</p>
+
+      <div class="kmap-index-grid">
+        <article class="kmap-card">
+          <p class="kmap-card__kicker">INDEX PAGE · 纸面布局</p>
+          <h3>正面检索，背面解码</h3>
+          <p class="kmap-card__sub">每个项目在笔记里建一个总索引跨页，把结构摊在明面上。</p>
+          <div class="kmap-mock">
+            <div class="kmap-mock__page">
+              <div class="kmap-mock__main"><span>正面上 2/3</span><b>主目录</b><i></i><i></i><i></i></div>
+              <div class="kmap-mock__side"><span>正面下 1/3</span><b>补充素材</b><i></i><i></i></div>
+            </div>
+            <div class="kmap-mock__back"><span>背面</span><b>简码对照表</b><i></i><span>全称 · 简码 · 页码</span></div>
+          </div>
+          <p class="kmap-card__sub kmap-card__sub--last">主目录按层级编号列出纲要并附页码；补充素材写满后翻到下一页下三分之一继续。教材 / 论文精读只用一个跨页，主题研究多留一张空白纸。</p>
+        </article>
+        <article class="kmap-card">
+          <p class="kmap-card__kicker">PORTALS · 反向链接</p>
+          <h3>从这里出去，也回得来</h3>
+          <p class="kmap-card__sub">主干与补充素材分开放，再用“传送门”把路接回去。补充素材绝不与主干同页。</p>
+          <p class="kmap-portal-row"><span>主干 → 素材</span><code>→ 扩展阅读：[4.3.1] p.62</code></p>
+          <p class="kmap-portal-row"><span>素材 → 主干</span><code>← 返回主干：p.56</code></p>
+          <p class="kmap-card__sub" style="margin-top:10px">主干被打断时，用主线续接指针：<code>→ 主干续 p.63</code> 与 <code>← 接 p.61</code>。</p>
+          <p class="kmap-card__sub kmap-card__sub--last">双向索引让知识可以展开成专题，又不会让人迷失在支线里。</p>
+        </article>
+        <article class="kmap-card">
+          <p class="kmap-card__kicker">LEDGER · 飞书总控仪表盘</p>
+          <h3>一张表，看见知识在生长</h3>
+          <p class="kmap-card__sub">电子总索引表放在飞书知识库根目录：能按时间排序、按类型筛选、按关联分类跨学科检索。</p>
+          <ul class="kmap-ledger">
+            <li><span>完结日期</span><i aria-hidden="true"></i><span>YYYY-MM-DD</span></li>
+            <li><span>主索引号</span><i aria-hidden="true"></i><span>系统编码</span></li>
+            <li><span>关联分类</span><i aria-hidden="true"></i><span>跨学科分类号</span></li>
+            <li><span>项目名称</span><i aria-hidden="true"></i><span>哪本书 / 哪个项目</span></li>
+            <li><span>类型与备注</span><i aria-hidden="true"></i><span>BK / PA / TP / PR</span></li>
+          </ul>
+          <p class="kmap-card__sub kmap-card__sub--last">电子表格管检索，手写笔记管内容。每完成一个项目，就在表里加一行——多年后回头看，它是一条按时间排序的知识成长线。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 · 思维导图 -->
+    <section class="kmap-section" id="visual-5">
+      <header class="kmap-head">
+        <div class="kmap-head__main">
+          <span class="kmap-num" aria-hidden="true">05</span>
+          <div class="kmap-head__text">
+            <p class="kmap-kicker">MIND MAP · 第四部分</p>
+            <h2>思维导图：从笔记里长出结构</h2>
+          </div>
+        </div>
+        <a class="kmap-origin" href="./knowledge-system.html#part-04"><span class="kmap-origin__label">原文</span> 第四部分 · 思维导图系统<span class="kmap-origin__arrow" aria-hidden="true">↗</span></a>
+      </header>
+      <p class="kmap-lede">思维导图不是对书本大纲的复刻，而是对你个人笔记的再提炼。<strong>唯一素材来源是笔记</strong>：画导图时对着笔记画，不对着书画。先有血肉，才提炼得出骨架。</p>
+      <div class="kmap-card">
+        <p class="kmap-card__kicker">CHAPTER MAP · 章节总结型示例</p>
+        <h3>中心主题：第 1 章 水分</h3>
+        <p class="kmap-card__sub">一级分支就是章内的一级标题；二级及以下，是从笔记里提炼的关键词、关键数据（◇）、存疑问题（？）和跨学科联想（紫色虚线分支）。</p>
+        <div class="kmap-mindmap">
+          <span class="kmap-mindmap__root">第 1 章 水分</span>
+          <ul class="kmap-branches">
+            <li>1.1 水的结构 <span aria-hidden="true">·</span> 极性分子 / 氢键网络</li>
+            <li>1.2 水与溶质的相互作用 <span aria-hidden="true">·</span> 结合水 / 自由水 / 水分活度</li>
+            <li>1.3 水分吸附等温线</li>
+          </ul>
+        </div>
+        <p class="kmap-example"><b>照原文的例子往下长：</b>1.2 分支下的「水分活度 (Aw)」记下 W-Aw-1，分出影响因素 W-Aw-2，把 ◇ 临界值（Aw &lt; 0.60）挂在旁边；再用一条紫色虚线，连到另一个领域的「干燥工艺中的应用」。卡壳复习时，先白纸默画骨架，想不起来的地方就沿简码或层级编号回笔记原文。</p>
+      </div>
+
+      <div class="kmap-conn-grid kmap-conn-grid--three">
+        <article class="kmap-conn">
+          <span class="kmap-conn__num" aria-hidden="true">01</span>
+          <h3>共用内部层级编号</h3>
+          <p>笔记里的 1.2.1，就是导图里的同一个节点。编号一脉相承，结构精准对应，不用另建一套地图。</p>
+        </article>
+        <article class="kmap-conn">
+          <span class="kmap-conn__num" aria-hidden="true">02</span>
+          <h3>复用混合简码</h3>
+          <p>在导图节点旁写上简码，它就成了连接笔记特定段落的“快速通道”——从一个词，直达一页纸。</p>
+        </article>
+        <article class="kmap-conn">
+          <span class="kmap-conn__num" aria-hidden="true">03</span>
+          <h3>默认领域前缀</h3>
+          <p>在导图左上角标出领域字母（如 W），节点旁只写精简简码（如 Aw-1）；跨领域节点才写完整简码，大幅减少标注量。</p>
+        </article>
+      </div>
+      <div class="kmap-principles">
+        <span>章节总结型 · 中心是章节名</span><span>主题聚合型 · 中心是真正关心的问题</span><span>跨领域才写完整简码</span><span>先默画骨架，卡壳回笔记</span>
+      </div>
+      <div class="kmap-crosslink">
+        <span class="kmap-crosslink__tag">跨项目知识链接</span>
+        <code>→ [连接类型] 目标项目编码/简码 简要说明</code>
+        <p>当同一个理论出现在不同项目的导图里，用统一格式把它们接起来。主题聚合型的中心可以是一个开放式问题——比如「是什么影响了玉米的甜度？」，一级分支就是不同学科视角或信息来源给出的答案。独立导图从此不再是孤岛，而是个人知识库的“城市地图”。</p>
+      </div>
+    </section>
+
+    <!-- 06 · 输出 -->
+    <section class="kmap-section" id="visual-6">
+      <header class="kmap-head">
+        <div class="kmap-head__main">
+          <span class="kmap-num" aria-hidden="true">06</span>
+          <div class="kmap-head__text">
+            <p class="kmap-kicker">OUTPUT · 第五部分</p>
+            <h2>输出：把读到的，重新讲成自己的话</h2>
+          </div>
+        </div>
+        <a class="kmap-origin" href="./knowledge-system.html#part-05"><span class="kmap-origin__label">原文</span> 第五部分 · 输出系统<span class="kmap-origin__arrow" aria-hidden="true">↗</span></a>
+      </header>
+      <p class="kmap-lede">输出是主链的终点，也是新的起点。原文的第一原则是<strong>自由</strong>：四步法只是可选的脚手架，不是必须照搬的规则。先老老实实复述，再关联自己，最后才谈模型与行动。</p>
+      <div class="kmap-output-flow">
+        <div class="kmap-outstep">
+          <span class="kmap-outstep__num" aria-hidden="true">01</span>
+          <h3>客观复述</h3>
+          <p>用自己的话把内容讲清楚，假设读者没有读过。先理清脉络，只陈述你真正理解的部分。</p>
+          <span class="kmap-outstep__hint">先保证：我讲明白了</span>
+        </div>
+        <div class="kmap-outstep">
+          <span class="kmap-outstep__num" aria-hidden="true">02</span>
+          <h3>主观关联</h3>
+          <p>把书里的东西接到自己的经历、疑问与已有知识上。问自己：为什么是我来讲这个故事？</p>
+          <span class="kmap-outstep__hint">找到你的位置</span>
+        </div>
+        <div class="kmap-outstep">
+          <span class="kmap-outstep__num" aria-hidden="true">03</span>
+          <h3>提炼模型</h3>
+          <p>从内容里寻找可迁移的模式，并给它命名。能被再次调用的，才不只是别人的结论。</p>
+          <span class="kmap-outstep__hint">把经验变成可复用</span>
+        </div>
+        <div class="kmap-outstep">
+          <span class="kmap-outstep__num" aria-hidden="true">04</span>
+          <h3>价值落地</h3>
+          <p>让理解指导行动：具体、可检验、与自己的目标直接相关。写下下一步做什么。</p>
+          <span class="kmap-outstep__hint">写下下一步</span>
+        </div>
+      </div>
+
+      <div class="kmap-forms">
+        <article class="kmap-card">
+          <p class="kmap-card__kicker">FORM A · 深度书评 / 读书笔记</p>
+          <h3>当一本书真正触动你，值得完整写一遍</h3>
+          <p class="kmap-card__sub">不是内容简介，而是把这本书放进你生命经验里的四步。</p>
+          <ol class="kmap-formlist">
+            <li><b>一句话概括</b>不超过 50 字，写核心主张或最大感受，不是内容简介。</li>
+            <li><b>核心内容复述</b>用自己的话，只讲真正触动你的部分，每部分可配小标题或关键词。</li>
+            <li><b>对我最有启发的几点</b>以「以前我以为……但这本书告诉我……」或「这本书让我想到……」开头。</li>
+            <li><b>我的行动清单</b>写下具体的事，对自己的承诺。</li>
+          </ol>
+        </article>
+        <article class="kmap-card">
+          <p class="kmap-card__kicker">FORM B · 快速提炼 / 概念速写</p>
+          <h3>三问，写透一个概念</h3>
+          <p class="kmap-card__sub">更轻的输出形态：一个概念、一个理论、一个术语，三问就够。一篇文章只讲一个核心观点。</p>
+          <ol class="kmap-formlist">
+            <li><b>它是什么</b>用一句话讲清这个概念或理论的核心。</li>
+            <li><b>它为什么重要</b>没有这个概念之前，人们怎么想问题？有了它之后，带来了什么改变？</li>
+            <li><b>它怎么用</b>在你的专业或生活里，它能解释什么？解决什么？</li>
+          </ol>
+        </article>
+      </div>
+      <div class="kmap-standards">
+        <p class="kmap-standards__lead">好输出，只认三条标准</p>
+        <p class="kmap-standards__words"><i>清晰</i><i>真诚</i><i>有用</i></p>
+        <p class="kmap-standards__note">“真诚是最大的技巧。”笔记是写给自己看的，输出是讲给别人听的——用不同的语言和结构，把同一段理解重新长一遍。</p>
+      </div>
+    </section>
+
+    <!-- 07 · flomo -->
+    <section class="kmap-section" id="visual-7">
+      <header class="kmap-head">
+        <div class="kmap-head__main">
+          <span class="kmap-num" aria-hidden="true">07</span>
+          <div class="kmap-head__text">
+            <p class="kmap-kicker">FLOMO · 第六部分</p>
+            <h2>flomo：让想法有地方落脚，也指得出去</h2>
+          </div>
+        </div>
+        <a class="kmap-origin" href="./knowledge-system.html#part-06"><span class="kmap-origin__label">原文</span> 第六部分 · flomo 笔记系统<span class="kmap-origin__arrow" aria-hidden="true">↗</span></a>
+      </header>
+      <p class="kmap-lede">手写笔记完成后，知识还需要一个能随手捕捉、结构化并彼此连接的地方。flomo 不是又一个囤积库，而是<strong>连接层</strong>。它的三条铁律：单条 1000–2000 字，用自己的话写，价值在连接、不在囤积。</p>
+      <div class="kmap-two">
+        <article class="kmap-card">
+          <p class="kmap-card__kicker">THREE LAYERS · 三层结构</p>
+          <h3>总索引 → 章笔记 → 观点</h3>
+          <p class="kmap-card__sub">先按最简单的三层结构跑起来；等真遇到「翻不动了」，再拆、再加。不必一次把结构设计完。</p>
+          <ol class="kmap-stack">
+            <li>
+              <span class="kmap-stack__num" aria-hidden="true">01</span>
+              <div class="kmap-stack__body"><b>总索引</b><p>门牌号的总表：可以按书、按标签建多个。它只做导航，不装内容。</p></div>
+              <span class="kmap-stack__role">导航</span>
+            </li>
+            <li>
+              <span class="kmap-stack__num" aria-hidden="true">02</span>
+              <div class="kmap-stack__body"><b>章笔记</b><p>章总览 + 节笔记，一章一张；单条 1000–2000 字，超了就拆成章总览与节笔记。</p></div>
+              <span class="kmap-stack__role">文章式本体</span>
+            </li>
+            <li>
+              <span class="kmap-stack__num" aria-hidden="true">03</span>
+              <div class="kmap-stack__body"><b>观点</b><p>写作时用【想法】就地标记，不打断思路；整理时把脱离原文还站得住的少数洞察晋升为观点：自己的话一句 + 出处 + 至少一条跨连。</p></div>
+              <span class="kmap-stack__role">少数洞察</span>
+            </li>
+          </ol>
+        </article>
+        <article class="kmap-card">
+          <p class="kmap-card__kicker">FOUR AXES · 四轴标签</p>
+          <h3>每条笔记，都可以有四个坐标</h3>
+          <p class="kmap-card__sub">标签描述的是这条笔记的角色，可以叠加使用；原则是独立顶层、不嵌路径，用标签组合筛选。</p>
+          <ul class="kmap-axes">
+            <li><span>主题 / 学科轴</span><b>#知识（中图法）/ … / TS201</b><small>它归到哪个学科、哪本书</small></li>
+            <li><span>类型轴</span><b>#文章 / #观点</b><small>它是文章节点，还是洞察</small></li>
+            <li><span>创作轴</span><b>#输出 / #输入</b><small>是我写的产出，还是我读的输入</small></li>
+            <li><span>项目轴</span><b>#考研 #粮储 #公众号</b><small>它属于哪条战线</small></li>
+          </ul>
+        </article>
+      </div>
+      <div class="kmap-laws">
+        <div class="kmap-law"><b>单条 1000–2000 字</b><p>flomo 单条笔记的舒适区；超了就拆，别让一条笔记变成难以整理的巨块。</p></div>
+        <div class="kmap-law"><b>用自己的话写</b><p>费曼铁律的延续：不是复制粘贴，而是转述、提炼与再表达。</p></div>
+        <div class="kmap-law"><b>价值在连接，不在囤积</b><p>每条笔记都要能“指出去”：指回原文，指向另一个概念，或指向一个行动。</p></div>
+      </div>
+      <p class="kmap-minor-title">三件套：各自只做一件事</p>
+      <ol class="kmap-toolflow">
+        <li><span class="kmap-toolflow__k">TOOL 01 · 捕捉与连接</span><b>flomo</b><p>想法、观点、互引、章总览与节笔记住在这里；它是捕捉 + 索引 + 轻连接层。</p></li>
+        <li><span class="kmap-toolflow__k">TOOL 02 · 文库与正文</span><b>飞书文档</b><p>整篇文章、长稿的家：只存一份完整的，负责正式的成稿与归档。</p></li>
+        <li><span class="kmap-toolflow__k">TOOL 03 · 任务与行动</span><b>滴答清单</b><p>写作计划、整理待办放在这里；管理的是下一步行动，不是文章本体。</p></li>
+      </ol>
+      <p class="kmap-callout"><strong>flomo 指路，飞书存肉，滴答管行动。</strong><span>工具各司其职：捕捉在 flomo，成稿在飞书，下一步在滴答清单。别让一个工具包办所有事。</span></p>
+    </section>
+
+    <!-- 08 · 生成核 -->
+    <section class="kmap-section" id="visual-8">
+      <header class="kmap-head">
+        <div class="kmap-head__main">
+          <span class="kmap-num" aria-hidden="true">08</span>
+          <div class="kmap-head__text">
+            <p class="kmap-kicker">GENERATIVE CORE · 第七部分</p>
+            <h2>生成核：知识不是背下来的，是长出来的</h2>
+          </div>
+        </div>
+        <a class="kmap-origin" href="./knowledge-system.html#part-07"><span class="kmap-origin__label">原文</span> 第七部分 · “生成核”学习法<span class="kmap-origin__arrow" aria-hidden="true">↗</span></a>
+      </header>
+      <p class="kmap-lede">回到「为什么这样学」。如果《知识加工厂》操作手册回答“怎么做”，生成核指南回答的是“为什么这样做”。<strong>核不是找到的，是长出来的</strong>：它是知识单元最根本的那个「因」，第一推导环是从它长出的 2–5 个最直接的「果」。</p>
+      <div class="kmap-card">
+        <p class="kmap-card__kicker">WORKED EXAMPLE · 水分章的两级标题法</p>
+        <h3>【核】一句话，长出三条推导链</h3>
+        <p class="kmap-card__sub">第一级【核】只写一句最根本的「因」；第二级【第一推导环】列出 2–5 个最直接的「果」，可直接关联已有混合简码，不新增编码。</p>
+        <div class="kmap-tree">
+          <div class="kmap-core">
+            <span class="kmap-core__label">第一级 · 最根本的因</span>
+            <p class="kmap-core__claim">食品稳定性取决于水的“有效性”，而非总含量。</p>
+          </div>
+          <ul class="kmap-branches3">
+            <li><b>结合水、离子水化</b><span>水分子倾向有序结合 → 结合水、离子水化</span><code>W-BW-1</code></li>
+            <li><b>自由水、蒸汽压、水分活度</b><span>水分子追求自由散漫 → 自由水、蒸汽压、水分活度</span><code>W-Aw-1</code></li>
+            <li><b>玻璃化转变、分子移动性</b><span>温度降低使水分子“冻住” → 玻璃化转变、分子移动性</span><code>W-Tg-1</code></li>
+          </ul>
+        </div>
+        <ol class="kmap-grow">
+          <li><span class="kmap-grow__stage">阶段一 · 种子</span><b>略读速标</b><p>核心动作：问「为什么……」或「作者想解决什么根本矛盾？」。理工科问“为什么”，人文社科问作者在回应什么矛盾。</p></li>
+          <li><span class="kmap-grow__stage">阶段二 · 树苗</span><b>精读笔记</b><p>每次费曼复述后，写下此刻最简洁的解释——这是你的“猜想核”。它可能笨拙，但会随理解生长。</p></li>
+          <li><span class="kmap-grow__stage">阶段三 · 确认</span><b>画导图</b><p>用导图结构反问自己：所有一级分支，都源于这个根吗？挂不回去的分支，是核还没长对。</p></li>
+        </ol>
+      </div>
+      <p class="kmap-callout"><strong>核页放在哪里？</strong><span>薄书 / 通识书（章与章强依赖、需一口气读完）：全书一个核页，放在总目录之后、正文之前。厚书 / 教材（各章相对独立）：每章一个核页，放在该章正文之前。学完整本书，回扉页确认核与推导链；复习时先不看笔记，只从核页尝试推出第一推导环，卡壳处再回正文。</span></p>
+    </section>
+
+    <!-- 09 · 学习闭环与快速启动 -->
+    <section class="kmap-section" id="visual-9">
+      <header class="kmap-head">
+        <div class="kmap-head__main">
+          <span class="kmap-num" aria-hidden="true">09</span>
+          <div class="kmap-head__text">
+            <p class="kmap-kicker">THE LOOP · 附录六</p>
+            <h2>把系统跑起来：一个闭环，七步开工</h2>
+          </div>
+        </div>
+        <a class="kmap-origin" href="./knowledge-system.html#appendix-06"><span class="kmap-origin__label">原文</span> 附录六 · 总览与上路指南<span class="kmap-origin__arrow" aria-hidden="true">↗</span></a>
+      </header>
+      <p class="kmap-lede">原文总览把系统画成四环：看书标注 → 笔记 → 思维导图 → 索引系统；再加上主链的最后一站「输出」，就得到完整的“输入—消化—连接—表达”。第一次上手，不必一次装满——<strong>先跑通一个小闭环</strong>。</p>
+      <div class="kmap-card">
+        <p class="kmap-card__kicker">ONE LOOP · 学习闭环</p>
+        <h3>读进来，也要用得出</h3>
+        <ol class="kmap-loop">
+          <li><span class="kmap-loop__k">01 · 输入</span><b>看书标注</b><p>识别与初筛：带着问题读书，用六色给未来的自己下指令。</p></li>
+          <li><span class="kmap-loop__k">02 · 消化</span><b>笔记</b><p>深度加工与重构：合上书，用自己的话把核心复述、把难点推演出来。</p></li>
+          <li><span class="kmap-loop__k">03 · 结构</span><b>思维导图</b><p>结构整理与联结：从笔记中提炼骨架，把关系画出来。</p></li>
+          <li><span class="kmap-loop__k">04 · 检索</span><b>索引系统</b><p>精准检索与跨项目连接：让每一页找得到，也连得上。</p></li>
+        </ol>
+        <p class="kmap-loop__back"><span aria-hidden="true">↺</span> 输出（表达与分享）既是主链的终点，也是新的起点：写出去、讲出来，再把新的理解送回下一轮阅读。</p>
+      </div>
+      <div class="kmap-card" style="margin-top:16px">
+        <p class="kmap-card__kicker">QUICK START · 新手上路指南</p>
+        <h3>七个步骤，先跑一遍</h3>
+        <ol class="kmap-quick">
+          <li><span class="kmap-quick__n" aria-hidden="true">01</span><b>准备工具</b><p>一本定页笔记本、六色笔（粉 / 蓝 / 绿 / 橙 / 黄 / 紫）、一支铅笔。</p></li>
+          <li><span class="kmap-quick__n" aria-hidden="true">02</span><b>翻开新本子</b><p>第一页写抬头：项目名称、完结日期、开始日期、系统编码、关联分类。</p></li>
+          <li><span class="kmap-quick__n" aria-hidden="true">03</span><b>建立索引页</b><p>翻过抬头页，下一个跨页：正面上下分区，背面留给简码对照表；主题研究多留一张空白纸。</p></li>
+          <li><span class="kmap-quick__n" aria-hidden="true">04</span><b>开始读书</b><p>先用粉色标核心，再用蓝色标关键；其他颜色有感才用。难内容先速标，再颜色加工。</p></li>
+          <li><span class="kmap-quick__n" aria-hidden="true">05</span><b>写笔记</b><p>读完一节，合上书用自己的话写；写完核对，补漏修正。</p></li>
+          <li><span class="kmap-quick__n" aria-hidden="true">06</span><b>画导图</b><p>读完一章，对着笔记画导图；先默画骨架，卡壳的地方回头翻笔记。</p></li>
+          <li><span class="kmap-quick__n" aria-hidden="true">07</span><b>更新索引</b><p>每完成一个项目，在飞书电子总索引表里加一行。</p></li>
+        </ol>
+        <div class="kmap-aside">
+          <p class="kmap-aside__tag">IF YOU ARE IN EXAM MODE · 短期备考</p>
+          <p>如果此刻只有一张考卷要应付，系统可以减法：只留红 ☆☆（必背核心）、蓝 ☆（关键要点）、灰 △（理解即可）三层；一个薄本子，正面记笔记、背面做关键词索引，不需要电子归档。<a href="./knowledge-system.html#appendix-06">在原文读「关于考研等短期备考」→</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · 原文地图 -->
+    <section class="kmap-section" id="visual-10">
+      <header class="kmap-head">
+        <div class="kmap-head__main">
+          <span class="kmap-num" aria-hidden="true">10</span>
+          <div class="kmap-head__text">
+            <p class="kmap-kicker">ATLAS · 原文地图</p>
+            <h2>七章六附录，顺着原文走一遍</h2>
+          </div>
+        </div>
+        <a class="kmap-origin" href="./knowledge-system.html#start"><span class="kmap-origin__label">原文</span> 目录与六色图例<span class="kmap-origin__arrow" aria-hidden="true">↗</span></a>
+      </header>
+      <p class="kmap-lede">这张星图只是索引，不是原文的替代。想读完整的论述、模板、示例与规则，按下面的坐标回到原文对应章节；每一章和每一则附录，在原文里也都可以单独复制或下载 Markdown。</p>
+      <div class="kmap-atlas">
+        <div class="kmap-atlas__card">
+          <p class="kmap-atlas__kicker">SEVEN CHAPTERS · 七章正文</p>
+          <h3 class="kmap-minor-title">七个部分</h3>
+          <ol class="kmap-chapters">
+            <li><a href="./knowledge-system.html#part-01"><span class="kmap-chapters__num" aria-hidden="true">01</span><span class="kmap-chapters__body"><b>第一部分：笔记系统</b><small>先弄清笔记在整条学习链路里的位置，再谈怎么写。</small></span><span class="kmap-chapters__arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="./knowledge-system.html#part-02"><span class="kmap-chapters__num" aria-hidden="true">02</span><span class="kmap-chapters__body"><b>第二部分：索引系统</b><small>给每一页笔记一个坐标，让以后能找到、也能连上。</small></span><span class="kmap-chapters__arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="./knowledge-system.html#part-03"><span class="kmap-chapters__num" aria-hidden="true">03</span><span class="kmap-chapters__body"><b>第三部分：看书标注系统</b><small>六种颜色，是阅读时的第一轮筛选与向未来下达的笔记指令。</small></span><span class="kmap-chapters__arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="./knowledge-system.html#part-04"><span class="kmap-chapters__num" aria-hidden="true">04</span><span class="kmap-chapters__body"><b>第四部分：思维导图系统</b><small>从线性的笔记里，长出结构、关系与画面。</small></span><span class="kmap-chapters__arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="./knowledge-system.html#part-05"><span class="kmap-chapters__num" aria-hidden="true">05</span><span class="kmap-chapters__body"><b>第五部分：输出系统</b><small>把读到的，重新讲成自己的话。</small></span><span class="kmap-chapters__arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="./knowledge-system.html#part-06"><span class="kmap-chapters__num" aria-hidden="true">06</span><span class="kmap-chapters__body"><b>flomo 笔记系统</b><small>把捕捉、整理、调用连成一条流动的线，让想法有地方落脚。</small></span><span class="kmap-chapters__arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="./knowledge-system.html#part-07"><span class="kmap-chapters__num" aria-hidden="true">07</span><span class="kmap-chapters__body"><b>“生成核”学习法应用指南</b><small>回到「为什么这样学」：找到知识的生成核，让学习从操作变成理解。</small></span><span class="kmap-chapters__arrow" aria-hidden="true">→</span></a></li>
+          </ol>
+        </div>
+        <div class="kmap-atlas__card">
+          <p class="kmap-atlas__kicker">SIX APPENDICES · 六则工具</p>
+          <h3 class="kmap-minor-title">六个附录</h3>
+          <ol class="kmap-apps">
+            <li><a href="./knowledge-system.html#appendix-01"><span class="kmap-apps__num" aria-hidden="true">A1</span><span class="kmap-apps__body"><b>附录一：中图法分类号</b><small>给一本书找到主分类号和真正有交叉意义的关联分类号。</small></span><span class="kmap-apps__arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="./knowledge-system.html#appendix-02"><span class="kmap-apps__num" aria-hidden="true">A2</span><span class="kmap-apps__body"><b>附录二：AI混合简码索引草案</b><small>把一整章笔记交给 AI 起草混合简码与索引，再回到手写笔记里使用。</small></span><span class="kmap-apps__arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="./knowledge-system.html#appendix-03"><span class="kmap-apps__num" aria-hidden="true">A3</span><span class="kmap-apps__body"><b>附录三：个人AI学习教练</b><small>一份写给 AI 的学习教练角色设定：不只给答案，更要陪你主动加工。</small></span><span class="kmap-apps__arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="./knowledge-system.html#appendix-04"><span class="kmap-apps__num" aria-hidden="true">A4</span><span class="kmap-apps__body"><b>附录四：中图法分类简表</b><small>常用中图法分类号速查表，贴在手边，随查随用。</small></span><span class="kmap-apps__arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="./knowledge-system.html#appendix-05"><span class="kmap-apps__num" aria-hidden="true">A5</span><span class="kmap-apps__body"><b>附录五：项目类型对应</b><small>四个项目类型简称与英文全称的对应。</small></span><span class="kmap-apps__arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="./knowledge-system.html#appendix-06"><span class="kmap-apps__num" aria-hidden="true">A6</span><span class="kmap-apps__body"><b>附录六：知识管理系统总览</b><small>全系统一页看：从标注、笔记、导图、索引到新手上路的浓缩版。</small></span><span class="kmap-apps__arrow" aria-hidden="true">→</span></a></li>
+          </ol>
+        </div>
+      </div>
+      <p class="kmap-atlaso-foot">在原文页，七章与六则附录各有自己的 <b>复制本部分 Markdown</b> 与 <b>下载本部分 .md</b>：只带走你此刻需要的那一部分，不必整本全选。</p>
+    </section>
+
+  </div>
+
+  <div class="visual-foot">
+    <span>根据 <a href="./knowledge-system.html">《知识管理系统 · 大计划》原文</a> 整理的可视化助读；所有提炼与示例均来自原文，完整论述、模板与规则请回原稿读。</span>
+    <span>WINTER STAR ATLAS · VISUAL READING</span>
+  </div>
+
+  <section class="article-switch" aria-labelledby="switch-title">
+    <div class="article-switch__copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> BACK TO THE ORIGINAL · 回到原稿</p>
+      <p id="switch-title">星图帮你看清结构，真正的方法、模板和例子都在原文里。七章六附录，也可以只带走你需要的那一部分。</p>
+    </div>
+    <div class="article-switch__actions">
+      <a class="action-pill action-pill--primary" href="./knowledge-system.html">回到原文阅读 <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="action-pill" href="../index.html">返回手记</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__lead">
+      <span class="site-footer__motto">把读过的，收成自己的星图。</span>
+      <span>© 2026 冬日星图 · Winter Star Atlas</span>
+    </div>
+  </div>
+  <p class="site-footer__fineprint">可视化助读 · 依据原文整理 · 与原文可互相切换</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<!-- ============================================================
+     页面档案：元数据（page-meta）
+     改版本、日期、日志、仓库与指纹只动这一块；它不参与文件 SHA-256。
+     ============================================================ -->
+<script type="application/json" id="page-meta">
+{
+  "pageId": "winter-star-atlas:journal:knowledge-system-visual",
+  "title": "知识管理系统 · 可视化总览 · 冬日星图",
+  "version": "1.0.0",
+  "updated": "2026-12-26",
+  "summary": "《知识管理系统 · 大计划》可视化助读：四站主轨与三条暗线、六色标注、笔记与索引、思维导图、输出、flomo、生成核、学习闭环与快速启动。",
+  "file": {
+    "path": "journal/plans/knowledge-system.visual.html",
+    "repo": "dongrikeaiknow/Winter-Star-Atlas",
+    "name": "knowledge-system.visual.html",
+    "sha256": "51c6939270108ec899c9ad0fdd15cbf2ac1d48820dc98877aeecfc18da433ba3"
+  },
+  "page": {
+    "sha256": "2c28bf77a7dc8706b2a8499ee4c2d00d85a9bbaea95234274fd2328b1d4a2bb3"
+  },
+  "feedback": {
+    "repo": "dongrikeaiknow/Winter-Star-Atlas"
+  },
+  "sections": [
+    {
+      "id": "main",
+      "name": "助读总览"
+    },
+    {
+      "id": "visual-1",
+      "name": "一张星图：四站主轨，三条暗线"
+    },
+    {
+      "id": "visual-2",
+      "name": "六色标注：每一种颜色，都是一条笔记指令"
+    },
+    {
+      "id": "visual-3",
+      "name": "笔记：合上书，用自己的话把书讲一遍"
+    },
+    {
+      "id": "visual-4",
+      "name": "索引：给每一页笔记一个坐标"
+    },
+    {
+      "id": "visual-5",
+      "name": "思维导图：从笔记里长出结构"
+    },
+    {
+      "id": "visual-6",
+      "name": "输出：把读到的，重新讲成自己的话"
+    },
+    {
+      "id": "visual-7",
+      "name": "flomo：让想法有地方落脚，也指得出去"
+    },
+    {
+      "id": "visual-8",
+      "name": "生成核：知识不是背下来的，是长出来的"
+    },
+    {
+      "id": "visual-9",
+      "name": "把系统跑起来：一个闭环，七步开工"
+    },
+    {
+      "id": "visual-10",
+      "name": "七章六附录，顺着原文走一遍"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "title": "《知识管理系统 · 大计划》可视化助读上线",
+      "items": [
+        "根据原文制作的独立可视化助读页：四站主轨与索引、flomo、生成核三条暗线；六色标注速查；笔记、索引、思维导图、输出、flomo、生成核逐块图解。",
+        "学习闭环与七步快速启动路径；每个视觉区都链回原文对应章节，十一个锚点与原文七章、六则附录一一可达。",
+        "原文页保持完整原文与整份 Markdown 导出，并新增按部分复制与下载；原页与本页顶部可一键互切。"
+      ]
+    }
+  ]
+}
+</script>
+<!-- /页面档案 -->
+<script src="../../assets/page-kit.js"></script>
+<script src="../../assets/library.js"></script>
+</body>
+</html>

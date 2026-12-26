@@ -137,7 +137,9 @@ i.fa-solid,i.fa-regular{display:inline-block;width:1em;height:1em;font-style:nor
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/page-kit.css">
 <link rel="stylesheet" href="../assets/atlas.css">
+<link rel="stylesheet" href="../assets/cognitive-map.css">
 <script defer src="../assets/atlas-app.js"></script>
+<script defer src="../assets/cognitive-map.js"></script>
 </head>
 <body class="atlas-page">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -360,51 +362,138 @@ i.fa-solid,i.fa-regular{display:inline-block;width:1em;height:1em;font-style:nor
   </div>
   <div class="card mt-5 p-2 md:p-3 reveal">
     <div id="mapStale" class="hidden px-4 py-6 text-center text-sm rounded-xl" style="color:var(--text2);background:var(--bg)">
-      🗺️ 认知地图基于旧版数据构建，本次导入未重算——宇宙图 / 搜索 / 回顾已是最新数据。
-      <span class="text-xs">（认知地图需要聚类算法重算，v2.3.0 暂不自动更新）</span>
+      <span class="cm-stale-msg">🗺️ 认知地图基于旧版数据构建，本次导入未重算——宇宙图 / 搜索 / 回顾已是最新数据。<span class="text-xs">（认知地图需要聚类算法重算，v2.3.0 暂不自动更新）</span></span>
     </div>
-    <div id="mapWrap">
-      <canvas id="mapCv" class="w-full h-full block rounded-2xl"></canvas>
-      <!-- 图例 -->
-      <div id="mapLegend" class="absolute left-3 top-3 card !rounded-2xl px-3 py-2 text-xs z-10" style="box-shadow:none">
-        <div class="font-semibold mb-1">地形 = 笔记密度</div>
-        <div class="mp-ramp"></div>
-        <div class="flex justify-between text-[10px] mt-1" style="color:var(--text2)"><span>平原</span><span>山峰</span></div>
-      </div>
-      <!-- 工具栏 -->
-      <div class="absolute right-3 top-3 flex flex-wrap justify-end gap-2 z-10 max-w-[74%]">
-        <button id="mp2d" class="pill-btn on" title="平面等高线">🗺️ 平面</button>
-        <button id="mp3d" class="pill-btn" title="立体地形">⛰️ 立体</button>
-        <button id="mpDots" class="pill-btn on" title="显示每条笔记">✨ 笔记点</button>
-        <button id="mpNames" class="pill-btn on" title="显示山峰名字">🏔️ 峰名</button>
-        <button id="mpReset" class="pill-btn" title="重置视图"><i class="fa-solid fa-rotate-right"></i> 重置</button>
-      </div>
-      <!-- 时间河流 -->
-      <div class="absolute left-1/2 -translate-x-1/2 bottom-3 w-[86%] md:w-[58%] z-10">
-        <div class="card !rounded-2xl px-3 py-2" style="box-shadow:none">
-          <div class="flex items-center gap-2">
-            <button id="mpPlay" class="icon-btn" title="回放地形的生长"><i class="fa-solid fa-play"></i></button>
-            <input id="mpRange" type="range" min="0" max="1000" value="1000" class="mp-range flex-1">
-            <span id="mpDate" class="text-[11px] tabular-nums" style="color:var(--text2);min-width:74px;text-align:right"></span>
-          </div>
+    <div id="mapWrap" class="cm-wrap">
+      <div id="cmStage" class="cm-stage">
+        <canvas id="mapCv" class="cm-canvas" tabindex="0" role="application" aria-describedby="cmHint" aria-label="认知群岛：笔记按内容相似度聚成的主题岛屿。方向键平移，加号减号缩放，Tab 切换山峰与笔记，回车打开详情。"></canvas>
+
+        <!-- 题签 -->
+        <div class="cm-cartouche">
+          <p class="cm-kicker"><i></i>ATLAS · 03 · 认知群岛</p>
+          <p class="cm-title">认知群岛</p>
+          <p class="cm-sub">笔记按内容聚成岛，岛上隆起山峰</p>
+          <p id="cmStats" class="cm-stats">…</p>
         </div>
+
+        <!-- 工具栏 -->
+        <div class="cm-toolbar" role="toolbar" aria-label="认知地图视图工具">
+          <button id="mp2d" type="button" class="cm-tb is-on" aria-pressed="true" title="平面等高线（2D）" aria-label="平面等高线视图">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M1.5 12.5c2.2-3 3.4-6.5 6.5-6.5s4.3 3.5 6.5 6.5"/><path d="M1.5 14c2.6-1.8 4-4 6.5-4s3.9 2.2 6.5 4"/><path d="M5 11.5c1-1.3 1.7-2.8 3-2.8s2 1.5 3 2.8"/></svg>
+            <span class="cm-tb-txt">平面</span>
+          </button>
+          <button id="mp3d" type="button" class="cm-tb" aria-pressed="false" title="立体地形（3D）" aria-label="立体地形视图">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M1.5 13.5 6 5.5l3 4.3 2.2-2.8 3.3 6.5z"/><path d="m4.4 8.3 1.6 1 1.3-1.6"/></svg>
+            <span class="cm-tb-txt">立体</span>
+          </button>
+          <button id="mpDots" type="button" class="cm-tb is-on" aria-pressed="true" title="显示每条笔记" aria-label="显示或隐藏笔记点">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><circle cx="3.2" cy="4.4" r="1.25"/><circle cx="7.6" cy="9.2" r="1.25"/><circle cx="12.4" cy="3.4" r="1.05"/><circle cx="11.6" cy="12.2" r="1.25"/></svg>
+            <span class="cm-tb-txt">笔记点</span>
+          </button>
+          <button id="mpNames" type="button" class="cm-tb is-on" aria-pressed="true" title="显示山峰名字" aria-label="显示或隐藏山峰名字">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 14V2.2"/><path d="M4 2.6h7.6L9.8 5.3l1.8 2.7H4"/></svg>
+            <span class="cm-tb-txt">峰名</span>
+          </button>
+          <button id="mpReset" type="button" class="cm-tb" title="重置视图" aria-label="重置视图：回到平面、初始缩放与完整时间">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 8.2A5.2 5.2 0 1 1 11.6 4.4"/><path d="M13.6 2.2v2.9h-2.9"/></svg>
+            <span class="cm-tb-txt">重置</span>
+          </button>
+        </div>
+
+        <!-- 图例 -->
+        <div id="mapLegend" class="cm-legend" role="note" aria-label="图例：地形颜色越深，笔记密度越高">
+          <div class="cm-legend-head">
+            <span class="cm-legend-title">地形 <em>= 笔记密度</em></span>
+            <span class="cm-legend-no">FIG. 01</span>
+          </div>
+          <div class="cm-ramp" aria-hidden="true"></div>
+          <div class="cm-legend-scale" aria-hidden="true"><span>平原</span><span>山腰</span><span>山峰</span></div>
+          <p class="cm-legend-foot">等高线越密，越是你的思考重镇；每个小点是一则笔记，调色随七座山峰而变。</p>
+        </div>
+
+        <!-- 缩放 -->
+        <div class="cm-zoom" role="group" aria-label="缩放地图">
+          <button id="cmZoomIn" type="button" title="放大" aria-label="放大地图">+</button>
+          <button id="cmZoomOut" type="button" title="缩小" aria-label="缩小地图">−</button>
+        </div>
+
+        <!-- 罗盘与朱印 -->
+        <div class="cm-compass" aria-hidden="true">
+          <svg viewBox="-36 -36 72 72">
+            <circle class="cmp-ring" cx="0" cy="0" r="25"/>
+            <g class="cmp-tick"><path d="M0-28.5v3M0 28.5v-3M-28.5 0h3M28.5 0h-3M-20-20l2.1 2.1M20 20l-2.1-2.1M20-20l-2.1 2.1M-20 20l2.1-2.1"/></g>
+            <g class="cmp-star"><path d="M0-17 2.6-2.6 17 0 2.6 2.6 0 17-2.6 2.6-17 0-2.6-2.6z"/></g>
+            <path class="cmp-needle-n" d="M0-23.5 4.4-4 0-7.4-4.4-4z"/>
+            <path class="cmp-needle-s" d="M0 23.5 4.4 4 0 7.4-4.4 4z"/>
+            <circle cx="0" cy="0" r="1.5" fill="currentColor" opacity="0.6"/>
+            <text class="cmp-n" x="0" y="34.5" text-anchor="middle">N · 北</text>
+          </svg>
+          <span class="cm-compass-cap">ARCHIPELAGO</span>
+          <span class="cm-compass-seal">冬<br>星</span>
+        </div>
+
+        <!-- 竖排边注 -->
+        <div class="cm-marginalia" aria-hidden="true">
+          <div class="cm-verse"><span>笔记落在纸上，</span><span>岛浮在时间里。</span></div>
+          <span class="cm-verse-src">冬日星图</span>
+        </div>
+
+        <!-- 时间河 -->
+        <div class="cm-river">
+          <button id="mpPlay" type="button" class="cm-play" title="回放地形的生长" aria-label="播放时间河：看群岛随笔记时间一点点长出来" aria-pressed="false">
+            <i class="fa-solid fa-play cm-ico-play" aria-hidden="true"></i><i class="fa-solid fa-pause cm-ico-pause" aria-hidden="true"></i>
+          </button>
+          <input id="mpRange" class="cm-range" type="range" min="0" max="1000" step="1" value="1000" aria-label="时间河：拖动查看群岛在不同时间的生长">
+          <span id="mpDate" class="cm-date"></span>
+        </div>
+
+        <!-- 详情（沿用笔记详情与正文载入逻辑，暖纸重着色） -->
+        <div id="mapDetail" class="detail-panel cm-detail hidden" role="dialog" aria-label="笔记与山峰详情">
+          <div class="cm-detail-head">
+            <div class="cm-detail-headmain">
+              <div id="mdTime" class="cm-md-time"></div>
+              <div id="mdTags" class="cm-md-tags"></div>
+            </div>
+            <button id="mdClose" type="button" class="cm-detail-close" aria-label="关闭详情" title="关闭详情"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+          </div>
+          <div id="mdBody" class="cm-md-body memo-body"></div>
+          <div id="mdLinks" class="cm-md-links"></div>
+        </div>
+        <div id="mpTip" class="mp-tip cm-tip hidden" role="tooltip" aria-hidden="true"></div>
+        <div id="cmLive" class="cm-sr-only" role="status" aria-live="polite"></div>
       </div>
-      <!-- 详情 -->
-      <div id="mapDetail" class="detail-panel hidden">
-        <div class="flex items-start justify-between gap-2 p-4 pb-2">
+
+      <!-- 群岛索引：一级主题 → 二级标签分支 → 三级具体笔记 -->
+      <div id="cmIndex" class="cm-index" data-island="0">
+        <div class="cm-index-head">
           <div>
-            <div id="mdTime" class="text-xs" style="color:var(--text2)"></div>
-            <div id="mdTags" class="mt-1 flex flex-wrap gap-1"></div>
+            <p class="cm-index-kicker">THE ARCHIPELAGO INDEX</p>
+            <h3 class="cm-index-title">群岛索引</h3>
           </div>
-          <button id="mdClose" class="icon-btn" aria-label="关闭详情"><i class="fa-solid fa-xmark"></i></button>
+          <p id="cmIndexSum" class="cm-index-sum"></p>
         </div>
-        <div id="mdBody" class="memo-body px-4 pb-3"></div>
-        <div id="mdLinks" class="px-4 pb-4 pt-2 border-t" style="border-color:var(--border)"></div>
+        <div class="cm-index-grid">
+          <div class="cm-col cm-col-l1">
+            <div class="cm-col-head"><span class="cm-step">01</span><span class="cm-col-title">一级 · 主题山峰</span><span class="cm-col-note">共 7 座</span></div>
+            <div id="cmThemes" class="cm-themes" role="group" aria-label="一级主题山峰"></div>
+            <div id="cmDossier" class="cm-dossier"></div>
+          </div>
+          <div class="cm-col cm-col-l2">
+            <div class="cm-col-head"><span class="cm-step">02</span><span class="cm-col-title">二级 · 标签分支</span><span id="cmBranchTotal" class="cm-col-note">—</span></div>
+            <p id="cmBranchSub" class="cm-col-sub"></p>
+            <div id="cmBranches" class="cm-branches" role="group" aria-label="二级标签分支"></div>
+            <p id="cmBranchHint" class="cm-branch-hint" style="display:none"></p>
+          </div>
+          <div class="cm-col cm-col-l3">
+            <div class="cm-col-head"><span class="cm-step">03</span><span class="cm-col-title">三级 · 具体笔记</span><span id="cmNoteTotal" class="cm-col-note">—</span></div>
+            <p id="cmNoteSub" class="cm-col-sub"></p>
+            <div id="cmNotes" class="cm-notes" role="group" aria-label="三级笔记列表"></div>
+          </div>
+        </div>
       </div>
-      <div id="mpTip" class="mp-tip hidden"></div>
     </div>
   </div>
-  <p class="mt-3 text-center text-xs reveal" style="color:var(--text2)">💡 滚轮缩放 · 拖动平移 · 点山上的小星星看笔记 · 拉时间轴看这片地形是怎么一点点长出来的</p>
+  <p id="cmHint" class="mt-3 text-center text-xs reveal" style="color:var(--text2)">拖动平移 · 滚轮或 ± 缩放 · 点峰签或岛体看山峰，点圆珠看笔记 · 下方索引可逐级展开「山峰 → 标签分支 → 具体笔记」 · 拉时间河看这片群岛一点点长出来 · 键盘：方向键平移，+ / − 缩放，0 复原</p>
 </section>
 
 <!-- ============ 搜索 ============ -->
@@ -484,17 +573,17 @@ i.fa-solid,i.fa-regular{display:inline-block;width:1em;height:1em;font-style:nor
   "schema": 1,
   "pageId": "winter-star-atlas:atlas",
   "title": "冬日星图 · 星图",
-  "version": "2.14.0",
+  "version": "2.15.0",
   "updated": "2026-12-26",
-  "summary": "把最新导出的 83 条 flomo 笔记画成可漫游的宇宙图、认知地图与每日回顾；分类树与图谱共用同一套配色，点选一条笔记就能圈出整片连通的星群；首屏只载索引与摘要，全文按需载入，图谱与动画按需重绘。",
+  "summary": "把最新导出的 83 条 flomo 笔记画成可漫游的宇宙图、认知地图与每日回顾；分类树与图谱共用同一套配色，点选一条笔记就能圈出整片连通的星群；认知地图重做为暖纸海图「认知群岛」，带三级群岛索引与纸雕 3D；首屏只载索引与摘要，全文按需载入，图谱与动画按需重绘。",
   "file": {
     "name": "Winter-Star-Atlas/Winter-Star-Atlas.html",
     "path": "Winter-Star-Atlas/Winter-Star-Atlas.html",
     "repo": "dongrikeaiknow/Winter-Star-Atlas",
-    "sha256": "1726395dc24014c8d606ffd21b69a417ce2559180838f9245ce00fe09a12a83f"
+    "sha256": "337c308ed7af472d45c0e45a6d5284876377ec4c988df2ec7b6328d19b41cbe0"
   },
   "page": {
-    "sha256": "a64b9a8a7371f27ab51360ec1f89edb5ecd4816df5e482f6b65a46a74e9f61f5"
+    "sha256": "70df855cab0e6a470be4359c6859e3ec70eda22a0bcdd9b2d3e968e2e1ba7211"
   },
   "feedback": {
     "repo": "dongrikeaiknow/Winter-Star-Atlas",
@@ -524,12 +613,15 @@ i.fa-solid,i.fa-regular{display:inline-block;width:1em;height:1em;font-style:nor
   ],
   "changelog": [
     {
-      "version": "2.14.0",
+      "version": "2.15.0",
       "date": "2026-12-26",
-      "title": "重建分类树修好配色 · 点选一颗星，圈出连成一片的星群",
+      "title": "重建分类树修好配色 · 认知地图重做为暖纸海图「认知群岛」",
       "items": [
         "宇宙图的分类树整块重写：分类树圆点、图谱节点与搜索区标签树改用同一套颜色解析，手动改色（含级联）优先于内置子色，清除后按原色逐级回落。修复改色不生效或只改到一部分节点、清除后不回落、未分类与子分类颜色对不上，以及刷新后分类树不读已存自定义色的问题。分类树保留任意层级展开/折叠与记忆、单击筛选、点圆点改色、级联改色、★ 主分类标记和移动端默认收起；自定义色的行尾新增 ×，可一键清除。",
-        "宇宙图点选一条笔记时，按当前开启的引用边、串珠边找出它能连通的所有笔记：用柔和的光带环出整片星群，高亮星群内部的连线，其余节点与连线淡出；详情面板显示连通笔记数量与经由的连线类型。孤岛笔记会温和提示「这座孤岛暂时没有连线」，再点空白处或按 Esc 取消选中、恢复原样。在筛选与时间生长轴下，按当前可见范围计算。"
+        "宇宙图点选一条笔记时，按当前开启的引用边、串珠边找出它能连通的所有笔记：用柔和的光带环出整片星群，高亮星群内部的连线，其余节点与连线淡出；详情面板显示连通笔记数量与经由的连线类型。孤岛笔记会温和提示「这座孤岛暂时没有连线」，再点空白处或按 Esc 取消选中、恢复原样。在筛选与时间生长轴下，按当前可见范围计算。",
+        "认知地图整体重做为「认知群岛」：暖纸海图上的七座主题岛带等高线、峰名题签、图例与指北针，支持拖拽平移、滚轮或 ± 缩放、点岛或点峰签看山峰档案、点圆点看笔记全文；键盘方向键平移、+ / - 缩放、0 复原，手机端同样可用。地图逻辑拆为独立模块 assets/cognitive-map.js，样式在 assets/cognitive-map.css，无外链依赖。",
+        "新增「群岛索引」：按「一级主题 → 二级标签分支 → 三级具体笔记」逐级展开，与地图联动高亮；点索引里的笔记会在舞台右侧打开详情面板（小屏会自动把舞台滚回视野），按 Esc 或关闭按钮即可收起。",
+        "3D 视图改为纸雕层叠地形，八层等高线纸片叠出山体；时间河可拖动或播放，看群岛随笔记时间一点点长出来；暗色主题与暖纸配色同步重绘。"
       ]
     },
     {

@@ -59,7 +59,9 @@
 - [assets/markdown-export.css](./assets/markdown-export.css) — 原文页与计划页的 Markdown 导出条样式
 - [assets/markdown-export.js](./assets/markdown-export.js) — 从渲染后的原文生成 Markdown，提供复制、下载与提示反馈；无第三方依赖
 - [assets/outline.js](./assets/outline.js) — 临时目录页的搜索、层级展开与节点计数
-- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图入口薄壳（V2.14.0，约 73 KB）；应用逻辑与 83 条笔记索引在 [assets/atlas-app.js](./assets/atlas-app.js)，完整正文在首屏后由 [assets/atlas-notes.js](./assets/atlas-notes.js) 按需载入；分类树与连通星群的样式在 [assets/atlas.css](./assets/atlas.css)
+- [assets/cognitive-map.js](./assets/cognitive-map.js) — 认知群岛地图模块：等高线岛体、纸雕 3D、命中检测、时间河与群岛索引
+- [assets/cognitive-map.css](./assets/cognitive-map.css) — 认知群岛的暖纸海图样式与暗色 / 移动端适配
+- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图入口薄壳（V2.15.0，约 80 KB）；应用逻辑与 83 条笔记索引在 [assets/atlas-app.js](./assets/atlas-app.js)，认知地图在 [assets/cognitive-map.js](./assets/cognitive-map.js)，完整正文在首屏后由 [assets/atlas-notes.js](./assets/atlas-notes.js) 按需载入；分类树与连通星群的样式在 [assets/atlas.css](./assets/atlas.css)
 - [tools/fingerprint.py](./tools/fingerprint.py) — 两枚 SHA-256 指纹的计算、写回与校验工具（只用 Python 标准库）
 - [Winter-Star-Atlas/changelog.md](./Winter-Star-Atlas/changelog.md) — 版本更新记录（历史文档）
 - [Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md) — 项目维护交接手册（历史文档）
@@ -111,11 +113,15 @@ python tools/fingerprint.py --write   # 改完页面后重新计算并写回
 
 自 V2.6.0 起，各页面的暖纸配色、宋体标题、细线标签与圆角卡片保持一致；V2.8.0 的原文页、可视化助读与目录页也沿用同一套视觉。星图的宇宙图、每日回顾、认知地图、搜索与孤岛笔记功能保留，并补齐了手机端与夜间模式。
 
-## 宇宙图的分类树与连通星群（V2.14.0）
+## 分类树、连通星群与认知群岛（V2.15.0）
 
 - **一套颜色解析**：分类树圆点、图谱节点和搜索区标签树现在都走同一个颜色解析：该路径的自定义色 → 最近的上级自定义色 → 该路径的内置子色 → 最近的上级内置子色 → 主题主色。节点按自己的主题叶路径取色，所以它和分类树上对应的圆点永远一致；切换明暗主题、清除或刷新后回落也走同一条路。
 - **分类树**：保留任意层级展开/折叠并记住状态、点行筛选、点圆点改色、级联改色、★ 主分类标记和移动端默认收起。级联会把所选路径下的标签一并写入自定义色；自定义色的行尾有 ×，点一下清除该路径及下属路径的覆盖色。★ 只作主分类标记，不改变颜色。自定义色存在浏览器本地，刷新后分类树与图谱同时按它显示。
 - **连成一片**：在宇宙图里点选一条笔记，会按**当前开启的边类型**（引用边 / 串珠边）找出它能连通的所有笔记，沿这片星群的外轮廓画一圈柔和光带，高亮星群内部的连线，其余节点与连线淡出。详情面板多一行「连成一片 · 共 N 条笔记 · 经由 … 相连」；孤岛笔记会提示「这座孤岛暂时没有连线」；再点空白处或按 Esc 取消选中并恢复原样。筛选和时间生长轴开启时，分量按当前可见的笔记与连线重算；只用串珠边或只用引用边时结果也会跟着变。桌面和移动端都可用，移动端分类树默认收起。
+- **暖纸海图**：认知地图整体重做为「认知群岛」。七座主题岛按内容聚成，岛上用等高线画出笔记密度，峰名题签标出主题与笔记数；暖纸底、细线图例、指北针与竖排边注取代了原来的冷色网格。拖拽平移、滚轮或 ± 缩放、点岛或点峰签看山峰档案、点圆点看笔记全文；键盘方向键平移、+ / - 缩放、0 复原，手机端同样可用。
+- **群岛索引**：地图下方新增三级索引——「一级主题 → 二级标签分支 → 三级具体笔记」，与地图联动高亮。点索引里的笔记会在舞台右侧打开详情面板（小屏会自动把舞台滚回视野），按 Esc 或关闭按钮收起。
+- **纸雕 3D**：立体视图改为纸雕层叠地形，每座岛按等高线切成八层纸片叠出山体；时间河可拖动或播放，看群岛随笔记时间一点点长出来；暗色主题同步重绘。
+- **独立模块**：地图逻辑拆到 [assets/cognitive-map.js](./assets/cognitive-map.js)（约 79 KB），样式在 [assets/cognitive-map.css](./assets/cognitive-map.css)（约 46 KB），无外链依赖；[assets/atlas-app.js](./assets/atlas-app.js) 只留唤醒钩子，从约 211 KB 降到约 197 KB。
 
 ## 最新数据（V2.11.0）
 
@@ -124,7 +130,7 @@ python tools/fingerprint.py --write   # 改完页面后重新计算并写回
 - 内置 **83 条笔记、45 条引用连接、35 条同主题串珠、24 个主题星团、17 座孤岛**，覆盖 2026-05-16 至 2026-08-30。不是旧数据里删掉 272 条再硬塞新数据，而是整份快照同步为本次导出：旧快照里已不在本次导出中的笔记与失效连接一并清理。
 - 宇宙图按新数据重新布局并预置坐标；认知地图重新生成 7 座山峰：笔记的方法、认知逻辑、灵感问答、夜读成长、索引工具、灵光碎片、食品科学。
 - 重修了「从 flomo 导出更新」的解析：过去带 data-tags 属性的 memo 块会解析不全，现在这份导出可以直接触发导入，得到同样的 83 条。
-- 当前 `assets/atlas-app.js` 约 230 KB（索引与逻辑，索引 83 条；含 V2.14.0 的分类树重建与连通高亮），`assets/atlas-notes.js` 约 51 KB。V2.9.0 拆包后的架构没有变，只是包袱轻了：正文包从约 385 KB 降到 51 KB，应用脚本里的索引也从 355 条缩到 83 条，以后再加笔记也沿用同一加载方式。
+- 当前 `assets/atlas-app.js` 约 211 KB（索引与逻辑，索引 83 条；含 V2.15.0 的分类树重建与连通高亮），`assets/cognitive-map.js` 约 79 KB（认知群岛地图模块），`assets/atlas-notes.js` 约 51 KB。V2.9.0 拆包后的架构没有变，只是包袱轻了：正文包从约 385 KB 降到 51 KB，应用脚本里的索引也从 355 条缩到 83 条，以后再加笔记也沿用同一加载方式。
 
 ## 性能说明
 

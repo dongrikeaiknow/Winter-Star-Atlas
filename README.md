@@ -17,7 +17,7 @@
 | 星图 | [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) | 来自 flomo 的 83 条笔记快照（数据至 2026-08-30），可拖动、缩放、搜索、回顾、查看引用关系；页面外观与全站统一。 |
 | 读书笔记 | [reading-notes/index.html](./reading-notes/index.html) | 读书成果。收录《笔记的方法》（G791-BK01）：卡片只放摘要，正文与可视化阅读各自独立成页。 |
 | 输出成果 | [outputs/index.html](./outputs/index.html) | 读完书后写下的文章。收录《浅薄：你是互联网的奴隶还是主宰者》与《解忧杂货店》读后感，各有一份原文和一份可视化助读。 |
-| 手记 | [journal/index.html](./journal/index.html) | 计划、感想、日记三栏。计划栏上线《知识管理系统 · 大计划》；感想栏收录《给10岁的一封信(25年，20岁生日)》与《2026.06.06-(26年，21岁生日)》，两篇均有原文与可视化助读；日记栏以 2025-08 至 2026-09 的 13 篇月总结，加上《自动化》这篇临时月复盘，共 14 篇独立原文页按时间排列（最新在前）。 |
+| 手记 | [journal/index.html](./journal/index.html) | 计划、感想、日记三栏。计划栏上线《知识管理系统 · 大计划》，有原文与可视化总览，整份可复制下载，也能按章、按附录导出；感想栏收录《给10岁的一封信(25年，20岁生日)》与《2026.06.06-(26年，21岁生日)》，两篇均有原文与可视化助读；日记栏以 2025-08 至 2026-09 的 13 篇月总结，加上《自动化》这篇临时月复盘，共 14 篇独立原文页按时间排列（最新在前）。 |
 
 另有一个临时页面：[目录（拓展）](./directory/index.html)。它原本是手记收集箱里的一份大纲，暂时没找到更合适的位置，先挂在总首页；页面可搜索，也可逐层展开 2,392 条记录。
 
@@ -29,19 +29,20 @@
 
 自 V2.8.0 起，主打的长文章各有两份独立页面；手记新增的月总结则每篇只做独立原文页，按时间列在手记里：
 
-- **原文页**是核心底稿。原稿的标题层级、段落、引用与列表保留下来，外面套上统一的暖纸外框、页首、侧边目录与返回入口；原稿开头的一级标题由页面 hero 展示，正文不删改。五篇原文见 [笔记的方法](./reading-notes/articles/notes-method.html)、[浅薄读后感](./outputs/articles/superficial.html)、[解忧杂货店读后感](./outputs/articles/milkbox-replies.html)、[给10岁的一封信(25年，20岁生日)](./journal/articles/letter-to-ten.html)、[2026.06.06-(26年，21岁生日)](./journal/articles/letter-to-twenty-one.html)。手记另有 14 篇独立日记原文页，位于 [journal/diary/](./journal/diary/)：2025-08 至 2026-09 的 13 篇月总结（原稿没有 2026-02、2026-10、2026-11），以及《自动化》这篇 2026.07-2026.12.20 的考研长文，暂作 2026 年 7–12 月的临时月复盘，列表位置按时间最新在前。PDF 末尾的「2025-总结」及之后内容本次暂不收录。
-- **可视化助读页**是从原文提炼的另一种读法，用结构图、对照、工作流与关键句帮助理解，不能替代原文。五份助读与原文一一对应，文件名是 `*.visual.html`；14 篇日记是直接阅读的独立原文，不另配可视化。
+- **原文页**是核心底稿。原稿的标题层级、段落、引用与列表保留下来，外面套上统一的暖纸外框、页首、侧边目录与返回入口；原稿开头的一级标题由页面 hero 展示，正文不删改。五篇主打长文原文见 [笔记的方法](./reading-notes/articles/notes-method.html)、[浅薄读后感](./outputs/articles/superficial.html)、[解忧杂货店读后感](./outputs/articles/milkbox-replies.html)、[给10岁的一封信(25年，20岁生日)](./journal/articles/letter-to-ten.html)、[2026.06.06-(26年，21岁生日)](./journal/articles/letter-to-twenty-one.html)。手记另有 14 篇独立日记原文页，位于 [journal/diary/](./journal/diary/)：2025-08 至 2026-09 的 13 篇月总结（原稿没有 2026-02、2026-10、2026-11），以及《自动化》这篇 2026.07-2026.12.20 的考研长文，暂作 2026 年 7–12 月的临时月复盘，列表位置按时间最新在前。PDF 末尾的「2025-总结」及之后内容暂不收录。
+- **可视化助读页**是从原文提炼的另一种读法，用结构图、对照、工作流与关键句帮助理解，不能替代原文。五篇主打原文各有一份 `*.visual.html` 助读（五份），一一对应；加上《知识管理系统 · 大计划》的可视化总览「知识星图」[knowledge-system.visual.html](./journal/plans/knowledge-system.visual.html)，共六份可视化。14 篇日记是直接阅读的独立原文，不另配可视化。
 - 原文页和可视化页可以直接互相切换，不必先回到列表页。主列表只保留**摘要**与「读原文」「可视化阅读」两个入口。以后更新内容时，先改原文，再同步摘要与助读。
-- 手记的**计划栏**另走一条路：大计划不拆成「原文 / 视觉」两页，而是做成一张既保留完整原文、又整理成可读可视结构的计划页（[知识管理系统 · 大计划](./journal/plans/knowledge-system.html)）。页面里有六色标注、批注符号、快速启动、七章正文、右侧目录与六则折叠附录。
+- 手记的**计划栏**同样采用「原文 + 可视化」：[knowledge-system.html](./journal/plans/knowledge-system.html) 保留完整原文（六色标注、批注符号、快速启动、七章正文、右侧目录与六则折叠附录），[knowledge-system.visual.html](./journal/plans/knowledge-system.visual.html) 是从原文提炼的可视化总览，两页顶部可直接互切；计划卡片保留「打开大计划」，另加「可视化总览」入口。
 
 ### 带走原文：复制与下载 Markdown
 
-五篇长文原文页、14 篇手记日记页和《知识管理系统 · 大计划》都在正文前放了「复制 Markdown」「下载 .md」。Markdown 从当前页面已经渲染的原文生成，不是另存一份新的底稿：
+五篇长文原文页、14 篇手记日记页和《知识管理系统 · 大计划》都在正文前放了「复制 Markdown」「下载 .md」。其中大计划的每章、每则附录还各自带「复制本部分」「下载本部分 .md」。Markdown 从当前页面已经渲染的原文生成，不是另存一份新的底稿：
 
-- 复制会把整份 Markdown 写入剪贴板；下载会以中文文件名保存为 UTF-8 的 `.md` 文件，本地直接用记事本或其他编辑器打开即可。
+- 复制整份会把完整 Markdown 写入剪贴板；整份下载会以中文文件名保存为 UTF-8 的 `.md` 文件，本地直接用记事本或其他编辑器打开即可。
 - 导出保留标题层级、段落、强调、列表、引用、代码块与表格；大计划导出七章正文与六则附录，页面专属的按钮、目录、标签和导读不会混进去。
+- 大计划的七章与六则附录是独立导出单元：每章、每则附录的「复制本部分」「下载本部分 .md」只导出该部分的标题、导语（附录为说明）与完整正文，不含其他章节、hero、目录、按钮或提示；折叠着的附录也能直接导出。每部分有各自的 `data-markdown-part` 与 `data-markdown-filename`，文件名形如 `知识管理系统-第一部分-笔记系统.md`，Windows 非法字符会被清理。复制成功或失败会在页面内播报，并给出按钮反馈。
 - 原文页开头的书名由页面 hero 展示，导出的 Markdown 会补回为一级标题；原稿里的字面 `>` 或列表标记会转义，避免被 Markdown 误当成引用或列表。
-- 导出逻辑在 [assets/markdown-export.js](./assets/markdown-export.js)，样式在 [assets/markdown-export.css](./assets/markdown-export.css)。以后新增原文页或计划页，给正文根节点加 `data-markdown-root`、正文类型与标题，并在正文前放带 `data-markdown-tools` 的空容器、引入这两个文件即可。14 篇日记各自把根节点写成 `diary-年份-月份` 之类的唯一标识，并让工具条的 `data-markdown-for` 与之对应；原文文本中没有混入页首、页码或按钮。
+- 导出逻辑在 [assets/markdown-export.js](./assets/markdown-export.js)，样式在 [assets/markdown-export.css](./assets/markdown-export.css)。以后新增原文页，给正文根节点加 `data-markdown-root`、正文类型与标题，并在正文前放带 `data-markdown-tools` 的空容器、引入这两个文件即可。14 篇日记各自把根节点写成 `diary-年份-月份` 之类的唯一标识，并让工具条的 `data-markdown-for` 与之对应；原文文本中没有混入页首、页码或按钮。大计划则由脚本自动挂载整份与按部分的导出条，`window.MarkdownExport.serialize(root)` 与 `window.MarkdownExport.serializePart(part)` 分别返回整份与单个部分的 Markdown。
 
 ## 文件
 
@@ -58,6 +59,7 @@
 - [assets/letter-to-twenty-one.css](./assets/letter-to-twenty-one.css) — 《2026.06.06-(26年，21岁生日)》原文的问答节奏与可视化自画像的专属版式
 - [assets/plan.css](./assets/plan.css) — 大计划页的暖纸版式、六色卡、双栏阅读、附录折叠与响应式样式
 - [assets/plan.js](./assets/plan.js) — 大计划页的阅读进度、章节目录高亮、附录展开与代码复制
+- [assets/knowledge-map.css](./assets/knowledge-map.css) — 大计划可视化助读页的星图、链路、六色速查与原文地图样式
 - [assets/markdown-export.css](./assets/markdown-export.css) — 原文页与计划页的 Markdown 导出条样式
 - [assets/markdown-export.js](./assets/markdown-export.js) — 从渲染后的原文生成 Markdown，提供复制、下载与提示反馈；无第三方依赖
 - [assets/outline.js](./assets/outline.js) — 临时目录页的搜索、层级展开与节点计数
@@ -67,7 +69,8 @@
 - [Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md) — 项目维护交接手册（历史文档）
 - [reading-notes/index.html](./reading-notes/index.html) — 读书笔记页
 - [journal/index.html](./journal/index.html) — 手记页
-- [journal/plans/knowledge-system.html](./journal/plans/knowledge-system.html) — 手记「计划」栏的第一份大计划
+- [journal/plans/knowledge-system.html](./journal/plans/knowledge-system.html) — 手记「计划」栏的第一份大计划（完整原文，支持整份与按章、按附录导出）
+- [journal/plans/knowledge-system.visual.html](./journal/plans/knowledge-system.visual.html) — 《知识管理系统 · 大计划》的可视化总览「知识星图」
 - [journal/articles/letter-to-ten.html](./journal/articles/letter-to-ten.html) · [可视化助读](./journal/articles/letter-to-ten.visual.html) — 感想栏第一封《给10岁的一封信(25年，20岁生日)》
 - [journal/articles/letter-to-twenty-one.html](./journal/articles/letter-to-twenty-one.html) · [可视化助读](./journal/articles/letter-to-twenty-one.visual.html) — 感想栏第二封《2026.06.06-(26年，21岁生日)》
 - [journal/diary/](./journal/diary/) — 14 篇独立日记原文页（13 篇月总结 + 《自动化》临时月复盘），按时间从新到旧列在手记「日记」栏
@@ -81,8 +84,8 @@
 
 - 新增一篇文章时，先在对应房间的 `articles/` 下建一份**原文页**（保留原文结构，套用现有文章外壳与页头、目录、切换按钮），再建对应的 `.visual.html` 助读页，两页互链。
 - 读书笔记、输出成果、手记的列表页只放卡片摘要和两个入口，不重复粘正文；改内容时以原文页为准，再同步摘要与助读。
-- 手记分「计划」「感想」「日记」三栏：想法和长文章放在感想栏（原文 + 可视化，目前两封生日文，第一封是在旧信基础上补上时间与生日，第二封是同类的 21 岁长文）；计划和新的大计划放在计划栏（目前是单页完整原文 + 导读）；日记栏按时间从新到旧列出 14 篇独立日记，每篇一个 `journal/diary/` 下的静态页，列表只放标题、日期、短摘录和“读这一篇”入口，不把全文堆在列表里。以后新增月总结时，直接补一篇独立原文页并更新手记的时间线与日志；大计划源码稿较长，维护时先改计划页正文，再同步导读、章节计数与卡片摘要。
-- 原文页与计划页的「复制 Markdown / 下载 .md」是从页面正文实时生成的；改完正文后不用另存或维护 `.md` 文件，刷新页面即可导出新内容。
+- 手记分「计划」「感想」「日记」三栏：想法和长文章放在感想栏（原文 + 可视化，目前两封生日文，第一封是改名后的 20 岁旧信，第二封是同类的 21 岁长文）；计划和新的大计划放在计划栏（目前是原文 + 可视化总览两页）；日记栏按时间从新到旧列出 14 篇独立日记，每篇一个 `journal/diary/` 下的静态页，列表只放标题、日期、短摘录和“读这一篇”入口，不把全文堆在列表里。以后新增月总结时，直接补一篇独立原文页并更新手记的时间线与日志；大计划源码稿较长，维护时先改计划页正文，再同步可视化助读、章节计数与卡片摘要。
+- 原文页与计划页的「复制 Markdown / 下载 .md」是从页面正文实时生成的；计划页的每章与每则附录还支持按部分复制、下载。改完正文后不用另存或维护 `.md` 文件，刷新页面即可导出新内容。
 - 《目录（拓展）》目前是临时入口，位置确定后再迁移；它和四间房的日志、反馈各自独立。
 - 每个页面都内嵌一份 `<script type="application/json" id="page-meta">` 名片，整块被「页面档案：元数据（page-meta）」注释包住；日志不再单列页内栏目，统一从页面右下角固定的「页面档案」入口打开。修改页面后，在该页 `changelog` 数组的最前面追加一条 `{ version, date, title, items }`，并更新同处的 `version` 与 `updated`。只改日志、版本号、仓库登记或指纹本身时，两枚 SHA-256 不会变，不必重算；只要动了正文、排版或其他可见/被引用内容，就跑下面的指纹工具。
 - 四间房的日志彼此独立：总首页记全站级改动，读书笔记、输出成果、手记只记各自房间，星图保留自己从第一版起的完整更新史；临时目录也有自己的页面名片与日志。右下角「页面档案」里的日志读取各页自己的 `page-meta`，不会混在一起。
@@ -201,4 +204,5 @@ V2.5.0（2026-12-24）只调整站点结构与目录/文件名：
 - **日记按时间列**：将 TickTick 打印稿中的 13 篇月总结（2025-08 至 2026-09，PDF 本身没有 2026-02、2026-10、2026-11）与《自动化》长文分别收录为 14 个独立页面。《自动化》原题及日期区间 `2026.07-2026.12.20` 保留，在列表中作为 2026 年 7–12 月的临时月复盘，位置按时间最新在前。PDF 中「2025-总结」及之后的内容本次暂未收录。PDF 的页脚与界面图标已剥离，硬换行按语义拼成自然段，`#` 标题、列表、引用与普通行分别转为对应的语义 HTML；原文的 `[破涕为笑]` 等标记保持原样。每篇都接入了原文 Markdown 导出。
 - **旧信题目同步**：《给10岁的一封信(25年，20岁生日)》的 ASCII 半角括号题目同步到感想卡片、原文页与可视化页的可见标题、`<title>`、无障碍名称、Markdown 导出标题与页面元数据；URL slug `letter-to-ten`、正文与历史日志不变。
 - **新增第二封生日文**：收录《2026.06.06-(26年，21岁生日)》原文与配套可视化助读。原文按用户抄录的 2026.06.06 稿逐字排版，六个编号问题作为小标题，正文与结尾定位时间不改写；可视化从原稿提炼六问导览、收获地图、大四与未来路线、最近这一章、自我喻体与价值坐标、成长的两面与留给未来的问题。手记感想栏两封并列，旧信仍第一封，新文第二封，各有“读原文”“可视化阅读”两个入口。
+- **与 main 的大计划更新合并**：保留《知识管理系统 · 大计划》的「可视化总览」入口、原文与可视化总览互切、整份导出以及按章/按附录导出说明；手记页 `version` 合并为 `0.8.0`，一条日志同时记录两组改动，不重复保留两个 `0.7.0` 条目。
 - 本次仅更新手记、两篇感想、14 篇日记及相关样式与 README；未改站级版本号与根首页历史日志。各改动页面的 `version`、`updated`、`changelog` 与两枚 SHA-256 由页面档案记录。

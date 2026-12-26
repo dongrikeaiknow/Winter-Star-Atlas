@@ -347,9 +347,11 @@ function titleOf(n, len=14){
 const PAL = {
   light:{ edge:'#e3c7a2', cite:'#e5669d', hi:'#3a6fe8', nodeStroke:'#fffaf2', dim:.16,
           ramp:['#dfe9ff','#bfd3ff','#93b4ff','#6f90f0','#e5669d'], label:'#3a4356', halo:'rgba(58,111,232,.26)',
+          ring:['#f3b56b','#ee8fb3','#9fb0ff'], ringWash:'rgba(255,201,150,.12)', ringGlow:'rgba(243,181,107,.36)',
           cat:{'知识（中图法）':'#3a6fe8','那年今日':'#cf8325','灵感':'#e5669d','知识':'#2b8a7e','收集箱':'#7b68b5','未分类':'#95a0b4'} },
   dark:{ edge:'#6a5240', cite:'#ff91bd', hi:'#82a6ff', nodeStroke:'#111828', dim:.22,
           ramp:['#18274a','#223b6d','#315797','#4d77c7','#ff91bd'], label:'#d6deef', halo:'rgba(130,166,255,.3)',
+          ring:['#ffd28a','#ff9fc6','#b9c4ff'], ringWash:'rgba(255,205,160,.08)', ringGlow:'rgba(255,176,150,.32)',
           cat:{'知识（中图法）':'#82a6ff','那年今日':'#f0b15b','灵感':'#ff91bd','知识':'#6ad0c2','收集箱':'#b9a4f2','未分类':'#8794ad'} }
 };
 let dark = document.documentElement.dataset.theme === 'dark';
@@ -365,20 +367,48 @@ try{ if(typeof PAL!=='undefined' && PAL && PAL.light){ PAL.light.cat['情感']='
    其余节点取最具体（路径最长）标签的顶层分类，让被旧白名单吞掉的真实分类成为独立 root。
    主分类(PRIMARY_ROOTS)仅用于图例星标强调，不参与 root 归属 */
 window.__subColors = {"⚓ 中图法总索引": "#60A5FA", "情感": "#F472B6", "收集箱": "#34D399", "未分类": "#FBBF24", "灵感": "#A78BFA", "灵感/小灵感": "#2DD4BF", "灵感/小问题": "#F87171", "灵感/待深挖": "#22D3EE", "知识/兴趣": "#4ADE80", "知识/兴趣/AI/Al图片视频/图片": "#FACC15", "知识/兴趣/AI/Al图片视频/视频": "#C084FC", "知识/兴趣/AI/WorkBuddy": "#FB7185", "知识/兴趣/AI/WorkBuddy/关于和你聊天": "#38BDF8", "知识/兴趣/AI/WorkBuddy/工具命令": "#E879F9", "知识/兴趣/AI/WorkBuddy/技能": "#818CF8", "知识/兴趣/AI/WorkBuddy/系统能力": "#FDBA74", "知识/兴趣/AI/提示词": "#FBB6CE", "知识/兴趣/AI/提示词/Al图片": "#A3E635", "知识/兴趣/AI/提示词/flomo": "#FCA5A5", "知识/兴趣/AI/提示词/html": "#C4B5FD", "知识/兴趣/AI/提示词/可视化网页": "#7DD3FC", "知识/兴趣/AI/提示词/总控": "#FCD34D", "知识/兴趣/AI/提示词/提问和学习": "#86EFAC", "知识/兴趣/AI/提示词/深度天赋挖掘机": "#F9A8D4", "知识/兴趣/AI/提示词/深度研究Prompt": "#93C5FD", "知识/兴趣/flomo": "#D8B4FE", "知识/兴趣/我的世界": "#5EEAD4", "知识/夜读+/夜读": "#BFDBFE", "知识/实践": "#FDE68A", "知识/类型/总索引": "#F0ABFC", "知识/类型/笔记": "#99F6E4", "知识/类型/观点": "#FECACA", "知识/类型/输出": "#A8F2D2", "知识/领域": "#C084FC", "知识/领域/AI": "#4834AC", "知识/领域/AI/Al提示词": "#6954DC", "知识/领域/食品": "#B5D1D1", "知识/领域/食品/粮油": "#0C48DB", "知识（中图法）/B哲学、宗教/B815.3认知逻辑/B815.3-BK01": "#59833D", "知识（中图法）/G文化、科学、教育、体育/G791学习方法/G791-BK01-笔记的方法": "#FB7185", "知识（中图法）/I文学/I267当代作品（1949年~）/K203-BK01-中国文脉": "#C5EBAF", "知识（中图法）/K历史、地理/K203文化史/K203-BK01-中国文脉": "#84E5CE", "那年今日/分析自己/B站up主分析": "#E8D017", "那年今日/分析自己/个人视频内容定位手册": "#E8D017", "那年今日/分析自己/发现自己": "#E8D017", "那年今日/分析自己/深度天赋挖掘": "#E8D017", "那年今日/总结/2025年总结/08月总结": "#E8A617", "那年今日/总结/2025年总结/09月总结": "#E8A617", "那年今日/总结/2025年总结/10月总结": "#E8A617", "那年今日/总结/2025年总结/11月总结": "#E8A617", "那年今日/总结/2025年总结/12月总结": "#E8A617", "那年今日/总结/2025年总结/年度总结": "#E8A617", "那年今日/总结/2026年总结/01月总结": "#E8A617", "那年今日/总结/2026年总结/03月总结": "#E8A617", "那年今日/总结/2026年总结/04月总结": "#E8A617", "那年今日/总结/2026年总结/05月总结": "#E8A617", "那年今日/总结/2026年总结/06月总结": "#E8A617", "那年今日/总结/2026年总结/07月总结": "#E8A617", "那年今日/日记": "#38BDF8", "那年今日/日记/2026/01.01": "#DA2110", "那年今日/日记/2026/01.02": "#DA2110", "那年今日/日记/2026/01.03": "#DA2110", "那年今日/日记/2026/01.04": "#DA2110", "那年今日/日记/2026/01.05": "#DA2110", "那年今日/日记/2026/01.06": "#DA2110", "那年今日/日记/2026/01.07": "#DA2110", "那年今日/日记/2026/01.08": "#DA2110", "那年今日/日记/2026/01.10": "#DA2110", "那年今日/日记/2026/01.12": "#DA2110", "那年今日/日记/2026/01.14": "#DA2110", "那年今日/日记/2026/01.19": "#DA2110", "那年今日/日记/2026/01.22": "#DA2110", "那年今日/日记/2026/01.28": "#DA2110", "那年今日/日记/2026/01.29": "#DA2110", "那年今日/日记/2026/02.01": "#E82D11", "那年今日/日记/2026/02.06": "#E82D11", "那年今日/日记/2026/02.10": "#E82D11", "那年今日/日记/2026/02.14": "#E82D11", "那年今日/日记/2026/02.15": "#E82D11", "那年今日/日记/2026/02.16": "#E82D11", "那年今日/日记/2026/02.21": "#E82D11", "那年今日/日记/2026/02.25": "#E82D11", "那年今日/日记/2026/03.02": "#EE3F1A", "那年今日/日记/2026/03.03": "#EE3F1A", "那年今日/日记/2026/03.04": "#EE3F1A", "那年今日/日记/2026/03.06": "#EE3F1A", "那年今日/日记/2026/03.07": "#EE3F1A", "那年今日/日记/2026/03.08": "#EE3F1A", "那年今日/日记/2026/03.09": "#EE3F1A", "那年今日/日记/2026/03.10": "#EE3F1A", "那年今日/日记/2026/03.11": "#EE3F1A", "那年今日/日记/2026/03.12": "#EE3F1A", "那年今日/日记/2026/03.13": "#EE3F1A", "那年今日/日记/2026/03.14": "#EE3F1A", "那年今日/日记/2026/03.15": "#EE3F1A", "那年今日/日记/2026/03.16": "#EE3F1A", "那年今日/日记/2026/03.17": "#EE3F1A", "那年今日/日记/2026/03.18": "#EE3F1A", "那年今日/日记/2026/03.20": "#EE3F1A", "那年今日/日记/2026/03.22": "#EE3F1A", "那年今日/日记/2026/03.23": "#EE3F1A", "那年今日/日记/2026/03.24": "#EE3F1A", "那年今日/日记/2026/03.25": "#EE3F1A", "那年今日/日记/2026/03.26": "#EE3F1A", "那年今日/日记/2026/03.29": "#EE3F1A", "那年今日/日记/2026/04.01": "#EF5328", "那年今日/日记/2026/04.04": "#EF5328", "那年今日/日记/2026/04.05": "#EF5328", "那年今日/日记/2026/04.08": "#EF5328", "那年今日/日记/2026/04.09": "#EF5328", "那年今日/日记/2026/04.12": "#EF5328", "那年今日/日记/2026/04.19": "#EF5328", "那年今日/日记/2026/04.23": "#EF5328", "那年今日/日记/2026/04.23-世界读书日": "#EF5328", "那年今日/日记/2026/04.29": "#EF5328", "那年今日/日记/2026/04.30": "#EF5328", "那年今日/日记/2026/05.01": "#F06635", "那年今日/日记/2026/05.02": "#F06635", "那年今日/日记/2026/05.03": "#F06635", "那年今日/日记/2026/05.05": "#F06635", "那年今日/日记/2026/05.14": "#F06635", "那年今日/日记/2026/05.15": "#F06635", "那年今日/日记/2026/05.21": "#F06635", "那年今日/日记/2026/06.03": "#F17943", "那年今日/日记/2026/06.06": "#F17943", "那年今日/日记/2026/06.08": "#F17943", "那年今日/日记/2026/06.09": "#F17943", "那年今日/日记/2026/06.10": "#F17943", "那年今日/日记/2026/06.11": "#F17943", "那年今日/日记/2026/06.12": "#F17943", "那年今日/日记/2026/06.13": "#F17943", "那年今日/日记/2026/06.15": "#F17943", "那年今日/日记/2026/06.17": "#F17943", "那年今日/日记/2026/06.18": "#F17943", "那年今日/日记/2026/06.20": "#F17943", "那年今日/日记/2026/06.21": "#F17943", "那年今日/日记/2026/06.22": "#F17943", "那年今日/日记/2026/06.23": "#F17943", "那年今日/日记/2026/06.24": "#F17943", "那年今日/日记/2026/06.25": "#F17943", "那年今日/日记/2026/06.26": "#F17943", "那年今日/日记/2026/06.28": "#F17943", "那年今日/日记/2026/06.30": "#F17943", "那年今日/日记/2026/07.04": "#F28A50", "那年今日/日记/2026/07.08": "#F28A50", "那年今日/日记/2026/07.10": "#F28A50", "那年今日/日记/2026/07.13": "#F28A50", "那年今日/日记/2026/07.15": "#F28A50", "那年今日/日记/2026/07.16": "#F28A50", "那年今日/日记/2026/07.17": "#F28A50", "那年今日/日记/2026/07.18": "#F28A50", "那年今日/日记/2026/07.19": "#F28A50", "那年今日/日记/2026/07.22": "#F28A50", "那年今日/日记/2026/07.26": "#F28A50", "那年今日/日记/2026/08.03": "#F3995E", "那年今日/纪念日/生日/2026": "#EDCA4A", "那年今日/纪念日/生日/2026/回答": "#EDCA4A", "那年今日/纪念日/生日/2026/回答/我": "#EDCA4A", "那年今日/项目计划": "#EDA94A", "那年今日/项目计划/26.04.25笔记索引计划": "#F87171", "那年今日/项目计划/26.04.25笔记索引计划/思维导图": "#EDA94A", "那年今日/项目计划/26.04.25笔记索引计划/笔记系统": "#EDA94A", "那年今日/项目计划/26.04.25笔记索引计划/索引系统": "#EDA94A", "那年今日/项目计划/26.04.25笔记索引计划/输出": "#EDA94A", "那年今日/项目计划/大计划（2years）": "#818CF8", "那年今日/项目计划/考研": "#FDBA74"};
-function subTagColor(t){ var SC=window.__subColors||{}; return SC[t]||null; }
-function bestSubColor(n){
-  var SC=window.__subColors||{}, O=window.__colorOverride||{};
-  var tags=n.tags||[], best=null, bestLen=-1;
-  for(var i=0;i<tags.length;i++){
-    var parts=tags[i].split('/');
-    for(var k=1;k<=parts.length;k++){
-      var pre=parts.slice(0,k).join('/');
-      var v=O[pre]||SC[pre];
-      if(v && k>bestLen){ bestLen=k; best=v; }
+/* ===== v2.14 配色唯一来源 `__atlasColor` =====
+   宇宙图节点、左侧分类树圆点、搜索区标签树的调色按钮、调色板与右键菜单，
+   不再各自拼一套优先级，全部走 resolveTag / resolveNode：
+     1. 本路径的自定义颜色（override）
+     2. 本路径的内置分类色（subColors）
+     3. 从近到远的祖先路径：先看自定义色，再看内置色
+     4. 明暗主题下的顶层分类色 pal().cat[top]
+     5. 最后的灰蓝兜底
+   一条笔记的颜色属于它的「主标签」n.leaf（没有 leaf 时退回 n.root / 未分类），
+   所以「节点颜色 === 它主标签在分类树里那一行圆点的颜色」恒成立。
+   自定义色要在任何树、任何画布首次绘制之前从 localStorage 读入。 */
+window.__colorOverride = {};
+(function loadCO(){
+  try{
+    const s = localStorage.getItem('nbu-colorOverride');
+    if(s){ const o = JSON.parse(s); if(o && typeof o === 'object') window.__colorOverride = o; }
+  }catch(e){}
+})();
+window.__atlasColor = (function(){
+  function fallback(){ return dark ? '#64748B' : '#94A3B8'; }
+  function resolveTag(tag){
+    if(!tag) return fallback();
+    const O=window.__colorOverride||{}, SC=window.__subColors||{};
+    if(O[tag]) return O[tag];
+    if(SC[tag]) return SC[tag];
+    const parts=String(tag).split('/');
+    for(let k=parts.length-1;k>=1;k--){
+      const pre=parts.slice(0,k).join('/');
+      if(O[pre]) return O[pre];
+      if(SC[pre]) return SC[pre];
     }
+    const top=parts[0];
+    return (pal().cat && pal().cat[top]) || fallback();
   }
-  return best;
-}
+  function ownerOf(n){
+    if(!n) return '';
+    return n.leaf || n.root || '未分类';
+  }
+  function resolveNode(n){ return resolveTag(ownerOf(n)); }
+  function isCustom(tag){ return !!(window.__colorOverride && window.__colorOverride[tag]); }
+  return { fallback:fallback, resolveTag:resolveTag, resolveNode:resolveNode, ownerOf:ownerOf, isCustom:isCustom };
+})();
 function reroot(){
   (DATA.nodes||[]).forEach(function(n){
     if(n.root && n.root!=='未分类'){ return; }
@@ -444,32 +474,8 @@ function hexLerp(a,b,f){
   return '#'+pa.map((v,i)=>Math.round(v+(pb[i]-v)*f).toString(16).padStart(2,'0')).join('');
 }
 function nodeColor(n){
-  if(colorMode==='cat'){
-    const O=window.__colorOverride||{};
-    // v2.8: 主分类接管支持完整路径（B 案·按标签归属）。仅增强开启时生效。
-    if(getEnhanced()){
-      const P = window.PRIMARY_ROOTS || [];
-      if(P.length){
-        let best=null, bestIdx=-1, bestPath=null;
-        const tags=(n.tags||[]);
-        for(let k=0;k<tags.length;k++){
-          const t=tags[k];
-          const idx=P.indexOf(t);
-          if(idx>=0 && (idx>bestIdx || (idx===bestIdx && (bestPath===null || t.length>bestPath.length)))){ bestIdx=idx; best=t; bestPath=t; }
-        }
-        if(best){
-          if(O[best]) return O[best];                                   // 主分类手动色（最高优先）
-          const sc = subTagColor(best) || pal().cat[best] || pal().cat[best.split('/')[0]];
-          if(sc) return sc;                                             // 主分类系统色（二级优先）
-        }
-      }
-    }
-    if(O[n.leaf]) return O[n.leaf];
-    const sc = bestSubColor(n);                                         // v2.8: 二级标签独立色（父类不强制色）
-    if(sc) return sc;
-    if(O[n.root]) return O[n.root];
-    return n.catColor || pal().cat[n.root] || (dark?'#64748B':'#94A3B8');
-  }
+  /* v2.14：分类着色与分类树圆点共用同一解析；这里不再让 ★ 主分类或其它标签「接管」颜色 */
+  if(colorMode==='cat') return window.__atlasColor.resolveNode(n);
   const R = pal().ramp, x = (n.ts-tsMin)/tsSpan*(R.length-1);
   const i = Math.min(R.length-2, Math.floor(x));
   return hexLerp(R[i], R[i+1], x-i);
@@ -596,8 +602,8 @@ function buildTagTree(){
       for(const p of parts){
         full = full ? full+'/'+p : p;
         cur = ensure(cur, p);
-        cur.count++;
-        if(!cur.nodes.includes(n.id)) cur.nodes.push(n.id);
+        /* v2.14：同一笔记的多个标签会经过同一个祖先，计数按笔记去重（和分类树一致） */
+        if(!cur.nodes.includes(n.id)){ cur.nodes.push(n.id); cur.count++; }
       }
     }
   }
@@ -617,7 +623,7 @@ function buildTagTree(){
     let s = '<div class="tag-row'+(isSelected?' sel':'')+hiddenCls+'" data-tag="'+esc2(full)+'" data-depth="'+depth+'" style="padding-left:'+padding+'px">'
       + '<span class="tag-tw'+twCls+'" data-tw="'+esc2(full)+'">'+twIcon+'</span>'
       + '<span class="tag-name" title="#'+esc2(full)+'">#'+esc2(node.name)+'</span>'
-      + '<span class="tag-cnt">'+node.count+'</span>' + ((window.__colorOverride && window.__colorOverride[full]) ? '<button class="tag-color-btn is-set" data-colortag="'+esc2(full)+'" title="已自定义颜色 · 点此改/清">×</button>' : '<button class="tag-color-btn" data-colortag="'+esc2(full)+'" title="给标签 '+esc2(full)+' 改颜色">🎨</button>')
+      + '<span class="tag-cnt">'+node.count+'</span>' + (window.__atlasColor.isCustom(full) ? '<button class="tag-color-btn is-set" data-colortag="'+esc2(full)+'" title="已自定义颜色 · 点此改/清">×</button>' : '<button class="tag-color-btn" data-colortag="'+esc2(full)+'" title="给标签 '+esc2(full)+' 改颜色">🎨</button>')
       + '</div>';
     if(hasKids){
       kids.sort((a,b)=> a.name.localeCompare(b.name, 'zh-CN'));
@@ -687,13 +693,13 @@ function bindTagRowColor(){
       const tag = btn.dataset.colortag;
       /* v2.4：× 的含义是「清除自定义颜色」（旧版和 🎨 一样只会弹调色器，永远清不掉） */
       if(btn.classList.contains('is-set')){ clearColorOverride(tag); return; }
-      const root = tag.split('/')[0];
-      const cur = (window.__colorOverride && window.__colorOverride[tag]) || rootBaseColor(root);
+      /* v2.14：调色器初值直接取统一解析出的十六进制色（不再把渐变/透明当初始色） */
+      const cur = window.__atlasColor.resolveTag(tag);
       const onPick = (hex)=>{
         applyColorOverride(tag, hex);
         try{ buildTagTree(); bindTagRowColor(); }catch(err){}
       };
-      openColorPicker(typeof cur === 'string' && /^#[0-9a-fA-F]{6}$/.test(cur) ? cur : pal().cat[root], onPick);
+      openColorPicker(cur, onPick);
     });
   });
 }
@@ -1122,9 +1128,11 @@ window.applyFilter = function(t, v){
   document.querySelectorAll('#tagBar button').forEach(b=>{
     b.classList.toggle('on', filter ? (b.dataset.t===filter.t && b.dataset.v===filter.v) : !!b.dataset.all);
   });
-  /* v2.4：图谱分类树行高亮与实际筛选状态保持同步（取消筛选 / 重置 / 从别处切筛选都清掉残留） */
+  /* v2.14：分类树行高亮与实际筛选状态保持同步；补全主标签行（kind='leaf'）与 tag 行两种筛选 */
   document.querySelectorAll('#gtTree .gt-row').forEach(x=>{
-    x.classList.toggle('sel', !!(filter && filter.t==='tag' && x.dataset.tag===filter.v));
+    const on = !!(filter && x.dataset.kind===filter.t && x.dataset.tag===filter.v);
+    x.classList.toggle('sel', on);
+    x.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   const sub = nodes.filter(match);
   matchedN = sub.length;
@@ -1172,8 +1180,15 @@ window.__rebuildTagBar = function(){
   try{ buildGraphTagTree(); }catch(e){}
   try{ refreshColorPanel(); }catch(e){}
 };
-/* ===== v2.8 图谱内左侧分类树面板（彩色圆点 + ★ + 圆点改色 + 行点击聚焦） ===== */
-/* v2.1.3：记录用户手动展开/收起的节点状态，重渲染时恢复（否则改色/点★ 会把它打回默认两级） */
+/* ===== v2.14 图谱内左侧分类树面板（整体重建） =====
+   颜色只读 __atlasColor.resolveTag；结构与计数一次建好，渲染输出扁平行。
+   旧状态全部兼容：window.__treeState / treeIsExpanded / getTreeCollapsed /
+   setTreeCollapsed，以及 .gt-row[data-tag]、[data-tw]、[data-dot]、[data-star] 钩子。
+   与旧实现的关键差别：
+   - 圆点颜色全部来自统一解析，不再有自己的 colorOf 规则；
+   - 折叠祖先会隐藏整棵子树（旧实现只隐藏直接子节点）；
+   - 每个节点的计数按笔记去重；节点的「主标签」即使不是任何标签路径
+     （未分类、⚓ 中图法总索引）也补一行，保证每条笔记都有对应的颜色圆点。 */
 window.__treeState = window.__treeState || {};
 function treeIsExpanded(full, depth){
   var st = window.__treeState[full];
@@ -1181,128 +1196,173 @@ function treeIsExpanded(full, depth){
   if(st === 'collapsed') return false;
   return depth < 2;   /* 默认：一级二级展开，三级+ 折叠 */
 }
-function buildGraphTagTree(){
+function buildGraphTagTree(focusFull){
   var host=document.getElementById('gtTree'); if(!host) return;
-  var SC=window.__subColors||{}, O=window.__colorOverride||{}, P=window.PRIMARY_ROOTS||[];
-  var root={name:'__root__',children:{},count:0,nodes:[]};
-  (DATA.nodes||[]).forEach(function(n){
+  var COLOR=window.__atlasColor, P=window.PRIMARY_ROOTS||[];
+  var nodes=DATA.nodes||[];
+  var root={children:{}, count:0, nodes:[]};
+  var tagPaths={};
+  function ensure(children, name, full){
+    if(!children[name]) children[name]={name:name, full:full, kind:'tag', children:{}, nodes:[], count:0};
+    return children[name];
+  }
+  nodes.forEach(function(n){
     var seen={};
     (n.tags||[]).forEach(function(t){
       if(seen[t]) return; seen[t]=1;
       var parts=t.split('/'), cur=root, full='';
       for(var i=0;i<parts.length;i++){
-        full = full?full+'/'+parts[i]:parts[i];
-        if(!cur.children[parts[i]]) cur.children[parts[i]]={name:parts[i],children:{},count:0,nodes:[],full:full};
-        cur=cur.children[parts[i]]; cur.count++;
-        if(cur.nodes.indexOf(n.id)<0) cur.nodes.push(n.id);
+        full = full ? full+'/'+parts[i] : parts[i];
+        cur = ensure(cur.children, parts[i], full);
+        tagPaths[full]=1;
+        if(cur.nodes.indexOf(n.id)<0){ cur.nodes.push(n.id); cur.count++; }
       }
     });
   });
+  var buckets={};
+  nodes.forEach(function(n){
+    var owner=COLOR.ownerOf(n);
+    if(!owner || tagPaths[owner]) return;
+    if(!buckets[owner]) buckets[owner]={name:owner, full:owner, kind:'leaf', children:{}, nodes:[], count:0};
+    if(buckets[owner].nodes.indexOf(n.id)<0){ buckets[owner].nodes.push(n.id); buckets[owner].count++; }
+  });
   function esc2(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-  function colorOf(full){
-    if(O[full]) return O[full];
-    if(SC[full]) return SC[full];
-    var parts=full.split('/');
-    /* v2.4：自定义 override 优先于默认二级色——否则中间层节点（如 那年今日/日记/2026）改色后仍显示默认蓝 */
-    for(var k=parts.length;k>=1;k--){ var pre=parts.slice(0,k).join('/'); if(O[pre]) return O[pre]; if(SC[pre]) return SC[pre]; }
-    return pal().cat[full.split('/')[0]] || (dark?'#64748B':'#94A3B8');
+  var act = (typeof filter!=='undefined' && filter) ? filter : null;
+  var out=[];
+  function renderRow(nd, depth, hidden){
+    var full=nd.full, kind=nd.kind;
+    var kids = kind==='tag' ? Object.values(nd.children) : [];
+    var hasKids = kids.length>0;
+    var expanded = hasKids ? treeIsExpanded(full, depth) : false;
+    var col = COLOR.resolveTag(full);
+    var isP = kind==='tag' && P.indexOf(full)>=0;
+    var isSel = !!(act && act.t===kind && act.v===full);
+    var tw = hasKids ? (expanded?'▾':'▸') : '·';
+    out.push('<div class="gt-row'+(isP?' primary':'')+(isSel?' sel':'')+(hidden?' hidden':'')+'" role="treeitem" tabindex="0"'
+      + ' aria-level="'+(depth+1)+'"'+(hasKids?' aria-expanded="'+(expanded?'true':'false')+'"':'')+' aria-selected="'+(isSel?'true':'false')+'"'
+      + ' data-tag="'+esc2(full)+'" data-kind="'+kind+'" data-depth="'+depth+'" style="--gt-depth:'+depth+';padding-left:'+(6+depth*13)+'px">'
+      + (hasKids
+          ? '<button type="button" class="gt-tw" data-tw="'+esc2(full)+'" aria-label="'+(expanded?'折叠':'展开')+' '+esc2(full)+'" title="'+(expanded?'折叠':'展开')+'子分类">'+tw+'</button>'
+          : '<span class="gt-tw stub" aria-hidden="true">'+tw+'</span>')
+      + '<button type="button" class="gt-dot" data-dot="'+esc2(full)+'" data-kind="'+kind+'" data-color="'+esc2(col)+'" style="background:'+esc2(col)+'" aria-label="给 '+esc2(full)+' 改颜色" title="给『'+esc2(full)+'』改颜色（当前 '+esc2(col)+'）"></button>'
+      + '<span class="gt-name" title="#'+esc2(full)+'">#'+esc2(nd.name)+'</span>'
+      + '<span class="gt-cnt" title="'+nd.count+' 条笔记">'+nd.count+'</span>'
+      + (COLOR.isCustom(full)
+          ? '<button type="button" class="gt-clear" data-clear="'+esc2(full)+'" aria-label="恢复 '+esc2(full)+' 的默认颜色" title="恢复默认色（自定义色与它的子路径一起清除）">×</button>'
+          : '')
+      + (kind==='tag'
+          ? '<button type="button" class="gt-star" data-star="'+esc2(full)+'" aria-label="'+(isP?'取消主分类':'设为主分类')+' '+esc2(full)+'" aria-pressed="'+(isP?'true':'false')+'" title="'+(isP?'已设为主分类 · 点击取消':'设为主分类')+'">★</button>'
+          : '<span class="gt-star stub" aria-hidden="true">·</span>')
+      + '</div>');
+    if(hasKids){
+      kids.sort(function(a,b){ return (b.count-a.count) || a.name.localeCompare(b.name,'zh-CN'); });
+      var childHidden = hidden || !expanded;
+      for(var i=0;i<kids.length;i++) renderRow(kids[i], depth+1, childHidden);
+    }
   }
-  function render(node, depth, parentPath){
-    var full = parentPath?parentPath+'/'+node.name:node.name;
-    /* v2.1.1 修复：移除「depth<1 才算有子节点」限制，所有层级都渲染子节点，让分类树可任意展开 */
-    var kids = Object.values(node.children).sort(function(a,b){return b.count-a.count;});
-    var hasKids=kids.length>0;
-    var pad=depth*12;
-    var isP = P.indexOf(full)>=0;
-    var col = colorOf(full);
-    /* v2.1.3：展开状态记忆——用 treeIsExpanded 判断，重渲染时不丢失用户手动展开的三级+ */
-    var expanded = treeIsExpanded(full, depth);
-    var hiddenCls = expanded ? '' : ' hidden';
-    var twIcon = hasKids ? (expanded ? '▾' : '▸') : '·';
-    var twCls = hasKids ? '' : ' stub';
-    var row='<div class="gt-row'+(isP?' primary':'')+hiddenCls+'" data-tag="'+esc2(full)+'" data-depth="'+depth+'" style="padding-left:'+pad+'px">'
-      + '<span class="gt-tw'+twCls+'" data-tw="'+esc2(full)+'">'+twIcon+'</span>'
-      + '<span class="gt-dot" data-dot="'+esc2(full)+'" style="background:'+col+'" title="点此给『'+esc2(full)+'』改颜色"></span>'
-      + '<span class="gt-name" title="#'+esc2(full)+'">#'+esc2(node.name)+'</span>'
-      + '<span class="gt-cnt">'+node.count+'</span>'
-      + '<span class="gt-star" data-star="'+esc2(full)+'" title="设为主分类/取消">★</span>'
-      + '</div>';
-    var out=row;
-    if(hasKids){ for(var i=0;i<kids.length;i++){ out+=render(kids[i],depth+1,full); } }
-    return out;
+  var tops = Object.values(root.children).concat(Object.values(buckets));
+  tops.sort(function(a,b){ return (b.count-a.count) || a.name.localeCompare(b.name,'zh-CN'); });
+  for(var i=0;i<tops.length;i++) renderRow(tops[i], 0, false);
+  host.innerHTML = out.join('');
+  host.setAttribute('role','tree');
+  host.setAttribute('aria-label','图谱分类树');
+  if(focusFull){
+    var rows = host.querySelectorAll('.gt-row');
+    for(var j=0;j<rows.length;j++){ if(rows[j].dataset.tag===focusFull){ rows[j].focus(); break; } }
   }
-  var tops=Object.values(root.children).sort(function(a,b){return b.count-a.count;});
-  host.innerHTML=tops.map(function(t){return render(t,0,'');}).join('');
-  host.querySelectorAll('[data-tw]').forEach(function(el){
-    el.addEventListener('click',function(e){
-      e.stopPropagation();
-      var full=el.dataset.tw;
-      /* v2.1.3：点击前 icon 是 ▾（展开）则点击后收起；是 ▸（折叠）则点击后展开。
-         把状态写进 __treeState，这样重渲染时不会丢。 */
-      var wasExpanded = (el.textContent === '▾');
-      var nowCollapsed = wasExpanded;
-      window.__treeState[full] = nowCollapsed ? 'collapsed' : 'expanded';
-      var prefix = full+'/';
-      /* 折叠/展开只切换「直接子节点」（一级），不影响更深层级——支持任意层级展开 */
-      host.querySelectorAll('.gt-row').forEach(function(r){
-        var t=r.dataset.tag;
-        if(!t || !t.startsWith(prefix)) return;
-        var rest = t.substring(prefix.length);
-        if(rest.indexOf('/') === -1){  /* 直接子节点 */
-          r.classList.toggle('hidden', nowCollapsed);
-        }
-      });
-      el.textContent=nowCollapsed?'▸':'▾';
-    });
-  });
-  host.querySelectorAll('[data-dot]').forEach(function(el){
-    el.addEventListener('click',function(e){
-      e.stopPropagation();
-      var tag=el.dataset.dot, cur=colorOf(tag);
-      openColorPicker(typeof cur==='string'&&/^#[0-9a-fA-F]{6}$/.test(cur)?cur:pal().cat[tag.split('/')[0]], function(hex){
-        applyColorOverride(tag,hex); try{ buildGraphTagTree(); }catch(_){}
-      });
-    });
-  });
-  host.querySelectorAll('[data-star]').forEach(function(el){
-    el.addEventListener('click',function(e){ e.stopPropagation(); togglePrimary(el.dataset.star); });
-  });
-  host.querySelectorAll('.gt-row').forEach(function(r){
-    r.addEventListener('click',function(){
-      var tag=r.dataset.tag;
-      if(window.applyFilter) window.applyFilter('tag', tag);
-    });
-  });
 }
 function getTreeCollapsed(){ try{ var s=localStorage.getItem('nbu-tree-collapsed'); if(s!==null) return s==='1'; }catch(e){} return window.matchMedia('(max-width: 760px)').matches; /* 小屏默认收起，桌面默认展开 */ }
 function setTreeCollapsed(v){ try{ localStorage.setItem('nbu-tree-collapsed', v?'1':'0'); }catch(e){} }
 (function(){
   var t=document.getElementById('graphTagTree');
-  if(t){
-    if(getTreeCollapsed()) t.classList.add('collapsed');
-    /* 未手动设置过偏好时，窗口从桌面缩到手机端会自动收起分类树 */
-    try{
-      var treeMq=window.matchMedia('(max-width: 760px)');
-      var syncTreeViewport=function(){
-        var stored=null; try{ stored=localStorage.getItem('nbu-tree-collapsed'); }catch(e){}
-        if(stored===null){
-          var col=treeMq.matches;
-          t.classList.toggle('collapsed', col);
-          var tg=t.querySelector('.gt-toggle'); if(tg) tg.textContent=col?'▸':'▾';
-        }
-      };
-      if(treeMq.addEventListener) treeMq.addEventListener('change', syncTreeViewport);
-      else if(treeMq.addListener) treeMq.addListener(syncTreeViewport);
-      window.addEventListener('resize', syncTreeViewport);
-      syncTreeViewport();
-    }catch(e){}
-    t.querySelector('.gt-head').addEventListener('click',function(){
-      var collapsed=t.classList.toggle('collapsed');
-      setTreeCollapsed(collapsed);
-      var tog=t.querySelector('.gt-toggle'); if(tog) tog.textContent=collapsed?'▸':'▾';
+  if(!t) return;
+  var host=document.getElementById('gtTree');
+  function syncToggle(){ var tg=t.querySelector('.gt-toggle'); if(tg) tg.textContent=t.classList.contains('collapsed')?'▸':'▾'; }
+  if(getTreeCollapsed()) t.classList.add('collapsed');
+  /* 未手动设置过偏好时，窗口从桌面缩到手机端会自动收起分类树；手动切换过就只认 nbu-tree-collapsed */
+  try{
+    var treeMq=window.matchMedia('(max-width: 760px)');
+    var syncTreeViewport=function(){
+      var stored=null; try{ stored=localStorage.getItem('nbu-tree-collapsed'); }catch(e){}
+      if(stored===null){ t.classList.toggle('collapsed', treeMq.matches); }
+      syncToggle();
+    };
+    if(treeMq.addEventListener) treeMq.addEventListener('change', syncTreeViewport);
+    else if(treeMq.addListener) treeMq.addListener(syncTreeViewport);
+    window.addEventListener('resize', syncTreeViewport);
+    syncTreeViewport();
+  }catch(e){ syncToggle(); }
+  var head=t.querySelector('.gt-head');
+  if(head) head.addEventListener('click',function(){
+    var collapsed=t.classList.toggle('collapsed');
+    setTreeCollapsed(collapsed);
+    syncToggle();
+  });
+  if(host){
+    /* 一次事件委托，重渲染不需要重新绑监听 */
+    host.addEventListener('click',function(e){
+      var el=e.target;
+      if(!el || !el.closest) return;
+      var star=el.closest('[data-star]');
+      if(star && host.contains(star)){ e.stopPropagation(); togglePrimary(star.dataset.star); return; }
+      var clr=el.closest('[data-clear]');
+      if(clr && host.contains(clr)){
+        e.stopPropagation();
+        var cleared=clr.dataset.clear;
+        clearColorOverride(cleared);
+        buildGraphTagTree(cleared);
+        return;
+      }
+      var dot=el.closest('[data-dot]');
+      if(dot && host.contains(dot)){
+        e.stopPropagation();
+        var tag=dot.dataset.dot, cur=window.__atlasColor.resolveTag(tag);
+        /* applyColorOverride 内部会经 __rebuildTagBar 重建本树，这里不再重复构建 */
+        openColorPicker(cur,function(hex){ applyColorOverride(tag,hex); });
+        return;
+      }
+      var tw=el.closest('[data-tw]');
+      if(tw && host.contains(tw)){
+        e.stopPropagation();
+        var full=tw.dataset.tw;
+        var wasExpanded=(tw.textContent==='▾');
+        window.__treeState[full] = wasExpanded ? 'collapsed' : 'expanded';
+        /* 重建后把焦点还给这一行 */
+        buildGraphTagTree(full);
+        return;
+      }
+      var row=el.closest('.gt-row');
+      if(row && host.contains(row) && window.applyFilter) window.applyFilter(row.dataset.kind, row.dataset.tag);
     });
-    buildGraphTagTree();
+    host.addEventListener('keydown',function(e){
+      if(e.altKey||e.ctrlKey||e.metaKey) return;
+      var target=e.target;
+      if(!target || !target.closest || target.closest('button')) return;   /* 按钮自己处理 Enter/Space */
+      var row=target.closest('.gt-row'); if(!row) return;
+      var full=row.dataset.tag, kind=row.dataset.kind, depth=+row.dataset.depth;
+      var all=host.querySelectorAll('.gt-row');
+      if(e.key==='Enter' || e.key===' '){
+        e.preventDefault();
+        if(window.applyFilter) window.applyFilter(kind, full);
+      } else if(e.key==='ArrowRight'){
+        e.preventDefault();
+        var exp=row.getAttribute('aria-expanded');
+        if(exp==='false'){ window.__treeState[full]='expanded'; buildGraphTagTree(full); }
+        else if(exp==='true'){
+          var prefix=full+'/';
+          for(var i=0;i<all.length;i++){ if(+all[i].dataset.depth===depth+1 && all[i].dataset.tag.indexOf(prefix)===0){ all[i].focus(); break; } }
+        }
+      } else if(e.key==='ArrowLeft'){
+        e.preventDefault();
+        if(row.getAttribute('aria-expanded')==='true'){ window.__treeState[full]='collapsed'; buildGraphTagTree(full); }
+        else {
+          var idx=-1; for(var j=0;j<all.length;j++){ if(all[j]===row){ idx=j; break; } }
+          for(var k=idx-1;k>=0;k--){ if(+all[k].dataset.depth<depth){ all[k].focus(); break; } }
+        }
+      }
+    });
   }
+  buildGraphTagTree();
 })();
 
 /* 力模拟 */
@@ -1343,14 +1403,97 @@ function tick(){
 }
 
 /* 绘制 */
-function focusSet(){
-  const act = selN||hoverN;
-  if(!act) return null;
-  const s = new Set(nbr[act.id]); s.add(act.id); return s;
+/* ===== v2.14 连通星群：选中一条笔记，点亮它所在的连通分量 =====
+   连通只看「当前开启的边类型」（引用边 / 串珠边）与「当前可见的笔记」
+   （时间轴裁剪 + 分类/标签筛选）；纯 BFS，不依赖节点颜色或力模拟。 */
+let compNow = null, lastCompSig = '', __toastTimer = 0;
+let __nodeAlpha = {};
+let __ringInfo = {drawn:false, points:0, size:0, rootId:null, edgeCount:0};
+function compEnabledTypes(){
+  const t=[];
+  if(showCite) t.push('引用边');
+  if(showCooc) t.push('串珠边');
+  return t;
 }
-function drawArrow(x1,y1,x2,y2,r2,color){
+function computeComponent(root){
+  const base = {root, ids:new Set(), edges:[], size:0, hiddenByTime:false, filteredOut:false, types:compEnabledTypes()};
+  if(!root) return base;
+  if(root.ts > gxTcut){ base.hiddenByTime = true; return base; }
+  if(!match(root)){ base.filteredOut = true; return base; }
+  const vis = {};
+  nodes.forEach(n=>{ if(n.ts <= gxTcut && match(n)) vis[n.id] = 1; });
+  const adj = {};
+  links.forEach(l=>{
+    if(l.cite ? !showCite : !showCooc) return;
+    if(!vis[l.a.id] || !vis[l.b.id]) return;
+    (adj[l.a.id] || (adj[l.a.id]=[])).push(l);
+    (adj[l.b.id] || (adj[l.b.id]=[])).push(l);
+  });
+  const q = [root.id]; base.ids.add(root.id);
+  for(let qi=0; qi<q.length; qi++){
+    const arr = adj[q[qi]];
+    if(!arr) continue;
+    for(let j=0;j<arr.length;j++){
+      const l = arr[j], other = l.a.id===q[qi] ? l.b.id : l.a.id;
+      if(!base.ids.has(other)){ base.ids.add(other); q.push(other); }
+    }
+  }
+  const seen = {};
+  base.ids.forEach(id=>{
+    const arr = adj[id]; if(!arr) return;
+    for(let j=0;j<arr.length;j++){
+      const l = arr[j];
+      if(!base.ids.has(l.a.id) || !base.ids.has(l.b.id)) continue;
+      const k = l.a.id+'|'+l.b.id+'|'+(l.cite?'c':'o');
+      if(!seen[k]){ seen[k]=1; base.edges.push(l); }
+    }
+  });
+  base.size = base.ids.size;
+  return base;
+}
+/* 未选中时的悬停提示：只看悬停笔记的一跳邻居（同样遵守边开关/时间/筛选） */
+function hoverFocusSet(){
+  if(selN || !hoverN || hoverN.ts > gxTcut) return null;
+  const s = new Set([hoverN.id]);
+  links.forEach(l=>{
+    if(l.cite ? !showCite : !showCooc) return;
+    if(l.a.ts > gxTcut || l.b.ts > gxTcut) return;
+    if(filter && !(match(l.a) && match(l.b))) return;
+    if(l.a.id===hoverN.id) s.add(l.b.id);
+    else if(l.b.id===hoverN.id) s.add(l.a.id);
+  });
+  return s;
+}
+function compText(comp){
+  const types = comp.types, tnames = types.join(' + ');
+  if(comp.hiddenByTime) return {muted:true, text:'🕰️ 这篇笔记还没出现在当前时间轴上，把时间拨到它的日期再试试', toast:'🕰️ 这篇笔记还没出现在当前时间轴上'};
+  if(comp.filteredOut) return {muted:true, text:'🔎 这篇笔记不在当前筛选范围内，清除筛选后再看它的连线', toast:'🔎 当前筛选下看不到这篇笔记'};
+  if(comp.size > 1) return {muted:false, text:'✨ 连成一片 · 共 '+comp.size+' 条笔记 · 经由 '+tnames+' 相连', toast:''};
+  if(!types.length) return {muted:true, text:'🏝️ 这座孤岛暂时没有连线 · 引用边和串珠边都关着，打开一种试试', toast:'🏝️ 这座孤岛暂时没有连线 · 引用边和串珠边都关着'};
+  return {muted:true, text:'🏝️ 这座孤岛暂时没有连线 · 当前只看得到'+tnames+'，换一种或放宽筛选试试', toast:'🏝️ 这座孤岛暂时没有连线 · 试试换一种连线或放宽筛选'};
+}
+function showToast(text){
+  const el = document.getElementById('gxToast'); if(!el) return;
+  if(__toastTimer){ clearTimeout(__toastTimer); __toastTimer = 0; }
+  if(!text){ el.classList.remove('show'); el.textContent=''; return; }
+  el.textContent = text; el.classList.add('show');
+  __toastTimer = setTimeout(function(){ if(el){ el.classList.remove('show'); } __toastTimer=0; }, 4600);
+}
+function syncCompUI(comp){
+  const el = document.getElementById('dComp'); if(!el) return;
+  if(!comp){ el.classList.add('hidden'); el.textContent=''; lastCompSig='none'; showToast(''); return; }
+  const info = compText(comp);
+  const sig = [comp.root && comp.root.id, comp.size, comp.hiddenByTime?1:0, comp.filteredOut?1:0, comp.types.join(','), filter?(filter.t+'='+filter.v):'', typeof colorMode!=='undefined'?colorMode:'', dark?1:0].join('|');
+  if(sig === lastCompSig) return;
+  lastCompSig = sig;
+  el.classList.remove('hidden');
+  el.classList.toggle('is-muted', !!info.muted);
+  el.textContent = info.text;
+  if(info.toast) showToast(info.toast); else showToast('');
+}
+function drawArrow(x1,y1,x2,y2,r2,color,lw){
   const ang=Math.atan2(y2-y1,x2-x1), ex=x2-Math.cos(ang)*(r2+4), ey=y2-Math.sin(ang)*(r2+4);
-  ctx.strokeStyle=color; ctx.lineWidth=2.2;
+  ctx.strokeStyle=color; ctx.lineWidth=lw||2.2;
   ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(ex,ey); ctx.stroke();
   ctx.fillStyle=color;
   ctx.beginPath();
@@ -1358,6 +1501,68 @@ function drawArrow(x1,y1,x2,y2,r2,color){
   ctx.lineTo(ex+Math.cos(ang+2.6)*7, ey+Math.sin(ang+2.6)*7);
   ctx.lineTo(ex+Math.cos(ang-2.6)*7, ey+Math.sin(ang-2.6)*7);
   ctx.closePath(); ctx.fill();
+}
+/* 环/光晕：把星群的外轮廓用圆角凸包包起来，暖色到淡紫的细渐变 + 柔光 */
+function convexHull(points){
+  const pts = points.slice().sort((a,b)=> (a.x-b.x) || (a.y-b.y));
+  if(pts.length <= 2) return pts;
+  function cross(o,a,b){ return (a.x-o.x)*(b.y-o.y) - (a.y-o.y)*(b.x-o.x); }
+  const lower=[];
+  for(let i=0;i<pts.length;i++){
+    while(lower.length>=2 && cross(lower[lower.length-2], lower[lower.length-1], pts[i]) <= 0) lower.pop();
+    lower.push(pts[i]);
+  }
+  const upper=[];
+  for(let i=pts.length-1;i>=0;i--){
+    while(upper.length>=2 && cross(upper[upper.length-2], upper[upper.length-1], pts[i]) <= 0) upper.pop();
+    upper.push(pts[i]);
+  }
+  lower.pop(); upper.pop();
+  return lower.concat(upper);
+}
+function chaikin(pts, iterations){
+  let cur = pts;
+  for(let it=0; it<iterations; it++){
+    const next=[];
+    for(let i=0;i<cur.length;i++){
+      const a=cur[i], b=cur[(i+1)%cur.length];
+      next.push({x:a.x*.75+b.x*.25, y:a.y*.75+b.y*.25});
+      next.push({x:a.x*.25+b.x*.75, y:a.y*.25+b.y*.75});
+    }
+    cur = next;
+  }
+  return cur;
+}
+function ringPointsFor(comp){
+  const pts = [], pad = 18 + Math.min(12, comp.size*.8), samples = comp.size > 24 ? 10 : 14;
+  comp.ids.forEach(id=>{
+    const n = byId[id]; if(!n) return;
+    const [x,y] = toScreen(n.x,n.y), rr = Math.max(4, n.r*cam.k) + pad;
+    for(let k=0;k<samples;k++){ const a=k/samples*Math.PI*2; pts.push({x:x+Math.cos(a)*rr, y:y+Math.sin(a)*rr}); }
+  });
+  return pts;
+}
+function drawClusterRing(comp, P){
+  let pts = convexHull(ringPointsFor(comp));
+  if(pts.length < 3) return 0;
+  pts = chaikin(pts, 2);
+  ctx.save();
+  ctx.lineJoin='round'; ctx.lineCap='round';
+  ctx.beginPath();
+  pts.forEach((p,i)=> i ? ctx.lineTo(p.x,p.y) : ctx.moveTo(p.x,p.y));
+  ctx.closePath();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = P.ringWash; ctx.fill();
+  ctx.shadowColor = P.ringGlow; ctx.shadowBlur = 22;
+  ctx.strokeStyle = P.ringGlow; ctx.lineWidth = 10; ctx.globalAlpha = .72; ctx.stroke();
+  ctx.shadowBlur = 0;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  pts.forEach(p=>{ x0=Math.min(x0,p.x); y0=Math.min(y0,p.y); x1=Math.max(x1,p.x); y1=Math.max(y1,p.y); });
+  const g = ctx.createLinearGradient(x0,y0,x1,y1);
+  g.addColorStop(0, P.ring[0]); g.addColorStop(.52, P.ring[1]); g.addColorStop(1, P.ring[2]);
+  ctx.strokeStyle = g; ctx.lineWidth = 2.4; ctx.globalAlpha = .95; ctx.stroke();
+  ctx.restore();
+  return pts.length;
 }
 /* ===== v2.14 宇宙图时间演化（按创建时间生长） ===== */
 const gxNodes = DATA.nodes;
@@ -1398,49 +1603,97 @@ function gxAdvance(dt){
 function draw(){
   tick();
   ctx.clearRect(0,0,W,H);
-  const P = pal(), fs = focusSet();
+  const P = pal(), now = performance.now();
+  const comp = selN ? computeComponent(selN) : null;
+  compNow = comp;
+  const compActive = !!(comp && comp.size >= 1);
+  const ids = compActive ? comp.ids : null;
+  const hfs = hoverFocusSet();
   /* 串珠边 */
-  if(showCooc){ ctx.strokeStyle=P.edge; ctx.lineWidth=1; ctx.globalAlpha = fs? .5 : .8;
+  if(showCooc){ ctx.strokeStyle=P.edge; ctx.lineCap='round';
     links.forEach(l=>{ if(l.cite) return;
       if(l.a.ts > gxTcut || l.b.ts > gxTcut) return;   // 时间演化
       if(filter && !(match(l.a)&&match(l.b))) return;
+      if(compActive){
+        const inComp = ids.has(l.a.id) && ids.has(l.b.id);
+        ctx.globalAlpha = inComp ? .95 : .08;
+        ctx.lineWidth = inComp ? 1.7 : 1;
+      } else {
+        ctx.globalAlpha = hfs ? .5 : .8;
+        ctx.lineWidth = 1;
+      }
       const [x1,y1]=toScreen(l.a.x,l.a.y), [x2,y2]=toScreen(l.b.x,l.b.y);
       ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
     });
   }
   /* 引用边 */
   if(showCite){
-    const actId = (selN||hoverN)?.id;
+    const actId = (!selN && hoverN) ? hoverN.id : null;
     links.forEach(l=>{ if(!l.cite) return;
       if(l.a.ts > gxTcut || l.b.ts > gxTcut) return;   // 时间演化
       if(filter && !(match(l.a)&&match(l.b))) return;
-      ctx.globalAlpha = (fs && l.a.id!==actId && l.b.id!==actId) ? .25 : 1;
+      if(compActive){
+        const inComp = ids.has(l.a.id) && ids.has(l.b.id);
+        ctx.globalAlpha = inComp ? 1 : .08;
+      } else {
+        ctx.globalAlpha = (hfs && actId && l.a.id!==actId && l.b.id!==actId) ? .25 : 1;
+      }
       const [x1,y1]=toScreen(l.a.x,l.a.y), [x2,y2]=toScreen(l.b.x,l.b.y);
-      drawArrow(x1,y1,x2,y2,l.b.r*cam.k,P.cite);
+      drawArrow(x1,y1,x2,y2,l.b.r*cam.k,P.cite, compActive ? (ids.has(l.a.id)&&ids.has(l.b.id) ? 2.6 : 2.0) : 0);
     });
     ctx.globalAlpha = 1;
   }
+  /* 连通星群的环 / 光带：盖在淡化的边之上、节点之下 */
+  let ringPts = 0;
+  if(compActive && comp.size >= 2) ringPts = drawClusterRing(comp, P);
+  __ringInfo = {
+    drawn: ringPts > 0, points: ringPts,
+    size: comp ? comp.size : 0,
+    rootId: comp && comp.root ? comp.root.id : null,
+    edgeCount: comp ? comp.edges.length : 0
+  };
   /* 节点 */
+  __nodeAlpha = {};
   nodes.forEach(n=>{
     const [x,y]=toScreen(n.x,n.y), r=n.r*cam.k;
-    if(x<-30||y<-30||x>W+30||y>H+30) return;
-    if(n.ts > gxTcut){ n._app=0; return; }            // 时间演化：尚未诞生的笔记不画
-    ctx.globalAlpha = (n===selN) ? 1 : (!match(n) ? .07 : (fs && !fs.has(n.id)) ? P.dim : 1);
-    if(!n._app) n._app = performance.now();
-    ctx.globalAlpha *= Math.min(1, (performance.now()-n._app)/450);   // 渐入
-    if(n===hoverN||n===selN){ ctx.shadowColor=P.halo; ctx.shadowBlur=18; }
-    ctx.fillStyle = (n===selN) ? P.hi : nodeColor(n);
-    ctx.strokeStyle = P.nodeStroke; ctx.lineWidth = n===selN ? 3 : 1.8;
-    ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); ctx.stroke();
+    if(x<-40||y<-40||x>W+40||y>H+40){ n._app=0; __nodeAlpha[n.id]=0; return; }
+    if(n.ts > gxTcut){ n._app=0; __nodeAlpha[n.id]=0; return; }            // 时间演化：尚未诞生的笔记不画
+    let a;
+    if(compActive){
+      a = ids.has(n.id) ? 1 : (match(n) ? P.dim : .07);
+    } else {
+      a = (n===selN) ? 1 : (!match(n) ? .07 : (hfs && !hfs.has(n.id)) ? P.dim : 1);
+    }
+    if(!n._app) n._app = now;
+    a *= Math.min(1, (now-n._app)/450);   // 渐入
+    ctx.globalAlpha = a;
+    __nodeAlpha[n.id] = a;
+    const inGroup = compActive && ids.has(n.id);
+    if(n===hoverN || n===selN || inGroup){ ctx.shadowColor=P.halo; ctx.shadowBlur = inGroup ? 16 : 18; }
+    ctx.fillStyle = nodeColor(n);   // v2.14：选中也保留自己的分类色，不再临时变成蓝色
+    ctx.strokeStyle = P.nodeStroke; ctx.lineWidth = n===selN ? 3.2 : (inGroup ? 2.2 : 1.8);
+    ctx.beginPath(); ctx.arc(x,y,Math.max(1.5,r),0,7); ctx.fill(); ctx.stroke();
     ctx.shadowBlur=0;
-    if(n===selN||n===hoverN){
-      ctx.globalAlpha=1; ctx.fillStyle=P.label;
+    /* 星群里的小节点再添一圈细柔光边，让「这一片」更整体 */
+    if(inGroup && n!==selN && n!==hoverN && r>2){
+      ctx.globalAlpha = a * .6;
+      ctx.strokeStyle = P.ring[1]; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(x,y,Math.max(1.5,r)+3,0,7); ctx.stroke();
+      ctx.globalAlpha = a;
+    }
+    if(n===selN){
+      ctx.globalAlpha = 1; ctx.strokeStyle = P.hi; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x,y,Math.max(1.5,r)+3.5,0,7); ctx.stroke();
+    }
+    if(n===selN || n===hoverN || (inGroup && comp.size>1 && comp.size<=12 && r>=6)){
+      ctx.globalAlpha = inGroup ? 1 : a; ctx.fillStyle = P.label;
       ctx.font = '600 12px sans-serif';
       ctx.textAlign='center';
-      ctx.fillText(titleOf(n,12), x, y-r-6);
+      ctx.fillText(titleOf(n,12), x, y-r-8);
     }
   });
   ctx.globalAlpha=1;
+  syncCompUI(comp);
   { const _n=performance.now(); if(!gxLastT) gxLastT=_n; gxAdvance(_n-gxLastT); gxLastT=_n; }
   /* 只在模拟/拖拽/时间演化/渐入期间续帧；静止即停 */
   if(alpha >= .015 || dragN || gxPlaying || nodes.some(n => n._app && performance.now() - n._app < 480)){
@@ -1553,6 +1806,24 @@ window.jumpTo = function(id){
   document.getElementById('graph').scrollIntoView({behavior:'smooth'});
 };
 
+/* 调试 / 自动测试钩子（只读状态；不影响交互） */
+window.__atlasGraph = {
+  get selId(){ return selN ? selN.id : null; },
+  get selLeaf(){ return selN ? selN.leaf : null; },
+  get showCite(){ return showCite; },
+  get showCooc(){ return showCooc; },
+  get filter(){ return filter; },
+  get gxTcut(){ return gxTcut; },
+  get gxT0(){ return gxT0; },
+  get gxT1(){ return gxT1; },
+  get colorMode(){ return colorMode; },
+  get dark(){ return dark; },
+  get comp(){ const c=compNow; return c ? {rootId:c.root&&c.root.id, ids:Array.from(c.ids), size:c.size, edges:c.edges.map(l=>({a:l.a.id,b:l.b.id,cite:l.cite})), hiddenByTime:c.hiddenByTime, filteredOut:c.filteredOut, types:c.types} : null; },
+  get ring(){ return __ringInfo; },
+  get nodeAlpha(){ return __nodeAlpha; },
+  nodes: nodes, links: links, cam: cam,
+  toScreen: toScreen, computeComponent: computeComponent, nodeColor: nodeColor
+};
 /* 启动模拟 */
 fitView();
 window.__atlasKickDraw();
@@ -1575,12 +1846,8 @@ window.__atlasKickDraw();
 
 
 
-/* ===== v2.3 扩展：标签独立配色（root+leaf 两级，滴答清单风格）+ 自定义颜色可删 ===== */
-window.__colorOverride = {};
-(function loadCO(){
-  try{ const s = localStorage.getItem('nbu-colorOverride'); if(s) window.__colorOverride = JSON.parse(s)||{}; }catch(e){}
-})();
-
+/* ===== v2.3 扩展：标签独立配色（root+leaf 两级，滴答清单风格）+ 自定义颜色可删 =====
+   v2.14：__colorOverride 的读取已提前到文件前部的 __atlasColor 初始化，保证首次建树/首帧就用上已保存的自定义色。 */
 function hsv2rgb(h,s,v){
   h/=360; let r,g,b;
   const i=Math.floor(h*6), f=h*6-i, p=v*(1-s), q=v*(1-f*s), t=v*(1-(1-f)*s);
@@ -1922,9 +2189,13 @@ function applyColorOverride(key, hex){
   var cascade = (typeof CP !== 'undefined' && CP && CP.cascade);
   if(cascade){
     var prefix = key + '/';
-    if(window.DATA && DATA.nodes){
+    /* v2.14：索引已拆到 atlas-app.js 的顶层 DATA（window.DATA 早就不存在，旧写法导致级联永远不生效）。
+       统一从真实的索引取节点，再兜底全局索引，保证「应用到全部子标签」真的覆盖所有子路径。 */
+    var allNodes = (typeof DATA !== 'undefined' && DATA && DATA.nodes) ? DATA.nodes
+                 : (window.__ATLAS_INDEX__ && window.__ATLAS_INDEX__.nodes) || [];
+    if(allNodes.length){
       var seen = {};
-      (DATA.nodes||[]).forEach(function(n){
+      allNodes.forEach(function(n){
         (n.tags||[]).forEach(function(t){
           if(t===key || (t.length>prefix.length && t.indexOf(prefix)===0)){
             if(!seen[t]){
@@ -1953,12 +2224,9 @@ function clearColorOverride(key){
   try{ if(window.__atlasKickDraw) window.__atlasKickDraw(); }catch(e){}
 }
 
-// 取 root 的"父色"（leaf override 优先，root override 次之，最后默认）
+// v2.14：保留旧函数名给外部调用兜底；颜色一律回到统一解析，不再单独拼规则
 function rootBaseColor(root){
-  const O=window.__colorOverride||{};
-  if(O[root]) return O[root];
-  if(root==='\u90a3\u5e74\u4eca\u65e5' && window.DATA && DATA._cgroups) return 'linear-gradient(90deg,'+Object.values(DATA._cgroups).join(',')+')';
-  return pal().cat[root];
+  return window.__atlasColor.resolveTag(root);
 }
 
 // ====== 调色板：滴答清单风格，按 root 分组，每 root 下展开 leaf ======
@@ -1973,12 +2241,17 @@ function togglePrimary(r){
 }
 
 function refreshColorPanel(){
+  const COLOR=window.__atlasColor;
   document.querySelectorAll('[data-colorlist]').forEach(list=>{
     list.innerHTML='';
-    if(!window.DATA || !DATA.clusters) return;
+    var allNodes = (typeof DATA !== 'undefined' && DATA && DATA.nodes) ? DATA.nodes
+                 : (window.__ATLAS_INDEX__ && window.__ATLAS_INDEX__.nodes) || [];
+    var allClusters = (typeof DATA !== 'undefined' && DATA && DATA.clusters) ? DATA.clusters
+                 : (window.__ATLAS_INDEX__ && window.__ATLAS_INDEX__.clusters) || [];
+    if(!allClusters.length) return;
     // 按 root 分组 leaf
     const byRoot = {};
-    DATA.clusters.forEach(c=>{
+    allClusters.forEach(c=>{
       if(c.count < 3) return;
       if(c.leaf.startsWith('⚓')) return;          // 跳过锚点笔记
       const root = c.leaf.split('/')[0];
@@ -1987,38 +2260,38 @@ function refreshColorPanel(){
     });
     // root 顺序按笔记数降序
     const cntByRoot = {};
-    DATA.nodes.forEach(n=>cntByRoot[n.root]=(cntByRoot[n.root]||0)+1);
+    allNodes.forEach(n=>cntByRoot[n.root]=(cntByRoot[n.root]||0)+1);
     Object.entries(byRoot).sort((a,b)=>(cntByRoot[b[0]]||0)-(cntByRoot[a[0]]||0)).forEach(([root, leaves])=>{
       // root 卡片
-      const rootChip = document.createElement('div'); rootChip.className='color-root-chip';
-      const rootDot = document.createElement('span'); rootDot.className='color-dot'; rootDot.style.background=rootBaseColor(root);
-      rootDot.onclick=(e)=>{ e.stopPropagation(); openColorPicker(window.__colorOverride[root]||pal().cat[root], hex=>applyColorOverride(root,hex)); };
+      const rootChip = document.createElement('div'); rootChip.className='color-root-chip'; rootChip.dataset.colorKey=root;
+      const rootCol = COLOR.resolveTag(root);
+      const rootDot = document.createElement('span'); rootDot.className='color-dot'; rootDot.dataset.colorDot=root; rootDot.style.background=rootCol;
+      rootDot.onclick=(e)=>{ e.stopPropagation(); openColorPicker(COLOR.resolveTag(root), hex=>applyColorOverride(root,hex)); };
       const rootLabel = document.createElement('span'); rootLabel.className='color-label'; rootLabel.textContent=root;
       const rootCnt = document.createElement('span'); rootCnt.className='color-cnt'; rootCnt.textContent=' '+(cntByRoot[root]||0);
       rootChip.appendChild(rootDot); rootChip.appendChild(rootLabel); rootChip.appendChild(rootCnt);
-      if(window.__colorOverride[root]){
+      if(COLOR.isCustom(root)){
         const x=document.createElement('span'); x.className='color-reset'; x.textContent='×'; x.title='恢复此 root 默认色';
         x.onclick=(e)=>{ e.stopPropagation(); clearColorOverride(root); };
         rootChip.appendChild(x);
       }
-      rootChip.onclick=()=>openColorPicker(window.__colorOverride[root]||pal().cat[root], hex=>applyColorOverride(root,hex));
+      rootChip.onclick=()=>openColorPicker(COLOR.resolveTag(root), hex=>applyColorOverride(root,hex));
       list.appendChild(rootChip);
       // leaf 行（缩进）
       leaves.slice(0, 12).forEach(leaf=>{
         const leafName = leaf.split('/').pop();
-        const cur = (window.__colorOverride && window.__colorOverride[leaf]) || rootBaseColor(root);
-        const chip = document.createElement('div'); chip.className='color-leaf-chip';
-        const dot = document.createElement('span'); dot.className='color-dot'; dot.style.background = (window.__colorOverride && window.__colorOverride[leaf]) ? window.__colorOverride[leaf] : 'transparent';
-        dot.style.border = (window.__colorOverride && window.__colorOverride[leaf]) ? '0' : '1px dashed var(--border)';
-        dot.onclick=(e)=>{ e.stopPropagation(); openColorPicker(window.__colorOverride[leaf]||rootBaseColor(root), hex=>applyColorOverride(leaf,hex)); };
+        const cur = COLOR.resolveTag(leaf);
+        const chip = document.createElement('div'); chip.className='color-leaf-chip'; chip.dataset.colorKey=leaf;
+        const dot = document.createElement('span'); dot.className='color-dot'; dot.dataset.colorDot=leaf; dot.style.background = cur;
+        dot.onclick=(e)=>{ e.stopPropagation(); openColorPicker(cur, hex=>applyColorOverride(leaf,hex)); };
         const label = document.createElement('span'); label.className='color-leaf-label'; label.textContent=leafName;
         chip.appendChild(dot); chip.appendChild(label);
-        if(window.__colorOverride && window.__colorOverride[leaf]){
+        if(COLOR.isCustom(leaf)){
           const x=document.createElement('span'); x.className='color-reset color-leaf-reset'; x.textContent='×'; x.title='恢复此 leaf 默认色';
           x.onclick=(e)=>{ e.stopPropagation(); clearColorOverride(leaf); };
           chip.appendChild(x);
         }
-        chip.onclick=()=>openColorPicker(window.__colorOverride[leaf]||rootBaseColor(root), hex=>applyColorOverride(leaf,hex));
+        chip.onclick=()=>openColorPicker(cur, hex=>applyColorOverride(leaf,hex));
         list.appendChild(chip);
       });
       // 超过 12 个 leaf 给个提示
@@ -2048,8 +2321,8 @@ function bindRightClick(){
     if(!n) return;
     const leafName = n.leaf ? n.leaf.split('/').pop() : '';
     showCtxMenu(e.clientX, e.clientY, [
-      {label:'🎨 修改主分类「'+n.root+'」颜色', fn:()=>openColorPicker(window.__colorOverride[n.root]||rootBaseColor(n.root), hex=>applyColorOverride(n.root,hex))},
-      ...(n.leaf && n.leaf!==n.root ? [{label:'🎨 修改标签「'+leafName+'」颜色', fn:()=>openColorPicker(window.__colorOverride[n.leaf]||rootBaseColor(n.root), hex=>applyColorOverride(n.leaf,hex))}] : [])
+      {label:'🎨 修改主分类「'+n.root+'」颜色', fn:()=>openColorPicker(window.__atlasColor.resolveTag(n.root), hex=>applyColorOverride(n.root,hex))},
+      ...(n.leaf && n.leaf!==n.root ? [{label:'🎨 修改标签「'+leafName+'」颜色', fn:()=>openColorPicker(window.__atlasColor.resolveTag(n.leaf), hex=>applyColorOverride(n.leaf,hex))}] : [])
     ]);
   });
 }

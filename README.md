@@ -34,6 +34,15 @@
 - 原文页和可视化页可以直接互相切换，不必先回到列表页。主列表只保留**摘要**与「读原文」「可视化阅读」两个入口。以后更新内容时，先改原文，再同步摘要与助读。
 - 手记的**计划栏**另走一条路：大计划不拆成「原文 / 视觉」两页，而是做成一张既保留完整原文、又整理成可读可视结构的计划页（[知识管理系统 · 大计划](./journal/plans/knowledge-system.html)）。页面里有六色标注、批注符号、快速启动、七章正文、右侧目录与六则折叠附录。
 
+### 带走原文：复制与下载 Markdown
+
+四篇原文页和《知识管理系统 · 大计划》都在正文前放了「复制 Markdown」「下载 .md」。Markdown 从当前页面已经渲染的原文生成，不是另存一份新的底稿：
+
+- 复制会把整份 Markdown 写入剪贴板；下载会以中文文件名保存为 UTF-8 的 `.md` 文件，本地直接用记事本或其他编辑器打开即可。
+- 导出保留标题层级、段落、强调、列表、引用、代码块与表格；大计划导出七章正文与六则附录，页面专属的按钮、目录、标签和导读不会混进去。
+- 原文页开头的书名由页面 hero 展示，导出的 Markdown 会补回为一级标题；原稿里的字面 `>` 或列表标记会转义，避免被 Markdown 误当成引用或列表。
+- 导出逻辑在 [assets/markdown-export.js](./assets/markdown-export.js)，样式在 [assets/markdown-export.css](./assets/markdown-export.css)。以后新增原文页或计划页，给正文根节点加 `data-markdown-root`、正文类型与标题，并在正文前放带 `data-markdown-tools` 的空容器、引入这两个文件即可。
+
 ## 文件
 
 - [index.html](./index.html) — 站点首页
@@ -47,6 +56,8 @@
 - [assets/library.js](./assets/library.js) — 原文页的侧边目录高亮与移动端目录开关
 - [assets/plan.css](./assets/plan.css) — 大计划页的暖纸版式、六色卡、双栏阅读、附录折叠与响应式样式
 - [assets/plan.js](./assets/plan.js) — 大计划页的阅读进度、章节目录高亮、附录展开与代码复制
+- [assets/markdown-export.css](./assets/markdown-export.css) — 原文页与计划页的 Markdown 导出条样式
+- [assets/markdown-export.js](./assets/markdown-export.js) — 从渲染后的原文生成 Markdown，提供复制、下载与提示反馈；无第三方依赖
 - [assets/outline.js](./assets/outline.js) — 临时目录页的搜索、层级展开与节点计数
 - [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图入口薄壳（V2.11.0，约 74 KB）；应用逻辑与 83 条笔记索引在 [assets/atlas-app.js](./assets/atlas-app.js)，完整正文在首屏后由 [assets/atlas-notes.js](./assets/atlas-notes.js) 按需载入
 - [tools/fingerprint.py](./tools/fingerprint.py) — 两枚 SHA-256 指纹的计算、写回与校验工具（只用 Python 标准库）
@@ -66,6 +77,7 @@
 - 新增一篇文章时，先在对应房间的 `articles/` 下建一份**原文页**（保留原文结构，套用现有文章外壳与页头、目录、切换按钮），再建对应的 `.visual.html` 助读页，两页互链。
 - 读书笔记、输出成果、手记的列表页只放卡片摘要和两个入口，不重复粘正文；改内容时以原文页为准，再同步摘要与助读。
 - 手记目前分「计划」「感想」「日记」三栏：想法和长文章继续放在感想栏（原文 + 可视化）；计划和新的大计划放在计划栏（目前是单页完整原文 + 导读）；日记以后直接加在手记的日记栏。大计划源码稿较长，维护时先改计划页正文，再同步导读、章节计数与卡片摘要。
+- 原文页与计划页的「复制 Markdown / 下载 .md」是从页面正文实时生成的；改完正文后不用另存或维护 `.md` 文件，刷新页面即可导出新内容。
 - 《目录（拓展）》目前是临时入口，位置确定后再迁移；它和四间房的日志、反馈各自独立。
 - 每个页面都内嵌一份 `<script type="application/json" id="page-meta">` 名片，整块被「页面档案：元数据（page-meta）」注释包住；日志不再单列页内栏目，统一从页面右下角固定的「页面档案」入口打开。修改页面后，在该页 `changelog` 数组的最前面追加一条 `{ version, date, title, items }`，并更新同处的 `version` 与 `updated`。只改日志、版本号、仓库登记或指纹本身时，两枚 SHA-256 不会变，不必重算；只要动了正文、排版或其他可见/被引用内容，就跑下面的指纹工具。
 - 四间房的日志彼此独立：总首页记全站级改动，读书笔记、输出成果、手记只记各自房间，星图保留自己从第一版起的完整更新史；临时目录也有自己的页面名片与日志。右下角「页面档案」里的日志读取各页自己的 `page-meta`，不会混在一起。

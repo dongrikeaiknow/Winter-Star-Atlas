@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/page-kit.css">
 <link rel="stylesheet" href="../../assets/library.css">
+<link rel="stylesheet" href="../../assets/markdown-export.css">
 </head>
 <body class="inner-page page-reading article-page">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -93,7 +94,8 @@
 <li class="toc-item--sub"><a href="#sec-31">2 持续不断</a></li>
         </ul>
       </details>
-      <article class="original-paper">
+      <section class="markdown-tools" data-markdown-tools data-markdown-for="original" aria-label="带走原文"></section>
+      <article class="original-paper" data-markdown-root="original" data-markdown-kind="original" data-markdown-title="笔记的方法" data-markdown-filename="笔记的方法.md">
 <h2 id="sec-1">1 应用篇 — 如何用笔记，增强技能<a class="heading-anchor" href="#sec-1" aria-label="本节链接">#</a></h2>
 <h3 id="sec-2">1. 给“想法”/“线索”<a class="heading-anchor" href="#sec-2" aria-label="本节链接">#</a></h3>
 <p>这个在书上分为了2点，但是很像，我统一为了一点。</p>
@@ -420,17 +422,17 @@
 {
   "pageId": "winter-star-atlas:reading-notes:notes-method",
   "title": "笔记的方法 · 原文 · 冬日星图",
-  "version": "1.1.0",
-  "updated": "2026-12-24",
+  "version": "1.2.0",
+  "updated": "2026-12-26",
   "summary": "《笔记的方法》读书笔记原文页；正文按飞书原稿收录，保留层级；可与可视化助读页直接切换。",
   "file": {
     "path": "reading-notes/articles/notes-method.html",
     "repo": "dongrikeaiknow/Winter-Star-Atlas",
     "name": "notes-method.html",
-    "sha256": "482893868474374ad9518437f07b8dec3a60e2a8319232015f1d0852852326ea"
+    "sha256": "4cbdef6c16f943cebc6ee72ae5363c6fa37db756b67fd05f80f8055c7dff47aa"
   },
   "page": {
-    "sha256": "912952f500e381fdd6a6e93e2252d13aabb725d2402aebdc97e4749917ca5373"
+    "sha256": "3220d2f4b38a2e57631aca3cdb6b24b42a40d7b4acd98104f12f4c7b3aa016fb"
   },
   "feedback": {
     "repo": "dongrikeaiknow/Winter-Star-Atlas"
@@ -442,6 +444,15 @@
     }
   ],
   "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-26",
+      "title": "原文可以带走了：支持复制与下载 Markdown",
+      "items": [
+        "原文页新增「复制 Markdown」「下载 .md」：可以把正文复制到剪贴板，或下载为本地 Markdown 文件。",
+        "导出从当前原文正文生成，保留标题层级、段落、强调、列表与引用等原有结构，不带页面按钮、目录或标签。"
+      ]
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-24",
@@ -466,6 +477,7 @@
 </script>
 <!-- /页面档案 -->
 <script src="../../assets/page-kit.js"></script>
+<script src="../../assets/markdown-export.js"></script>
 <script src="../../assets/library.js"></script>
 </body>
 </html>

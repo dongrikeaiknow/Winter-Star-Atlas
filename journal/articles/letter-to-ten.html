@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/page-kit.css">
 <link rel="stylesheet" href="../../assets/library.css">
+<link rel="stylesheet" href="../../assets/markdown-export.css">
 </head>
 <body class="inner-page page-journal article-page article-page--single">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -52,7 +53,8 @@
   <div class="article-layout article-layout--single">
     
     <div>
-      <article class="original-paper">
+      <section class="markdown-tools" data-markdown-tools data-markdown-for="original" aria-label="带走原文"></section>
+      <article class="original-paper" data-markdown-root="original" data-markdown-kind="original" data-markdown-title="给10岁的一封信" data-markdown-filename="给10岁的一封信.md">
 <p>10岁的自己，你好呀</p>
 <p>不知不觉，10岁的你已经长成了20岁的大人了，马上迎来了自己的20岁生日。我现在已经不是十几岁的小孩子了，已经成为了一个大孩子了。</p>
 <p>这十年，经历了小学，初中，高中，成功进入了大学成为了一位学习食品的大学生。经历了一次次的考试，顺利着从小学升到了初中，从初中升入了高中，从高中升入了大学，我的各科成绩都有提高（英语从44到53也算提高吧）（嬉嬉嬉～～）我保证，我在下个学期肯定会好好学英语的，肯定不会是个初中水平都不一定有的小学渣了～～</p>
@@ -101,17 +103,17 @@
 {
   "pageId": "winter-star-atlas:journal:letter-to-ten",
   "title": "给10岁的一封信 · 原文 · 冬日星图",
-  "version": "1.1.0",
-  "updated": "2026-12-24",
+  "version": "1.2.0",
+  "updated": "2026-12-26",
   "summary": "《给10岁的一封信》原文页：写给十岁的自己，即将二十岁的回望；按飞书原稿完整收录。",
   "file": {
     "path": "journal/articles/letter-to-ten.html",
     "repo": "dongrikeaiknow/Winter-Star-Atlas",
     "name": "letter-to-ten.html",
-    "sha256": "2ea48384dc8b6338f7bcbaed6038eff20dcbc0b50cdbfe628ed274003306b79e"
+    "sha256": "0917fd04b10209b2add97ba36cb9ffaa75ca230b9fa8fface058f5f728eebcda"
   },
   "page": {
-    "sha256": "d634868abcd2406c38f3d93fa22ce085679694671a27e8d61f0620e2dced7784"
+    "sha256": "cf702f3e4a356c29855294999fdd841831a275ed649d7669d33c814d00952647"
   },
   "feedback": {
     "repo": "dongrikeaiknow/Winter-Star-Atlas"
@@ -123,6 +125,15 @@
     }
   ],
   "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-26",
+      "title": "原文可以带走了：支持复制与下载 Markdown",
+      "items": [
+        "原文页新增「复制 Markdown」「下载 .md」：可以把正文复制到剪贴板，或下载为本地 Markdown 文件。",
+        "导出从当前原文正文生成，保留标题层级、段落、强调、列表与引用等原有结构，不带页面按钮、目录或标签。"
+      ]
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-24",
@@ -147,6 +158,7 @@
 </script>
 <!-- /页面档案 -->
 <script src="../../assets/page-kit.js"></script>
+<script src="../../assets/markdown-export.js"></script>
 <script src="../../assets/library.js"></script>
 </body>
 </html>

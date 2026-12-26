@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../../assets/page-kit.css">
 <link rel="stylesheet" href="../../assets/library.css">
 <link rel="stylesheet" href="../../assets/plan.css">
+<link rel="stylesheet" href="../../assets/markdown-export.css">
 </head>
 <body class="inner-page page-journal page-plan">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -63,6 +64,8 @@
     </aside>
   </section>
 
+  <section class="markdown-tools" data-markdown-tools data-markdown-for="plan" aria-label="带走原文"></section>
+
   <section class="plan-section" id="start" aria-labelledby="start-title">
     <header class="plan-section__head">
       <div>
@@ -102,7 +105,7 @@
       <button class="plan-toc__back" type="button" data-plan-top><span aria-hidden="true">↑</span> 回到顶部</button>
     </aside>
 
-    <div class="plan-content">
+    <div class="plan-content" data-markdown-root="plan" data-markdown-kind="plan" data-markdown-title="知识管理系统 · 大计划" data-markdown-filename="知识管理系统大计划.md">
       <details class="plan-mobile-toc">
         <summary>本页目录 · 7 个章节 + 6 则附录</summary>
         <ul class="plan-mobile-toc__list"><li><a href="#part-01" data-num="01">第一部分：笔记系统</a></li><li><a href="#part-02" data-num="02">第二部分：索引系统</a></li><li><a href="#part-03" data-num="03">第三部分：看书标注系统</a></li><li><a href="#part-04" data-num="04">第四部分：思维导图系统</a></li><li><a href="#part-05" data-num="05">第五部分：输出系统</a></li><li><a href="#part-06" data-num="06">flomo 笔记系统</a></li><li><a href="#part-07" data-num="07">“生成核”学习法应用指南</a></li><li><a href="#appendix-01" data-num="A1">中图法分类号</a></li><li><a href="#appendix-02" data-num="A2">AI混合简码索引草案</a></li><li><a href="#appendix-03" data-num="A3">个人AI学习教练</a></li><li><a href="#appendix-04" data-num="A4">中图法分类简表</a></li><li><a href="#appendix-05" data-num="A5">项目类型对应</a></li><li><a href="#appendix-06" data-num="A6">知识管理系统总览</a></li></ul>
@@ -2525,17 +2528,17 @@ Z8 图书目录、文摘、索引</p>
 {
     "pageId": "winter-star-atlas:journal:plan:knowledge-system",
     "title": "知识管理系统 · 大计划 · 手记 · 冬日星图",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-26",
     "summary": "手记里的大计划《知识管理系统》：六色标注、笔记、索引、思维导图、输出、flomo 与「生成核」的完整文字版，配有模块导读和可展开的六则附录。",
     "file": {
       "path": "journal/plans/knowledge-system.html",
       "repo": "dongrikeaiknow/Winter-Star-Atlas",
       "name": "knowledge-system.html",
-      "sha256": "b1e6b1ae9eb39c43ff6467e3890f9f7a4dbdae548dba7a8a86d784c2a04cd929"
+      "sha256": "cf1ada7c79aae732e5c8919bba8dac8b58553b7579f16416ed947c62c685ef67"
     },
     "page": {
-      "sha256": "6d58633099fc0a2edbe5152b6158ff3808eb23095f59c5f28a3e98182044f16a"
+      "sha256": "1d6b5aee330d88bbc3bcaa96a72b320f3e60316db64e4a8197e824291b4ff68f"
     },
     "feedback": {
       "repo": "dongrikeaiknow/Winter-Star-Atlas"
@@ -2560,6 +2563,15 @@ Z8 图书目录、文摘、索引</p>
     ],
     "changelog": [
       {
+        "version": "1.1.0",
+        "date": "2026-12-26",
+        "title": "大计划支持复制与下载 Markdown",
+        "items": [
+          "计划页正文上方新增「复制 Markdown」「下载 .md」：七章正文与六则附录可以完整带走。",
+          "导出保留原有章节、强调、引用、列表、表格与代码块，不带页面导航、按钮或样式块。"
+        ]
+      },
+      {
         "version": "1.0.0",
         "date": "2026-12-25",
         "title": "《知识管理系统 · 大计划》上线",
@@ -2576,5 +2588,6 @@ Z8 图书目录、文摘、索引</p>
 <!-- /页面档案 -->
 <script src="../../assets/page-kit.js"></script>
 <script src="../../assets/plan.js"></script>
+<script src="../../assets/markdown-export.js"></script>
 </body>
 </html>

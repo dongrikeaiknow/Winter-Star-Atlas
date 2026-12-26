@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/page-kit.css">
 <link rel="stylesheet" href="../../assets/library.css">
+<link rel="stylesheet" href="../../assets/markdown-export.css">
 </head>
 <body class="inner-page page-outputs article-page">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -77,7 +78,8 @@
 <li><a href="#sec-7">七、结尾</a></li>
         </ul>
       </details>
-      <article class="original-paper">
+      <section class="markdown-tools" data-markdown-tools data-markdown-for="original" aria-label="带走原文"></section>
+      <article class="original-paper" data-markdown-root="original" data-markdown-kind="original" data-markdown-title="《浅薄：你是互联网的奴隶还是主宰者》读后感" data-markdown-filename="浅薄读后感.md">
 <h2 id="sec-1">一、引言<a class="heading-anchor" href="#sec-1" aria-label="本节链接">#</a></h2>
 <p>这本书讲了一个什么故事了？作者思考的是:随着互联网的出现，人们的思维发生了一个什么样的变化，而这个变化和图书时代相比又有什么不同。</p>
 <p>对于这些问题的答案，恰恰就在书名“浅薄”，而对于图书的思维则是“深刻”，而这本书则会告诉我们“深刻”是如何产生的，而又如何转变成“浅薄”的。</p>
@@ -146,17 +148,17 @@
 {
   "pageId": "winter-star-atlas:outputs:superficial",
   "title": "浅薄 · 原文 · 冬日星图",
-  "version": "1.1.0",
-  "updated": "2026-12-24",
+  "version": "1.2.0",
+  "updated": "2026-12-26",
   "summary": "《浅薄：你是互联网的奴隶还是主宰者》读后感原文页；按飞书原稿收录，保留正文与层级。",
   "file": {
     "path": "outputs/articles/superficial.html",
     "repo": "dongrikeaiknow/Winter-Star-Atlas",
     "name": "superficial.html",
-    "sha256": "8239ab393d0af7d8618cee7b5b32b9f78d72776769718c5abc6ba0cef94f61d8"
+    "sha256": "8a333409778b10097d123c3a8312b4252dc4c9c32de7cd89e4f1bfeb06dd8767"
   },
   "page": {
-    "sha256": "59251e862e6ecb9753e61de8430d52935c9426233ea2b11719ca4e61e61abb3c"
+    "sha256": "474ed40e3947ff481286e6cf3193ee7b48c84c7a5825cb7a78b60449f79946b8"
   },
   "feedback": {
     "repo": "dongrikeaiknow/Winter-Star-Atlas"
@@ -168,6 +170,15 @@
     }
   ],
   "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-26",
+      "title": "原文可以带走了：支持复制与下载 Markdown",
+      "items": [
+        "原文页新增「复制 Markdown」「下载 .md」：可以把正文复制到剪贴板，或下载为本地 Markdown 文件。",
+        "导出从当前原文正文生成，保留标题层级、段落、强调、列表与引用等原有结构，不带页面按钮、目录或标签。"
+      ]
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-24",
@@ -192,6 +203,7 @@
 </script>
 <!-- /页面档案 -->
 <script src="../../assets/page-kit.js"></script>
+<script src="../../assets/markdown-export.js"></script>
 <script src="../../assets/library.js"></script>
 </body>
 </html>

@@ -1,0 +1,191 @@
+/* ============================================================
+   冬日星图 · 原文导出按钮
+   复制 Markdown / 下载 .md；沿用各房间的 accent 与暖纸变量。
+   ============================================================ */
+
+.markdown-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 0 0 22px;
+  padding: 15px 17px 15px 21px;
+  border: 1px solid var(--hair);
+  border-radius: 22px;
+  background: linear-gradient(130deg, var(--glass-card), var(--card-soft));
+  box-shadow: var(--shadow-soft);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.markdown-tools__copy {
+  flex: 1 1 290px;
+  min-width: 0;
+}
+
+.markdown-tools__eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.13em;
+}
+
+.markdown-tools__eyebrow span {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.markdown-tools__hint {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.markdown-tools__status {
+  min-height: 0;
+  margin: 5px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.markdown-tools__status:empty {
+  display: none;
+}
+
+.markdown-tools__status[data-state="success"] {
+  color: var(--accent);
+}
+
+html[data-theme="light"] .markdown-tools__status[data-state="error"] {
+  color: #a63e36;
+}
+
+html[data-theme="dark"] .markdown-tools__status[data-state="error"] {
+  color: #ff9b91;
+}
+
+.markdown-tools__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 0 1 auto;
+}
+
+.md-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 999px;
+  background: var(--glass-card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.md-tool svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.md-tool:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  box-shadow: 0 7px 18px -14px var(--accent);
+}
+
+.md-tool:active {
+  transform: translateY(0);
+}
+
+.md-tool--primary {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.md-tool--primary:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.md-tool:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.article-layout > div > .markdown-tools {
+  width: 100%;
+}
+
+.plan-main > .markdown-tools {
+  margin: -28px 0 30px;
+}
+
+@media (max-width: 760px) {
+  .markdown-tools {
+    gap: 11px 16px;
+    padding: 13px 14px 14px 16px;
+    border-radius: 19px;
+  }
+
+  .plan-main > .markdown-tools {
+    margin-top: -14px;
+    margin-bottom: 26px;
+  }
+}
+
+@media (max-width: 540px) {
+  .markdown-tools {
+    align-items: stretch;
+  }
+
+  .markdown-tools__copy {
+    flex-basis: 100%;
+  }
+
+  .markdown-tools__hint {
+    font-size: 12px;
+  }
+
+  .markdown-tools__actions {
+    flex: 1 1 100%;
+  }
+
+  .md-tool {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 9px;
+    padding-right: 9px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-tool {
+    transition: none;
+  }
+}

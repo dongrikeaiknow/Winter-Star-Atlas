@@ -121,7 +121,7 @@ python tools/fingerprint.py --write   # 改完页面后重新计算并写回
 - **暖纸海图**：认知地图整体重做为「认知群岛」。七座主题岛按内容聚成，岛上用等高线画出笔记密度，峰名题签标出主题与笔记数；暖纸底、细线图例、指北针与竖排边注取代了原来的冷色网格。拖拽平移、滚轮或 ± 缩放、点岛或点峰签看山峰档案、点圆点看笔记全文；键盘方向键平移、+ / - 缩放、0 复原，手机端同样可用。
 - **群岛索引**：地图下方新增三级索引——「一级主题 → 二级标签分支 → 三级具体笔记」，与地图联动高亮。点索引里的笔记会在舞台右侧打开详情面板（小屏会自动把舞台滚回视野），按 Esc 或关闭按钮收起。
 - **纸雕 3D**：立体视图改为纸雕层叠地形，每座岛按等高线切成八层纸片叠出山体；时间河可拖动或播放，看群岛随笔记时间一点点长出来；暗色主题同步重绘。
-- **独立模块**：地图逻辑拆到 [assets/cognitive-map.js](./assets/cognitive-map.js)（约 79 KB），样式在 [assets/cognitive-map.css](./assets/cognitive-map.css)（约 46 KB），无外链依赖；[assets/atlas-app.js](./assets/atlas-app.js) 只留唤醒钩子，从约 211 KB 降到约 197 KB。
+- **独立模块**：地图逻辑拆到 [assets/cognitive-map.js](./assets/cognitive-map.js)（约 79 KB），样式在 [assets/cognitive-map.css](./assets/cognitive-map.css)（约 46 KB），无外链依赖；[assets/atlas-app.js](./assets/atlas-app.js) 只留唤醒钩子，与分类树、连通星群的改动合并后约 211 KB。
 
 ## 最新数据（V2.11.0）
 

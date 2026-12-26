@@ -59,7 +59,9 @@
 - [assets/markdown-export.css](./assets/markdown-export.css) — 原文页与计划页的 Markdown 导出条样式
 - [assets/markdown-export.js](./assets/markdown-export.js) — 从渲染后的原文生成 Markdown，提供复制、下载与提示反馈；无第三方依赖
 - [assets/outline.js](./assets/outline.js) — 临时目录页的搜索、层级展开与节点计数
-- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图入口薄壳（V2.11.0，约 74 KB）；应用逻辑与 83 条笔记索引在 [assets/atlas-app.js](./assets/atlas-app.js)，完整正文在首屏后由 [assets/atlas-notes.js](./assets/atlas-notes.js) 按需载入
+- [assets/cognitive-map.js](./assets/cognitive-map.js) — 认知群岛地图模块：等高线岛体、纸雕 3D、命中检测、时间河与群岛索引
+- [assets/cognitive-map.css](./assets/cognitive-map.css) — 认知群岛的暖纸海图样式与暗色 / 移动端适配
+- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图入口薄壳（V2.15.0，约 80 KB）；应用逻辑与 83 条笔记索引在 [assets/atlas-app.js](./assets/atlas-app.js)，认知地图在 [assets/cognitive-map.js](./assets/cognitive-map.js)，完整正文在首屏后由 [assets/atlas-notes.js](./assets/atlas-notes.js) 按需载入
 - [tools/fingerprint.py](./tools/fingerprint.py) — 两枚 SHA-256 指纹的计算、写回与校验工具（只用 Python 标准库）
 - [Winter-Star-Atlas/changelog.md](./Winter-Star-Atlas/changelog.md) — 版本更新记录（历史文档）
 - [Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md) — 项目维护交接手册（历史文档）
@@ -110,6 +112,13 @@ python tools/fingerprint.py --write   # 改完页面后重新计算并写回
 不要手工改哈希，也不要删掉页面档案块的注释标记；否则工具会指出缺标记或指纹不一致。模板里的独立规则见 `HTML-template` 仓库的 `RULES.md`。
 
 自 V2.6.0 起，各页面的暖纸配色、宋体标题、细线标签与圆角卡片保持一致；V2.8.0 的原文页、可视化助读与目录页也沿用同一套视觉。星图的宇宙图、每日回顾、认知地图、搜索与孤岛笔记功能保留，并补齐了手机端与夜间模式。
+
+## 认知群岛：认知地图重做（V2.15.0）
+
+- **暖纸海图**：认知地图整体重做为「认知群岛」。七座主题岛按内容聚成，岛上用等高线画出笔记密度，峰名题签标出主题与笔记数；暖纸底、细线图例、指北针与竖排边注取代了原来的冷色网格。拖拽平移、滚轮或 ± 缩放、点岛或点峰签看山峰档案、点圆点看笔记全文；键盘方向键平移、+ / - 缩放、0 复原，手机端同样可用。
+- **群岛索引**：地图下方新增三级索引——「一级主题 → 二级标签分支 → 三级具体笔记」，与地图联动高亮。点索引里的笔记会在舞台右侧打开详情面板（小屏会自动把舞台滚回视野），按 Esc 或关闭按钮收起。
+- **纸雕 3D**：立体视图改为纸雕层叠地形，每座岛按等高线切成八层纸片叠出山体；时间河可拖动或播放，看群岛随笔记时间一点点长出来；暗色主题同步重绘。
+- **独立模块**：地图逻辑拆到 [assets/cognitive-map.js](./assets/cognitive-map.js)（约 79 KB），样式在 [assets/cognitive-map.css](./assets/cognitive-map.css)（约 46 KB），无外链依赖；[assets/atlas-app.js](./assets/atlas-app.js) 只留唤醒钩子，从约 230 KB 降到约 197 KB。
 
 ## 最新数据（V2.11.0）
 

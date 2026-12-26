@@ -189,3 +189,222 @@ html[data-theme="dark"] .markdown-tools__status[data-state="error"] {
     transition: none;
   }
 }
+
+/* ============================================================
+   大计划 · 按部分带走
+   每章标题区末尾一条独立工具条；六则附录在 <summary> 内放紧凑入口。
+   ============================================================ */
+
+.plan-part-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: 1px dashed var(--hair);
+}
+
+.plan-part-tools__label {
+  flex: 1 1 100%;
+  margin-bottom: 1px;
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.13em;
+}
+
+.plan-part-tools__label i {
+  margin: 0 4px;
+  color: var(--ink-soft);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.plan-part-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 999px;
+  background: var(--glass-card);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plan-part-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
+.plan-part-btn--copy {
+  background: var(--card-soft);
+  color: var(--ink);
+}
+
+.plan-part-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 7px 18px -14px var(--accent);
+}
+
+.plan-part-btn:active {
+  transform: translateY(0);
+}
+
+.plan-part-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.plan-part-btn.is-done {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.plan-part-btn.is-error {
+  border-color: #a63e36;
+  background: #fbe9e6;
+  color: #a63e36;
+}
+
+html[data-theme="dark"] .plan-part-btn.is-error {
+  border-color: #ff9b91;
+  background: #3a1f1c;
+  color: #ff9b91;
+}
+
+.plan-part-tools__status {
+  flex: 1 1 100%;
+  min-width: 0;
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.plan-part-tools__status:empty {
+  display: none;
+}
+
+.plan-part-tools__status[data-state="success"] {
+  color: var(--teal);
+}
+
+html[data-theme="light"] .plan-part-tools__status[data-state="error"] {
+  color: #a63e36;
+}
+
+html[data-theme="dark"] .plan-part-tools__status[data-state="error"] {
+  color: #ff9b91;
+}
+
+/* 附录折叠栏里的紧凑版：与 plan.css 的 summary flex 行对齐。 */
+.plan-part-tools--summary {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.plan-part-tools--summary .plan-part-btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  gap: 5px;
+  background: var(--glass-card);
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.plan-part-tools--summary .plan-part-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.plan-part-tools--summary .plan-part-btn:hover {
+  color: var(--ink);
+}
+
+.plan-part-tools__status--sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .plan-appendix > summary {
+    flex-wrap: wrap;
+    row-gap: 9px;
+  }
+
+  .plan-appendix__toggle {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .plan-part-tools--summary {
+    order: 5;
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .plan-part-tools {
+    gap: 7px;
+    margin-top: 15px;
+    padding-top: 12px;
+  }
+
+  .plan-part-btn {
+    min-height: 38px;
+    padding: 7px 13px;
+    font-size: 11.5px;
+  }
+
+  .plan-part-tools--summary .plan-part-btn {
+    min-width: 36px;
+    min-height: 34px;
+    padding: 5px 11px;
+  }
+
+  .plan-part-tools--summary .plan-part-btn__label {
+    display: none;
+  }
+
+  .plan-part-tools--summary .plan-part-btn.is-done .plan-part-btn__label,
+  .plan-part-tools--summary .plan-part-btn.is-error .plan-part-btn__label {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-part-btn {
+    transition: none;
+  }
+}

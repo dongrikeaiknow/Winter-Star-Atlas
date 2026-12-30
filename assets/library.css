@@ -38,6 +38,16 @@ html[data-theme="dark"] {
   --accent-soft: var(--teal-soft);
 }
 
+.page-reading.book-page {
+  --accent: var(--blue);
+  --accent-soft: var(--blue-soft);
+}
+
+html[data-theme="dark"] .page-reading.book-page {
+  --accent: #9fbcff;
+  --accent-soft: #1a2b4b;
+}
+
 html[data-theme="dark"] .page-outputs,
 html[data-theme="dark"] .page-directory {
   --page-glow-warm: #10302f;

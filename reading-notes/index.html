@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../assets/page-kit.css">
 <link rel="stylesheet" href="../assets/library.css">
 </head>
-<body class="inner-page page-reading">
+<body class="inner-page page-reading book-page">
 <a class="skip-link" href="#main">跳到正文</a>
 
 <header class="site-header site-header--subpage">
@@ -36,7 +36,7 @@
   <section class="page-hero" aria-labelledby="page-title">
     <p class="eyebrow"><span class="eyebrow-line"></span> READING NOTES · 读书成果</p>
     <h1 class="page-title" id="page-title">读书<em>笔记</em></h1>
-    <p class="page-lede">有些书读完就过去了，有些句子会留下来，改变一点看事情的方式。这里收着读过的书，以及它们留下的痕迹；每本书都有摘要、原文与可视化助读。</p>
+    <p class="page-lede">有些书读完就过去了，有些句子会留下来，改变一点看事情的方式。这里收着读过的书，以及它们留下的痕迹；有的书从笔记读到原文，有的书还能用一张图玩着读——每本书按它自己的样子收着。</p>
   </section>
 
   <section class="book-shelf" id="bookshelf" aria-labelledby="shelf-heading">
@@ -70,6 +70,30 @@
         </div>
       </div>
     </article>
+
+    <article class="book-card book-card--fact" aria-labelledby="book-title-fact">
+      <div class="book-spine" aria-hidden="true">
+        <span class="book-spine-title">事实</span>
+        <span class="book-spine-code">B815.3 · BK01</span>
+      </div>
+      <div class="book-body">
+        <div class="book-meta">
+          <span>B815.3-BK01 / 读书笔记</span>
+          <span class="status-pill">已收录</span>
+        </div>
+        <h2 id="book-title-fact">事实</h2>
+        <p class="book-line">整理于 2026.12.30 · 共十种本能</p>
+        <p class="book-desc">用十种让我们误判世界的本能，提醒我们：世界也许没有想象中那么糟，事情可以同时是糟糕的，又在慢慢变好。这里上半页是我用自己的话记下的十篇笔记，下半页是同一本书的原文——先看自己的理解，再回到书里对照。</p>
+        <div class="book-tags" aria-label="书目信息">
+          <span>B815.3</span>
+          <span>认知逻辑</span>
+          <span>读书成果</span>
+        </div>
+        <div class="entry-actions" aria-label="阅读方式">
+          <a class="action-pill action-pill--primary" href="./articles/factfulness.html">读笔记与原文 <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
   </section>
 
 </main>
@@ -93,17 +117,27 @@
 {
   "pageId": "winter-star-atlas:reading-notes",
   "title": "读书笔记 · 冬日星图",
-  "version": "0.5.0",
-  "updated": "2026-12-24",
-  "summary": "读书笔记自己的房间：收着读过的书与读书成果。每本书提供摘要、原文与可视化助读两个入口；原文是完整底稿。",
-  "file": { "path": "reading-notes/index.html", "repo": "dongrikeaiknow/Winter-Star-Atlas", "name": "index.html", "sha256": "e28baf1a19041d34273b9126e81f6f5ecabf38dd3f4dd6df925ae65d7267e56d" },
-  "page": { "sha256": "100030a3d13307b8060cde2447bb654867e0e131608b55009712dec0af6551f3" },
+  "version": "0.6.0",
+  "updated": "2026-12-30",
+  "summary": "读书笔记自己的房间：收着读过的书与读书成果。《笔记的方法》有原文与可视化助读；《事实》把「我的笔记」与「原文」放在同一页，先读自己的话，再回原文对照。每本书按它自己的样子收着。",
+  "file": { "path": "reading-notes/index.html", "repo": "dongrikeaiknow/Winter-Star-Atlas", "name": "index.html", "sha256": "5976d85a505537f03529023555afc12dfd486df496de86bfe7411ba4fdc69cad" },
+  "page": { "sha256": "06d87a9ef7cd74a5e0e83cd6f2de489311cb0abbc829f41119aa8b768459037c" },
   "feedback": { "repo": "dongrikeaiknow/Winter-Star-Atlas" },
   "sections": [
     { "id": "main", "name": "本页导语" },
     { "id": "bookshelf", "name": "书架" }
   ],
   "changelog": [
+    {
+      "version": "0.6.0",
+      "date": "2026-12-30",
+      "title": "《事实》上架：我的笔记与原文同页对照",
+      "items": [
+        "新增《事实》读书笔记页（B815.3-BK01）：上半页是真正属于自己的「我的笔记」，下半页是按第一章至第十章及「最后的话」收录的原文；两半各有标题、目录与配色，在同一页里就能对照着读。",
+        "《事实》使用独立的书页配色与页首装饰：笔记是暖粉的便笺与引用，原文是冷蓝的书页与宋体；书卡只留一个「读笔记与原文」入口。",
+        "《事实》暂时不做可视化助读，这一版先把字读好；书目导语改成按每本书自己的样子来收，不再默认每本都有两个入口。"
+      ]
+    },
     {
       "version": "0.5.0",
       "date": "2026-12-24",

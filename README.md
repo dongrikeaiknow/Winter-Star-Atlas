@@ -15,7 +15,7 @@
 | 入口 | 地址 | 说明 |
 | --- | --- | --- |
 | 星图 | [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) | 来自 flomo 的 82 条笔记快照（数据至 2026-08-30），可拖动、缩放、搜索、回顾、查看引用关系；点选笔记会圈出与它连通的一整片星群；页面外观与全站统一。 |
-| 读书笔记 | [reading-notes/index.html](./reading-notes/index.html) | 读书成果。收录《笔记的方法》（G791-BK01）：卡片只放摘要，正文与可视化阅读各自独立成页。 |
+| 读书笔记 | [reading-notes/index.html](./reading-notes/index.html) | 读书成果。收录《笔记的方法》（G791-BK01）：卡片只放摘要，正文与可视化阅读各自独立成页；《事实》（B815.3-BK01）：「我的笔记」与「原文」同页分区，暂时只做文字版。 |
 | 输出成果 | [outputs/index.html](./outputs/index.html) | 读完书后写下的文章。收录《浅薄：你是互联网的奴隶还是主宰者》与《解忧杂货店》读后感，各有一份原文和一份可视化助读。 |
 | 手记 | [journal/index.html](./journal/index.html) | 计划、感想、日记三栏。计划栏上线《知识管理系统 · 大计划》，有原文与可视化总览，整份可复制下载，也能按章、按附录导出；感想栏收录《给10岁的一封信(25年，20岁生日)》与《2026.06.06-(26年，21岁生日)》，两篇均有原文与可视化助读；日记栏以 2025-08 至 2026-09 的 13 篇月总结，加上《自动化》这篇临时月复盘，共 14 篇独立原文页按时间排列（最新在前）。 |
 
@@ -27,22 +27,23 @@
 
 ## 原文与可视化
 
-自 V2.8.0 起，主打的长文章各有两份独立页面；手记新增的月总结则每篇只做独立原文页，按时间列在手记里：
+自 V2.8.0 起，主打的长文章各有两份独立页面；手记新增的月总结则每篇只做独立原文页，按时间列在手记里。2026-12-30 加入《事实》后，读书笔记多了一种收法：真正属于自己的笔记和书里的原文同页分区，不再默认每本书都配可视化。
 
 - **原文页**是核心底稿。原稿的标题层级、段落、引用与列表保留下来，外面套上统一的暖纸外框、页首、侧边目录与返回入口；原稿开头的一级标题由页面 hero 展示，正文不删改。五篇主打长文原文见 [笔记的方法](./reading-notes/articles/notes-method.html)、[浅薄读后感](./outputs/articles/superficial.html)、[解忧杂货店读后感](./outputs/articles/milkbox-replies.html)、[给10岁的一封信(25年，20岁生日)](./journal/articles/letter-to-ten.html)、[2026.06.06-(26年，21岁生日)](./journal/articles/letter-to-twenty-one.html)。手记另有 14 篇独立日记原文页，位于 [journal/diary/](./journal/diary/)：2025-08 至 2026-09 的 13 篇月总结（原稿没有 2026-02、2026-10、2026-11），以及《自动化》这篇 2026.07-2026.12.20 的考研长文，暂作 2026 年 7–12 月的临时月复盘，列表位置按时间最新在前。PDF 末尾的「2025-总结」及之后内容暂不收录。
+- **《事实》读书笔记**是另一种收法：[factfulness.html](./reading-notes/articles/factfulness.html) 上半页是真正属于自己的「我的笔记」，下半页是按第一至第十章及「最后的话」收录的「原文」。两半各有标题、目录与配色，保留各自的字句与顺序，不混写、不互相替换；顶部可以分别跳转，整页也可以按「笔记在前、原文在后」复制或下载 Markdown。这本暂时只做文字版，没有 `.visual.html` 助读页。
 - **可视化助读页**是从原文提炼的另一种读法，用结构图、对照、工作流与关键句帮助理解，不能替代原文。五篇主打原文各有一份 `*.visual.html` 助读（五份），一一对应；加上《知识管理系统 · 大计划》的可视化总览「知识星图」[knowledge-system.visual.html](./journal/plans/knowledge-system.visual.html)，共六份可视化。14 篇日记是直接阅读的独立原文，不另配可视化。
-- 原文页和可视化页可以直接互相切换，不必先回到列表页。主列表只保留**摘要**与「读原文」「可视化阅读」两个入口。以后更新内容时，先改原文，再同步摘要与助读。
+- 原文页和可视化页可以直接互相切换，不必先回到列表页。主列表只保留**摘要**和阅读入口：同时有原文页与可视化页的书保留「读原文」「可视化阅读」两个入口；《事实》这种合页的书只保留一个「读笔记与原文」入口。以后更新内容时，先改底稿，再同步摘要与助读。
 - 手记的**计划栏**同样采用「原文 + 可视化」：[knowledge-system.html](./journal/plans/knowledge-system.html) 保留完整原文（六色标注、批注符号、快速启动、七章正文、右侧目录与六则折叠附录），[knowledge-system.visual.html](./journal/plans/knowledge-system.visual.html) 是从原文提炼的可视化总览，两页顶部可直接互切；计划卡片保留「打开大计划」，另加「可视化总览」入口。
 
 ### 带走原文：复制与下载 Markdown
 
-五篇长文原文页、14 篇手记日记页和《知识管理系统 · 大计划》都在正文前放了「复制 Markdown」「下载 .md」。其中大计划的每章、每则附录还各自带「复制本部分」「下载本部分 .md」。Markdown 从当前页面已经渲染的原文生成，不是另存一份新的底稿：
+五篇长文原文页、14 篇手记日记页、《知识管理系统 · 大计划》和《事实》读书笔记页都在正文前放了「复制 Markdown」「下载 .md」。其中大计划的每章、每则附录还各自带「复制本部分」「下载本部分 .md」。Markdown 从当前页面已经渲染的内容生成，不是另存一份新的底稿：
 
 - 复制整份会把完整 Markdown 写入剪贴板；整份下载会以中文文件名保存为 UTF-8 的 `.md` 文件，本地直接用记事本或其他编辑器打开即可。
 - 导出保留标题层级、段落、强调、列表、引用、代码块与表格；大计划导出七章正文与六则附录，页面专属的按钮、目录、标签和导读不会混进去。
 - 大计划的七章与六则附录是独立导出单元：每章、每则附录的「复制本部分」「下载本部分 .md」只导出该部分的标题、导语（附录为说明）与完整正文，不含其他章节、hero、目录、按钮或提示；折叠着的附录也能直接导出。每部分有各自的 `data-markdown-part` 与 `data-markdown-filename`，文件名形如 `知识管理系统-第一部分-笔记系统.md`，Windows 非法字符会被清理。复制成功或失败会在页面内播报，并给出按钮反馈。
 - 原文页开头的书名由页面 hero 展示，导出的 Markdown 会补回为一级标题；原稿里的字面 `>` 或列表标记会转义，避免被 Markdown 误当成引用或列表。
-- 导出逻辑在 [assets/markdown-export.js](./assets/markdown-export.js)，样式在 [assets/markdown-export.css](./assets/markdown-export.css)。以后新增原文页，给正文根节点加 `data-markdown-root`、正文类型与标题，并在正文前放带 `data-markdown-tools` 的空容器、引入这两个文件即可。14 篇日记各自把根节点写成 `diary-年份-月份` 之类的唯一标识，并让工具条的 `data-markdown-for` 与之对应；原文文本中没有混入页首、页码或按钮。大计划则由脚本自动挂载整份与按部分的导出条，`window.MarkdownExport.serialize(root)` 与 `window.MarkdownExport.serializePart(part)` 分别返回整份与单个部分的 Markdown。
+- 导出逻辑在 [assets/markdown-export.js](./assets/markdown-export.js)，样式在 [assets/markdown-export.css](./assets/markdown-export.css)。以后新增原文页，给正文根节点加 `data-markdown-root`、正文类型与标题，并在正文前放带 `data-markdown-tools` 的空容器、引入这两个文件即可；不想被导出的导航、标签或提示可以在元素上标 `data-markdown-skip`，工具条的眉题与提示也可以用根节点上的 `data-markdown-eyebrow`、`data-markdown-hint` 按页覆盖。14 篇日记各自把根节点写成 `diary-年份-月份` 之类的唯一标识，并让工具条的 `data-markdown-for` 与之对应；原文文本中没有混入页首、页码或按钮。大计划则由脚本自动挂载整份与按部分的导出条，`window.MarkdownExport.serialize(root)` 与 `window.MarkdownExport.serializePart(part)` 分别返回整份与单个部分的 Markdown。
 
 ## 文件
 
@@ -55,6 +56,7 @@
 - [assets/atlas.css](./assets/atlas.css) — 星图页专属的新外观与响应式规则，把星图接到全站暖纸风格上
 - [assets/library.css](./assets/library.css) — 原文页、可视化助读、输出成果列表与临时目录的专属样式，沿用全站配色变量
 - [assets/library.js](./assets/library.js) — 原文页的侧边目录高亮与移动端目录开关
+- [assets/factfulness.css](./assets/factfulness.css) — 《事实》读书笔记的分区、配色与排版：我的笔记、原文同页对照，明暗与手机端两套适配
 - [assets/diary.css](./assets/diary.css) — 手记页两封感想卡片、日记时间线与 14 篇日记页的版式、暗色与移动端适配
 - [assets/letter-to-twenty-one.css](./assets/letter-to-twenty-one.css) — 《2026.06.06-(26年，21岁生日)》原文的问答节奏与可视化自画像的专属版式
 - [assets/plan.css](./assets/plan.css) — 大计划页的暖纸版式、六色卡、双栏阅读、附录折叠与响应式样式
@@ -71,6 +73,7 @@
 - [Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md) — 项目维护交接手册（历史文档）
 - [新对话上手指南.md](./新对话上手指南.md) — 给新接手的 AI 助手（也方便回看）：文档可信范围、协作规矩、改动与回退流程
 - [reading-notes/index.html](./reading-notes/index.html) — 读书笔记页
+- [reading-notes/articles/factfulness.html](./reading-notes/articles/factfulness.html) — 《事实》读书笔记：「我的笔记」与「原文」同页分区，支持整页复制与下载 Markdown
 - [journal/index.html](./journal/index.html) — 手记页
 - [journal/plans/knowledge-system.html](./journal/plans/knowledge-system.html) — 手记「计划」栏的第一份大计划（完整原文，支持整份与按章、按附录导出）
 - [journal/plans/knowledge-system.visual.html](./journal/plans/knowledge-system.visual.html) — 《知识管理系统 · 大计划》的可视化总览「知识星图」
@@ -85,8 +88,8 @@
 
 目前内容直接固化在静态页面里，运行时没有接飞书 API 或数据库，也不需要构建。原文来自飞书导出、TickTick 打印稿导出或用户抄录的原始稿；整理时只做标题、段落、列表、引用等排版结构，不改写原句。可视化与卡片摘要都从原文派生。
 
-- 新增一篇文章时，先在对应房间的 `articles/` 下建一份**原文页**（保留原文结构，套用现有文章外壳与页头、目录、切换按钮），再建对应的 `.visual.html` 助读页，两页互链。
-- 读书笔记、输出成果、手记的列表页只放卡片摘要和两个入口，不重复粘正文；改内容时以原文页为准，再同步摘要与助读。
+- 新增一篇文章时，先在对应房间的 `articles/` 下建一份**原文页**（保留原文结构，套用现有文章外壳与页头、目录、切换按钮），通常再建对应的 `.visual.html` 助读页，两页互链。如果是读书笔记，也可以按用户的安排先只做文字版（独立原文页，或像《事实》这样把「我的笔记」与「原文」放在同一页），不要为了凑入口造一个空壳；做了可视化之后再补 `.visual.html` 与入口。
+- 读书笔记、输出成果、手记的列表页只放卡片摘要和阅读入口，不重复粘正文；改内容时以底稿为准，再同步摘要与助读。《事实》这类合页的书只保留一个主入口，并把「我的笔记」与「原文」明确分区；两半的字句都要保留，不要用其中一半替代另一半。
 - 手记分「计划」「感想」「日记」三栏：想法和长文章放在感想栏（原文 + 可视化，目前两封生日文，第一封是改名后的 20 岁旧信，第二封是同类的 21 岁长文）；计划和新的大计划放在计划栏（目前是原文 + 可视化总览两页）；日记栏按时间从新到旧列出 14 篇独立日记，每篇一个 `journal/diary/` 下的静态页，列表只放标题、日期、短摘录和“读这一篇”入口，不把全文堆在列表里。以后新增月总结时，直接补一篇独立原文页并更新手记的时间线与日志；大计划源码稿较长，维护时先改计划页正文，再同步可视化助读、章节计数与卡片摘要。
 - 原文页与计划页的「复制 Markdown / 下载 .md」是从页面正文实时生成的；计划页的每章与每则附录还支持按部分复制、下载。改完正文后不用另存或维护 `.md` 文件，刷新页面即可导出新内容。
 - 《目录（拓展）》目前是临时入口，位置确定后再迁移；它和四间房的日志、反馈各自独立。
@@ -131,6 +134,15 @@ python tools/fingerprint.py --write   # 改完页面后重新计算并写回
 - **群岛索引**：地图下方新增三级索引——「一级主题 → 二级标签分支 → 三级具体笔记」，与地图联动高亮。点索引里的笔记会在舞台右侧打开详情面板（小屏会自动把舞台滚回视野），按 Esc 或关闭按钮收起。
 - **纸雕 3D**：立体视图改为纸雕层叠地形，每座岛按等高线切成八层纸片叠出山体；时间河可拖动或播放，看群岛随笔记时间一点点长出来；暗色主题同步重绘。
 - **独立模块**：地图逻辑拆到 [assets/cognitive-map.js](./assets/cognitive-map.js)（约 79 KB），样式在 [assets/cognitive-map.css](./assets/cognitive-map.css)（约 46 KB），无外链依赖；[assets/atlas-app.js](./assets/atlas-app.js) 只留唤醒钩子，与分类树、连通星群的改动合并后约 211 KB。
+
+## 读书笔记新增《事实》（2026-12-30）
+
+读书笔记页记为 0.6.0，独立于下方星图的 V2.16.0 数据更新：
+
+- 新上架 [《事实》读书笔记](./reading-notes/articles/factfulness.html)，书架编号 **B815.3-BK01**。上半页「我的笔记」是真正属于自己的十篇理解，保留原来的字句与随手记的节奏；下半页「原文」按第一章至第十章及「最后的话」收录，保留书中语序，只做标题、段落、引用与列表的排版，不改写原句。两半是不同的文字，同页分区展示，不混在一起。
+- 页首与目录都能分别跳到「我的笔记」「原文」；每个部分的章标题带小标签（笔记用圆标签、原文用方正标签），正文分别用暖粉便笺与冷蓝宋体的读感。顶部有全页「复制 Markdown」「下载 .md」，导出的顺序是「我的笔记」在前、「原文」在后；书名、眉题和提示由根节点按页覆盖。
+- 书架新增《事实》书卡，只有一个「读笔记与原文」入口，状态为已收录；这本**暂时不做可视化助读**，也不另建 `factfulness.visual.html`。以后要做时，应是另一份可玩的助读页，不替换这页文字。
+- 《笔记的方法》的原文、可视化助读、两个入口与原有样式都保持不变；新增样式集中在 `assets/factfulness.css`，书卡变体在 `assets/site.css` 的 `.book-card--fact`。星图的 82 条笔记与数据没有改动，全站页面指纹用 `python tools/fingerprint.py` 复核。
 
 ## 最新数据（V2.16.0）
 

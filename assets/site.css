@@ -1107,6 +1107,34 @@ html[data-theme="dark"] .page-journal {
   line-height: 1.6;
 }
 
+/* 《事实》书卡：在暖纸上映一点理性的蓝，书脊用一枚小星代替竖线 */
+
+.book-card--fact {
+  background:
+    radial-gradient(360px 230px at 100% 0%, var(--blue-soft), transparent 70%),
+    linear-gradient(150deg, var(--card-reading-a), var(--card-reading-b));
+}
+
+.book-card--fact .book-spine {
+  background: linear-gradient(180deg, rgba(58, 111, 232, 0.17), rgba(229, 102, 157, 0.1));
+}
+
+.book-card--fact .book-spine::before {
+  content: "✦";
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--blue);
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+
+.book-card--fact .status-pill::before {
+  background: var(--blue);
+}
+
 /* 手记页 */
 
 .letter-wall {

@@ -14,7 +14,7 @@
 
 | 入口 | 地址 | 说明 |
 | --- | --- | --- |
-| 星图 | [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) | 来自 flomo 的 83 条笔记快照（数据至 2026-08-30），可拖动、缩放、搜索、回顾、查看引用关系；点选笔记会圈出与它连通的一整片星群；页面外观与全站统一。 |
+| 星图 | [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) | 来自 flomo 的 82 条笔记快照（数据至 2026-08-30），可拖动、缩放、搜索、回顾、查看引用关系；点选笔记会圈出与它连通的一整片星群；页面外观与全站统一。 |
 | 读书笔记 | [reading-notes/index.html](./reading-notes/index.html) | 读书成果。收录《笔记的方法》（G791-BK01）：卡片只放摘要，正文与可视化阅读各自独立成页。 |
 | 输出成果 | [outputs/index.html](./outputs/index.html) | 读完书后写下的文章。收录《浅薄：你是互联网的奴隶还是主宰者》与《解忧杂货店》读后感，各有一份原文和一份可视化助读。 |
 | 手记 | [journal/index.html](./journal/index.html) | 计划、感想、日记三栏。计划栏上线《知识管理系统 · 大计划》，有原文与可视化总览，整份可复制下载，也能按章、按附录导出；感想栏收录《给10岁的一封信(25年，20岁生日)》与《2026.06.06-(26年，21岁生日)》，两篇均有原文与可视化助读；日记栏以 2025-08 至 2026-09 的 13 篇月总结，加上《自动化》这篇临时月复盘，共 14 篇独立原文页按时间排列（最新在前）。 |
@@ -65,7 +65,7 @@
 - [assets/outline.js](./assets/outline.js) — 临时目录页的搜索、层级展开与节点计数
 - [assets/cognitive-map.js](./assets/cognitive-map.js) — 认知群岛地图模块：等高线岛体、纸雕 3D、命中检测、时间河与群岛索引
 - [assets/cognitive-map.css](./assets/cognitive-map.css) — 认知群岛的暖纸海图样式与暗色 / 移动端适配
-- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图入口薄壳（V2.15.0，约 80 KB）；应用逻辑与 83 条笔记索引在 [assets/atlas-app.js](./assets/atlas-app.js)，认知地图在 [assets/cognitive-map.js](./assets/cognitive-map.js)，完整正文在首屏后由 [assets/atlas-notes.js](./assets/atlas-notes.js) 按需载入；分类树与连通星群的样式在 [assets/atlas.css](./assets/atlas.css)
+- [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) — 星图入口薄壳（V2.16.0，约 80 KB）；应用逻辑与 82 条笔记索引在 [assets/atlas-app.js](./assets/atlas-app.js)，认知地图在 [assets/cognitive-map.js](./assets/cognitive-map.js)，完整正文在首屏后由 [assets/atlas-notes.js](./assets/atlas-notes.js) 按需载入；分类树与连通星群的样式在 [assets/atlas.css](./assets/atlas.css)
 - [tools/fingerprint.py](./tools/fingerprint.py) — 两枚 SHA-256 指纹的计算、写回与校验工具（只用 Python 标准库）
 - [Winter-Star-Atlas/changelog.md](./Winter-Star-Atlas/changelog.md) — 版本更新记录（历史文档）
 - [Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md) — 项目维护交接手册（历史文档）
@@ -131,14 +131,13 @@ python tools/fingerprint.py --write   # 改完页面后重新计算并写回
 - **纸雕 3D**：立体视图改为纸雕层叠地形，每座岛按等高线切成八层纸片叠出山体；时间河可拖动或播放，看群岛随笔记时间一点点长出来；暗色主题同步重绘。
 - **独立模块**：地图逻辑拆到 [assets/cognitive-map.js](./assets/cognitive-map.js)（约 79 KB），样式在 [assets/cognitive-map.css](./assets/cognitive-map.css)（约 46 KB），无外链依赖；[assets/atlas-app.js](./assets/atlas-app.js) 只留唤醒钩子，与分类树、连通星群的改动合并后约 211 KB。
 
-## 最新数据（V2.11.0）
+## 最新数据（V2.16.0）
 
-2026-12-25 用最新一次 flomo 导出重灌内置快照：
+2026-12-30 同步最新一次 flomo 导出（改动很小、没有新笔记）：
 
-- 内置 **83 条笔记、45 条引用连接、35 条同主题串珠、24 个主题星团、17 座孤岛**，覆盖 2026-05-16 至 2026-08-30。不是旧数据里删掉 272 条再硬塞新数据，而是整份快照同步为本次导出：旧快照里已不在本次导出中的笔记与失效连接一并清理。
-- 宇宙图按新数据重新布局并预置坐标；认知地图重新生成 7 座山峰：笔记的方法、认知逻辑、灵感问答、夜读成长、索引工具、灵光碎片、食品科学。
-- 重修了「从 flomo 导出更新」的解析：过去带 data-tags 属性的 memo 块会解析不全，现在这份导出可以直接触发导入，得到同样的 83 条。
-- 当前 `assets/atlas-app.js` 约 211 KB（索引与逻辑，索引 83 条；含 V2.15.0 的分类树重建与连通高亮），`assets/cognitive-map.js` 约 79 KB（认知群岛地图模块），`assets/atlas-notes.js` 约 51 KB。V2.9.0 拆包后的架构没有变，只是包袱轻了：正文包从约 385 KB 降到 51 KB，应用脚本里的索引也从 355 条缩到 83 条，以后再加笔记也沿用同一加载方式。
+- 内置 **82 条笔记、45 条引用连接、35 条同主题串珠、23 个主题星团、16 座孤岛**，覆盖 2026-05-16 至 2026-08-30。本次导出少了 1 条只有 `#情感` 标签的空锚点笔记；它原本就是孤岛，不连任何引用或串珠边，连带「情感」这个标签与星团也一并消失。
+- 《事实》的 10 张阅读卡补上「原文」「原文：」「笔记」小标题，正文与标题同步更新；其余笔记正文未改。宇宙图保留原布局与坐标；认知地图仍为 7 座山峰（笔记的方法、认知逻辑、灵感问答、夜读成长、索引工具、灵光碎片、食品科学），只去掉被删笔记所在的「夜读成长」点并重算该峰重心，峰档案由 14 条变为 13 条。
+- 当前 `assets/atlas-app.js` 约 211 KB（索引与逻辑，索引 82 条；含 V2.15.0 的分类树重建与连通高亮），`assets/cognitive-map.js` 约 79 KB（认知群岛地图模块），`assets/atlas-notes.js` 约 51 KB。V2.9.0 拆包后的架构没有变：应用脚本里只放索引与摘要，正文在首屏后按需载入；从 flomo 导入仍沿用同一套解析，以后再加笔记也沿用同一加载方式。
 
 ## 性能说明
 

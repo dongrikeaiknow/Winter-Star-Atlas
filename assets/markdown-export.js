@@ -19,7 +19,7 @@
   const SKIP_SELECTOR = [
     '.heading-anchor', '.plan-copy', '.plan-mobile-toc', '.plan-toolkit__head',
     '.plan-toolkit__controls', '.plan-end', '[data-markdown-tools]',
-    '[data-markdown-part-tools]', '.plan-part-tools', 'button',
+    '[data-markdown-part-tools]', '.plan-part-tools', '[data-markdown-skip]', 'button',
     'script', 'style', 'noscript', 'template', 'svg'
   ].join(',');
 
@@ -457,10 +457,16 @@
   }
 
   function mountTools(root, container) {
+    const customEyebrow = root.getAttribute('data-markdown-eyebrow');
+    const hint = root.getAttribute('data-markdown-hint') ||
+      '复制 Markdown 全文，或下载为 .md 文件；不想全选？下面每一章、每一则附录也各有「复制 / 下载」。';
     container.innerHTML =
       '<div class="markdown-tools__copy">' +
-        '<p class="markdown-tools__eyebrow">TAKE IT WITH YOU <span aria-hidden="true">/</span> 带走原文</p>' +
-        '<p class="markdown-tools__hint">复制 Markdown 全文，或下载为 .md 文件；不想全选？下面每一章、每一则附录也各有「复制 / 下载」。</p>' +
+        '<p class="markdown-tools__eyebrow">' +
+          (customEyebrow ? escapeHtml(customEyebrow) :
+            'TAKE IT WITH YOU <span aria-hidden="true">/</span> 带走原文') +
+        '</p>' +
+        '<p class="markdown-tools__hint">' + escapeHtml(hint) + '</p>' +
         '<p class="markdown-tools__status" role="status" aria-live="polite"></p>' +
       '</div>' +
       '<div class="markdown-tools__actions">' +

@@ -69,6 +69,7 @@
 - [tools/fingerprint.py](./tools/fingerprint.py) — 两枚 SHA-256 指纹的计算、写回与校验工具（只用 Python 标准库）
 - [Winter-Star-Atlas/changelog.md](./Winter-Star-Atlas/changelog.md) — 版本更新记录（历史文档）
 - [Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md) — 项目维护交接手册（历史文档）
+- [新对话上手指南.md](./新对话上手指南.md) — 给新接手的 AI 助手（也方便回看）：文档可信范围、协作规矩、改动与回退流程
 - [reading-notes/index.html](./reading-notes/index.html) — 读书笔记页
 - [journal/index.html](./journal/index.html) — 手记页
 - [journal/plans/knowledge-system.html](./journal/plans/knowledge-system.html) — 手记「计划」栏的第一份大计划（完整原文，支持整份与按章、按附录导出）
@@ -143,7 +144,7 @@ python tools/fingerprint.py --write   # 改完页面后重新计算并写回
 
 ### V2.9.0：拆分数据与按需绘制（当时内置 355 条）
 
-> 以下数字是 V2.9.0 当时的 355 条数据与实测结果，保留作历史对照；当前 83 条数据见上一节。
+> 以下数字是 V2.9.0 当时的 355 条数据与实测结果，保留作历史对照；当前 82 条数据见上一节。
 
 issue #3 的进一步处理。之前虽然去掉了外链，但每次打开星图仍要一次性下载并解析整个 2.44 MB 的 HTML，里面 2.23 MB 都是 355 条笔记的全文；同时力导向图、认知地图和绘制循环会在后台持续重画，旧内容占用了首屏的解析与主线程时间。
 

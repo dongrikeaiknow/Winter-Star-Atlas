@@ -537,7 +537,6 @@
 </footer>
 
 <script src="../../assets/site.js"></script>
-<script src="../../assets/page-kit.js"></script>
 <script src="../../assets/library.js"></script>
 <script src="../../assets/factfulness-visual.js"></script>
 <!-- ============================================================
@@ -548,14 +547,14 @@
 {
   "pageId": "winter-star-atlas:reading-notes:factfulness-visual",
   "title": "事实 · 可视化阅读 · 冬日星图",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "updated": "2026-12-31",
   "summary": "《事实》可视化助读：十个思维本能，十幅可以动手的图——点阵拉开二分世界、新闻镜头远近对照、曲线实验室、风险坐标图、数字的三副眼镜、重新分类实验、时间取景框、六件工具、两条因果路，以及可转动的三维十本能星图；收尾附单题式十题直觉体检与雷达画像。",
   "file": {
     "path": "reading-notes/articles/factfulness.visual.html",
     "repo": "dongrikeaiknow/Winter-Star-Atlas",
     "name": "factfulness.visual.html",
-    "sha256": "e5631a7bc829ce9b202fe2bf7894459348fb9e21b2d2c7bc8ad2a64528b7471e"
+    "sha256": "01408caac70b828ee95d787e4a449248b927f32c3463230222dcd8cd3130ff95"
   },
   "page": {
     "sha256": "3cdb545538ae3b415377dcbb9a8eed1801c038a09b57a703282a0c6bf9016817"
@@ -578,6 +577,16 @@
     { "id": "visual-11", "name": "收尾 · 直觉体检" }
   ],
   "changelog": [
+    {
+      "version": "2.0.1",
+      "date": "2026-12-31",
+      "title": "修好右下角「页面档案」显示为空的问题",
+      "items": [
+        "上一版把页面套件脚本放在了页面名片之前，脚本读不到版本、更新日志与两枚指纹，弹层里只显示「—」和「尚未写入指纹」；现已把它移到页面名片之后，与其他页面一致。",
+        "「页面档案」现在能正常显示版本 2.0.1、本次与上一版的更新记录，以及文件 SHA-256 与页面内容 SHA-256 两枚指纹。",
+        "只调整了页面名片与脚本的先后次序和版本记录，页面内容、样式与交互都没有改动。"
+      ]
+    },
     {
       "version": "2.0.0",
       "date": "2026-12-31",
@@ -603,5 +612,6 @@
 }
 </script>
 <!-- /页面档案 -->
+<script src="../../assets/page-kit.js"></script>
 </body>
 </html>

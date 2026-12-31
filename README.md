@@ -4,11 +4,25 @@
 
 这里是一张可以探索的笔记星图，也是一间小小的书房：星图收着来自 flomo 的笔记，读书笔记收着读过的书，输出成果收着写下来的文章，手记按「计划、感想、日记」收着想做的事、此刻的想法和寻常的日子。《目录（拓展）》暂时寄存在总入口，等以后有合适的位置再搬。
 
+> **第一次来？**
+> - 只想看站点：打开下面的在线地址，或直接用浏览器打开根目录的 [index.html](./index.html)。
+> - 你是新接手的 AI Agent：先读 [AGENTS.md](./AGENTS.md)（仓库地图与工作流）和 [新对话上手指南.md](./新对话上手指南.md)（协作规矩与回退），再回来看这份主说明书。
+
 ## 打开
 
 - 在线：<https://dongrikeaiknow.github.io/Winter-Star-Atlas/>
 - 本地：用浏览器直接打开根目录的 [index.html](./index.html)，无需联网、无需构建。
 - 根目录现在是**真正的站点首页**，不再是自动跳转页。星图页仍然可以直接打开：[Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html)。
+
+## 说明文档怎么读
+
+| 你想知道 | 先读 |
+| --- | --- |
+| 这里是什么、有哪些页面、怎么用 | 这份 README 的「四个入口」「原文与可视化」「文件」 |
+| 新 Agent 第一次接手该做什么、哪些不能做 | [AGENTS.md](./AGENTS.md)（最短入口）和 [新对话上手指南.md](./新对话上手指南.md)（完整协作规矩） |
+| 以后怎么加文章、加读书笔记、记更新 | 这份 README 的「以后怎么加内容、怎么记更新」 |
+| 改完怎么验、两枚指纹是什么 | 这份 README 的「页面指纹（SHA-256）」；日常命令见 [AGENTS.md](./AGENTS.md) |
+| 过去发生过什么、旧版手册 | [Winter-Star-Atlas/changelog.md](./Winter-Star-Atlas/changelog.md)、[Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md)（都是历史资料，不是现行操作手册） |
 
 ## 四个入口
 
@@ -71,6 +85,7 @@
 - [tools/fingerprint.py](./tools/fingerprint.py) — 两枚 SHA-256 指纹的计算、写回与校验工具（只用 Python 标准库）
 - [Winter-Star-Atlas/changelog.md](./Winter-Star-Atlas/changelog.md) — 版本更新记录（历史文档）
 - [Winter-Star-Atlas/maintenance-guide.md](./Winter-Star-Atlas/maintenance-guide.md) — 项目维护交接手册（历史文档）
+- [AGENTS.md](./AGENTS.md) — 给新接手的 AI Agent 的最短入口：仓库地图、文件分工、标准流程与红线
 - [新对话上手指南.md](./新对话上手指南.md) — 给新接手的 AI 助手（也方便回看）：文档可信范围、协作规矩、改动与回退流程
 - [reading-notes/index.html](./reading-notes/index.html) — 读书笔记页
 - [reading-notes/articles/factfulness.html](./reading-notes/articles/factfulness.html) — 《事实》读书笔记：「我的笔记」与「原文」同页分区，支持整页复制与下载 Markdown
@@ -107,7 +122,7 @@ V2.7.0 之后，各独立功能页的页眉只占一行：左边是「返回首�
 
 ## 页面指纹（SHA-256）
 
-本次改版起，全部 15 个页面都按 `HTML-template` 的发布模块规则带上了两枚指纹，写在页面 `page-meta` 的 `file.sha256` 与 `page.sha256`：
+目前全部 33 个 HTML 页面（含总首页、星图、各房间列表与文章页）都按 `HTML-template` 的发布模块规则带上了两枚指纹，写在页面 `page-meta` 的 `file.sha256` 与 `page.sha256`：
 
 - **文件 SHA-256**：把「页面档案：元数据（page-meta）」从开标记到闭合标记整块拿掉，再把 `</body>` 前的空白收紧为一个换行，对剩下的整页 HTML 取 SHA-256。
 - **页面内容 SHA-256**：在上面那层的 `<body>` 里再去掉全部 `<script>`、`<style>` 与 HTML 注释，按首尾裁剪后的正文取 SHA-256。脚本外链标签本身不进入正文指纹。

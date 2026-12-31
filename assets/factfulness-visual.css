@@ -1,0 +1,322 @@
+/* ============================================================
+   factfulness-visual.css — 《事实》可视化助读页专属样式
+   依赖：site.css 的变量与 library.css 的 visual-* 框架类。
+   命名前缀：fv-（Factfulness Visual）
+   ============================================================ */
+
+/* ---------- 通用演示框 ---------- */
+.fv-demo {
+  margin: 0 0 20px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--hair);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+.fv-demo__caption {
+  margin: 16px 0 0;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.85;
+}
+.fv-demo__caption strong { color: var(--ink); font-weight: 700; }
+.fv-hint {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border: 1px dashed var(--hair-strong);
+  border-radius: 14px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.8;
+  background: var(--card-soft);
+}
+.fv-hint b { color: var(--ink); }
+
+/* ---------- 01 一分为二：二分 ↔ 四级 ---------- */
+.fv-gap { min-width: 0; }
+.fv-gap__stage { position: relative; }
+.fv-gap__layer {
+  display: flex;
+  gap: 8px;
+  transition: opacity 0.45s ease;
+}
+.fv-gap__layer[hidden] { display: flex; }
+.fv-gap__layer.is-off { opacity: 0; pointer-events: none; }
+.fv-gap__layer.is-on { opacity: 1; }
+.fv-block {
+  flex: 1 1 0;
+  padding: 14px 10px 12px;
+  border-radius: 14px;
+  text-align: center;
+  line-height: 1.6;
+}
+.fv-block__name { display: block; font-size: 12.5px; font-weight: 700; }
+.fv-block__num { display: block; font-size: 11.5px; opacity: 0.85; }
+.fv-b-blue { background: var(--blue-soft); color: var(--blue); }
+.fv-b-teal { background: var(--teal-soft); color: var(--teal); }
+.fv-b-pink { background: var(--pink-soft); color: var(--pink); }
+.fv-b-amber { background: var(--amber-soft); color: var(--amber); }
+.fv-gap__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 14px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+.fv-gap__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.fv-gap__legend i {
+  width: 10px; height: 10px; border-radius: 3px;
+  display: inline-block;
+}
+.fv-range-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 0;
+}
+.fv-range-row label {
+  flex: 0 0 auto;
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+.fv-range-row input[type="range"] {
+  flex: 1 1 auto;
+  accent-color: var(--blue);
+}
+.fv-gap__title { margin: 0 0 12px; color: var(--ink-soft); font-size: 12px; letter-spacing: 0.08em; }
+
+/* ---------- 02 负面思维：趋势图 ---------- */
+.fv-trend svg { display: block; width: 100%; height: auto; }
+
+/* ---------- 03 曲线动物园 ---------- */
+.fv-zoo {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.fv-curve {
+  padding: 16px 14px 14px;
+  border: 1px solid var(--hair);
+  border-radius: 18px;
+  background: var(--card-soft);
+}
+.fv-curve svg { display: block; width: 100%; height: auto; }
+.fv-curve h3 {
+  margin: 10px 0 4px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.fv-curve p { margin: 0; color: var(--ink-soft); font-size: 12px; line-height: 1.75; }
+.fv-curve--warn { border-color: var(--hair-strong); background: var(--card); }
+
+/* ---------- 04 风险计算器 ---------- */
+.fv-calc__row { margin: 0 0 16px; }
+.fv-calc__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.fv-calc__head strong { color: var(--ink); font-size: 13px; }
+.fv-calc__head output { color: var(--pink); font-weight: 700; }
+.fv-calc__row input[type="range"] { width: 100%; accent-color: var(--pink); }
+.fv-calc__formula {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0 0;
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--ink);
+}
+.fv-calc__bar {
+  position: relative;
+  flex: 1 1 180px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--paper-deep);
+  overflow: hidden;
+}
+.fv-calc__bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  border-radius: 9px;
+  background: var(--pink);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+.fv-calc__verdict { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.8; }
+.fv-calc__verdict strong { color: var(--ink); }
+
+/* ---------- 05 规模错觉：三种看法 ---------- */
+.fv-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.fv-tab {
+  padding: 7px 16px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 999px;
+  background: var(--card-soft);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.fv-tab[aria-selected="true"] {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  color: var(--teal);
+  font-weight: 700;
+}
+.fv-pane[hidden] { display: none; }
+.fv-pane svg { display: block; width: 100%; height: auto; }
+.fv-pane p { margin: 12px 0 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.85; }
+
+/* ---------- 06 以偏概全：点阵图 ---------- */
+.fv-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.fv-duo__card {
+  padding: 20px;
+  border: 1px solid var(--hair);
+  border-radius: 18px;
+  background: var(--card-soft);
+}
+.fv-duo__card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+.fv-duo__card p { margin: 0 0 10px; color: var(--ink-soft); font-size: 12px; line-height: 1.75; }
+.fv-duo__card svg { display: block; width: 100%; height: auto; }
+.fv-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.fv-tags span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ---------- 07 命中注定：30 年前后 ---------- */
+.fv-toggle { display: flex; gap: 8px; margin: 0 0 16px; }
+.fv-toggle button {
+  padding: 7px 16px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 999px;
+  background: var(--card-soft);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.fv-toggle button[aria-pressed="true"] {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue);
+  font-weight: 700;
+}
+.fv-sand svg { display: block; width: 100%; height: auto; }
+.fv-sand__note { margin: 12px 0 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.85; }
+
+/* ---------- 08 工具箱 ---------- */
+.fv-tools svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+
+/* ---------- 09 因果链 ---------- */
+.fv-cause svg { display: block; width: 100%; height: auto; }
+
+/* ---------- 10 十本能星图 ---------- */
+.fv-hub svg { display: block; width: 100%; height: auto; }
+.fv-hub__node { cursor: pointer; }
+.fv-hub__node:hover .fv-hub__disc { stroke-width: 2; }
+
+/* ---------- 11 直觉体检 ---------- */
+.fv-quiz { margin: 0; padding: 0; border: 0; }
+.fv-q { margin: 0 0 20px; padding: 18px 20px 16px; border: 1px solid var(--hair); border-radius: 18px; background: var(--card-soft); }
+.fv-q__legend {
+  padding: 0;
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.fv-q__legend small { display: block; margin-top: 2px; color: var(--ink-soft); font-family: var(--font-body); font-size: 11.5px; }
+.fv-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.fv-opt:hover { background: var(--paper-deep); }
+.fv-opt input { margin-top: 5px; accent-color: var(--teal); }
+.fv-opt input:checked + span { color: var(--ink); font-weight: 700; }
+.fv-quiz__actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 22px 0 0; }
+.fv-btn {
+  padding: 10px 24px;
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.fv-btn:hover { transform: translateY(-1px); }
+.fv-btn--ghost { background: transparent; border-color: var(--hair-strong); color: var(--ink-soft); font-weight: 400; }
+.fv-quiz__status { font-size: 12.5px; color: var(--ink-soft); }
+.fv-result { margin: 26px 0 0; }
+.fv-result[hidden] { display: none; }
+.fv-radar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: center;
+}
+.fv-radar svg { display: block; width: 100%; height: auto; }
+.fv-result-list { margin: 0; padding: 0; list-style: none; }
+.fv-result-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.fv-result-list li:last-child { border-bottom: 0; }
+.fv-result-list a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--hair-strong); }
+.fv-result-list a:hover { border-bottom-color: var(--accent); }
+.fv-grade { flex: 0 0 auto; font-size: 11.5px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.fv-grade--0 { background: var(--teal-soft); color: var(--teal); }
+.fv-grade--1 { background: var(--amber-soft); color: var(--amber); }
+.fv-grade--2 { background: var(--pink-soft); color: var(--pink); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .fv-zoo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .fv-duo, .fv-radar { grid-template-columns: 1fr; }
+  .fv-zoo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fv-block { padding: 10px 6px 8px; }
+  .fv-block__name { font-size: 11.5px; }
+  .fv-block__num { font-size: 10.5px; }
+}
+@media (max-width: 480px) {
+  .fv-zoo { grid-template-columns: 1fr; }
+  .fv-gap__layer { gap: 4px; }
+}

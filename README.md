@@ -72,6 +72,7 @@
 - [assets/library.js](./assets/library.js) — 原文页的侧边目录高亮与移动端目录开关
 - [assets/factfulness.css](./assets/factfulness.css) — 《事实》读书笔记的分区、配色与排版：我的笔记、原文同页对照，明暗与手机端两套适配
 - [assets/factfulness-visual.css](./assets/factfulness-visual.css) — 《事实》可视化助读页的专属样式：滑块、曲线动物园、风险计算器、星图与直觉体检
+- [assets/factfulness-visual.js](./assets/factfulness-visual.js) — 《事实》可视化助读页的交互脚本（V2.0.0）：十章互动图、可转动的三维十本能星图与单题式直觉体检，全部原生 JS + Canvas 2D，无外部依赖
 - [assets/diary.css](./assets/diary.css) — 手记页两封感想卡片、日记时间线与 14 篇日记页的版式、暗色与移动端适配
 - [assets/letter-to-twenty-one.css](./assets/letter-to-twenty-one.css) — 《2026.06.06-(26年，21岁生日)》原文的问答节奏与可视化自画像的专属版式
 - [assets/plan.css](./assets/plan.css) — 大计划页的暖纸版式、六色卡、双栏阅读、附录折叠与响应式样式
@@ -160,6 +161,16 @@ python tools/fingerprint.py --write   # 改完页面后重新计算并写回
 - 页首与目录都能分别跳到「我的笔记」「原文」；每个部分的章标题带小标签（笔记用圆标签、原文用方正标签），正文分别用暖粉便笺与冷蓝宋体的读感。顶部有全页「复制 Markdown」「下载 .md」，导出的顺序是「我的笔记」在前、「原文」在后；书名、眉题和提示由根节点按页覆盖。
 - 书架新增《事实》书卡，只有一个「读笔记与原文」入口，状态为已收录；这本**暂时不做可视化助读**，也不另建 `factfulness.visual.html`。以后要做时，应是另一份可玩的助读页，不替换这页文字。
 - 《笔记的方法》的原文、可视化助读、两个入口与原有样式都保持不变；新增样式集中在 `assets/factfulness.css`，书卡变体在 `assets/site.css` 的 `.book-card--fact`。星图的 82 条笔记与数据没有改动，全站页面指纹用 `python tools/fingerprint.py` 复核。
+
+## 《事实》可视化助读重做（V2.0.0，2026-12-31）
+
+可视化助读页记为 **2.0.0**（读书笔记列表页仍为 0.7.0，两页各自记数）：
+
+- 整页重做版面、样式与交互：每章仍是一幅可以动手的图——一分为二的二分 / 四级滑块、三百年的趋势示意线、五条曲线动物园、风险计算器、一个数字的三副眼镜（对比 / 二八原则 / 比例）、换一种分法的分类实验、时间取景框、六件工具、两条因果路，以及可拖动旋转的三维十本能星图。
+- 修掉上一版的几处硬伤：一分为二图层重叠留下的大片空白、规模错觉下方文字被裁切、直觉体检的选项压住边框、示意图文字随宽度忽大忽小。
+- 第十章的十本能星图改为可以转动的立体星图：拖着看背面，点一颗星回笔记看那一章，点中央或按钮点燃「情急生乱」；星图下方保留回笔记九章的链接。
+- 直觉体检改成一次只答一题；答完十题生成十边形雷达画像与逐项结果，每项都能点回对应章节。
+- 交互脚本从页内拆到 [assets/factfulness-visual.js](./assets/factfulness-visual.js)，原生 JS + Canvas 2D，无外部依赖；样式在 [assets/factfulness-visual.css](./assets/factfulness-visual.css)。《事实》读书笔记的文字与原文页未动，图表数字仍标注为示意。
 
 ## 《事实》可视化助读上线（2026-12-31）
 

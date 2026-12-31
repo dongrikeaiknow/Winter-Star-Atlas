@@ -29,7 +29,7 @@
 | 入口 | 地址 | 说明 |
 | --- | --- | --- |
 | 星图 | [Winter-Star-Atlas/Winter-Star-Atlas.html](./Winter-Star-Atlas/Winter-Star-Atlas.html) | 来自 flomo 的 82 条笔记快照（数据至 2026-08-30），可拖动、缩放、搜索、回顾、查看引用关系；点选笔记会圈出与它连通的一整片星群；页面外观与全站统一。 |
-| 读书笔记 | [reading-notes/index.html](./reading-notes/index.html) | 读书成果。收录《笔记的方法》（G791-BK01）：卡片只放摘要，正文与可视化阅读各自独立成页；《事实》（B815.3-BK01）：「我的笔记」与「原文」同页分区，暂时只做文字版。 |
+| 读书笔记 | [reading-notes/index.html](./reading-notes/index.html) | 读书成果。收录《笔记的方法》（G791-BK01）：卡片只放摘要，正文与可视化阅读各自独立成页；《事实》（B815.3-BK01）：「我的笔记」与「原文」同页分区，另有逐章的可视化助读。 |
 | 输出成果 | [outputs/index.html](./outputs/index.html) | 读完书后写下的文章。收录《浅薄：你是互联网的奴隶还是主宰者》与《解忧杂货店》读后感，各有一份原文和一份可视化助读。 |
 | 手记 | [journal/index.html](./journal/index.html) | 计划、感想、日记三栏。计划栏上线《知识管理系统 · 大计划》，有原文与可视化总览，整份可复制下载，也能按章、按附录导出；感想栏收录《给10岁的一封信(25年，20岁生日)》与《2026.06.06-(26年，21岁生日)》，两篇均有原文与可视化助读；日记栏以 2025-08 至 2026-09 的 13 篇月总结，加上《自动化》这篇临时月复盘，共 14 篇独立原文页按时间排列（最新在前）。 |
 
@@ -44,7 +44,7 @@
 自 V2.8.0 起，主打的长文章各有两份独立页面；手记新增的月总结则每篇只做独立原文页，按时间列在手记里。2026-12-30 加入《事实》后，读书笔记多了一种收法：真正属于自己的笔记和书里的原文同页分区，不再默认每本书都配可视化。
 
 - **原文页**是核心底稿。原稿的标题层级、段落、引用与列表保留下来，外面套上统一的暖纸外框、页首、侧边目录与返回入口；原稿开头的一级标题由页面 hero 展示，正文不删改。五篇主打长文原文见 [笔记的方法](./reading-notes/articles/notes-method.html)、[浅薄读后感](./outputs/articles/superficial.html)、[解忧杂货店读后感](./outputs/articles/milkbox-replies.html)、[给10岁的一封信(25年，20岁生日)](./journal/articles/letter-to-ten.html)、[2026.06.06-(26年，21岁生日)](./journal/articles/letter-to-twenty-one.html)。手记另有 14 篇独立日记原文页，位于 [journal/diary/](./journal/diary/)：2025-08 至 2026-09 的 13 篇月总结（原稿没有 2026-02、2026-10、2026-11），以及《自动化》这篇 2026.07-2026.12.20 的考研长文，暂作 2026 年 7–12 月的临时月复盘，列表位置按时间最新在前。PDF 末尾的「2025-总结」及之后内容暂不收录。
-- **《事实》读书笔记**是另一种收法：[factfulness.html](./reading-notes/articles/factfulness.html) 上半页是真正属于自己的「我的笔记」，下半页是按第一至第十章及「最后的话」收录的「原文」。两半各有标题、目录与配色，保留各自的字句与顺序，不混写、不互相替换；顶部可以分别跳转，整页也可以按「笔记在前、原文在后」复制或下载 Markdown。这本暂时只做文字版，没有 `.visual.html` 助读页。
+- **《事实》读书笔记**是另一种收法：[factfulness.html](./reading-notes/articles/factfulness.html) 上半页是真正属于自己的「我的笔记」，下半页是按第一至第十章及「最后的话」收录的「原文」。两半各有标题、目录与配色，保留各自的字句与顺序，不混写、不互相替换；顶部可以分别跳转，整页也可以按「笔记在前、原文在后」复制或下载 Markdown。这本另有 [factfulness.visual.html](./reading-notes/articles/factfulness.visual.html) 可视化助读页：按十章逐章把本能画成可以操作的图，收尾附十题直觉体检。
 - **可视化助读页**是从原文提炼的另一种读法，用结构图、对照、工作流与关键句帮助理解，不能替代原文。五篇主打原文各有一份 `*.visual.html` 助读（五份），一一对应；加上《知识管理系统 · 大计划》的可视化总览「知识星图」[knowledge-system.visual.html](./journal/plans/knowledge-system.visual.html)，共六份可视化。14 篇日记是直接阅读的独立原文，不另配可视化。
 - 原文页和可视化页可以直接互相切换，不必先回到列表页。主列表只保留**摘要**和阅读入口：同时有原文页与可视化页的书保留「读原文」「可视化阅读」两个入口；《事实》这种合页的书只保留一个「读笔记与原文」入口。以后更新内容时，先改底稿，再同步摘要与助读。
 - 手记的**计划栏**同样采用「原文 + 可视化」：[knowledge-system.html](./journal/plans/knowledge-system.html) 保留完整原文（六色标注、批注符号、快速启动、七章正文、右侧目录与六则折叠附录），[knowledge-system.visual.html](./journal/plans/knowledge-system.visual.html) 是从原文提炼的可视化总览，两页顶部可直接互切；计划卡片保留「打开大计划」，另加「可视化总览」入口。
@@ -71,6 +71,8 @@
 - [assets/library.css](./assets/library.css) — 原文页、可视化助读、输出成果列表与临时目录的专属样式，沿用全站配色变量
 - [assets/library.js](./assets/library.js) — 原文页的侧边目录高亮与移动端目录开关
 - [assets/factfulness.css](./assets/factfulness.css) — 《事实》读书笔记的分区、配色与排版：我的笔记、原文同页对照，明暗与手机端两套适配
+- [assets/factfulness-visual.css](./assets/factfulness-visual.css) — 《事实》可视化助读页的专属样式：滑块、曲线动物园、风险计算器、星图与直觉体检
+- [assets/factfulness-visual.js](./assets/factfulness-visual.js) — 《事实》可视化助读页的交互脚本（V2.0.0）：十章互动图、可转动的三维十本能星图与单题式直觉体检，全部原生 JS + Canvas 2D，无外部依赖
 - [assets/diary.css](./assets/diary.css) — 手记页两封感想卡片、日记时间线与 14 篇日记页的版式、暗色与移动端适配
 - [assets/letter-to-twenty-one.css](./assets/letter-to-twenty-one.css) — 《2026.06.06-(26年，21岁生日)》原文的问答节奏与可视化自画像的专属版式
 - [assets/plan.css](./assets/plan.css) — 大计划页的暖纸版式、六色卡、双栏阅读、附录折叠与响应式样式
@@ -89,6 +91,7 @@
 - [新对话上手指南.md](./新对话上手指南.md) — 给新接手的 AI 助手（也方便回看）：文档可信范围、协作规矩、改动与回退流程
 - [reading-notes/index.html](./reading-notes/index.html) — 读书笔记页
 - [reading-notes/articles/factfulness.html](./reading-notes/articles/factfulness.html) — 《事实》读书笔记：「我的笔记」与「原文」同页分区，支持整页复制与下载 Markdown
+- [reading-notes/articles/factfulness.visual.html](./reading-notes/articles/factfulness.visual.html) — 《事实》可视化助读：十章本能逐章成图，收尾附十题直觉体检
 - [journal/index.html](./journal/index.html) — 手记页
 - [journal/plans/knowledge-system.html](./journal/plans/knowledge-system.html) — 手记「计划」栏的第一份大计划（完整原文，支持整份与按章、按附录导出）
 - [journal/plans/knowledge-system.visual.html](./journal/plans/knowledge-system.visual.html) — 《知识管理系统 · 大计划》的可视化总览「知识星图」
@@ -122,7 +125,7 @@ V2.7.0 之后，各独立功能页的页眉只占一行：左边是「返回首�
 
 ## 页面指纹（SHA-256）
 
-目前全部 33 个 HTML 页面（含总首页、星图、各房间列表与文章页）都按 `HTML-template` 的发布模块规则带上了两枚指纹，写在页面 `page-meta` 的 `file.sha256` 与 `page.sha256`：
+目前全部 34 个 HTML 页面（含总首页、星图、各房间列表与文章页）都按 `HTML-template` 的发布模块规则带上了两枚指纹，写在页面 `page-meta` 的 `file.sha256` 与 `page.sha256`：
 
 - **文件 SHA-256**：把「页面档案：元数据（page-meta）」从开标记到闭合标记整块拿掉，再把 `</body>` 前的空白收紧为一个换行，对剩下的整页 HTML 取 SHA-256。
 - **页面内容 SHA-256**：在上面那层的 `<body>` 里再去掉全部 `<script>`、`<style>` 与 HTML 注释，按首尾裁剪后的正文取 SHA-256。脚本外链标签本身不进入正文指纹。
@@ -158,6 +161,30 @@ python tools/fingerprint.py --write   # 改完页面后重新计算并写回
 - 页首与目录都能分别跳到「我的笔记」「原文」；每个部分的章标题带小标签（笔记用圆标签、原文用方正标签），正文分别用暖粉便笺与冷蓝宋体的读感。顶部有全页「复制 Markdown」「下载 .md」，导出的顺序是「我的笔记」在前、「原文」在后；书名、眉题和提示由根节点按页覆盖。
 - 书架新增《事实》书卡，只有一个「读笔记与原文」入口，状态为已收录；这本**暂时不做可视化助读**，也不另建 `factfulness.visual.html`。以后要做时，应是另一份可玩的助读页，不替换这页文字。
 - 《笔记的方法》的原文、可视化助读、两个入口与原有样式都保持不变；新增样式集中在 `assets/factfulness.css`，书卡变体在 `assets/site.css` 的 `.book-card--fact`。星图的 82 条笔记与数据没有改动，全站页面指纹用 `python tools/fingerprint.py` 复核。
+
+## 《事实》可视化助读 2.0.1（2026-12-31）
+
+- 修好页面右下角「页面档案」显示为空的问题：上一版把 `assets/page-kit.js` 放在页面名片之前加载，脚本读不到 `page-meta`，弹层里只剩「—」与「尚未写入指纹」。现已把它移到档案块之后，与其他页面一致，版本、更新日志与两枚指纹都能正常显示。
+- 只调整了脚本加载次序，并给页面的 `page-meta` 补记 2.0.1；页面内容、样式与交互没有改动。
+
+## 《事实》可视化助读重做（V2.0.0，2026-12-31）
+
+可视化助读页记为 **2.0.0**（读书笔记列表页仍为 0.7.0，两页各自记数）：
+
+- 整页重做版面、样式与交互：每章仍是一幅可以动手的图——一分为二的二分 / 四级滑块、三百年的趋势示意线、五条曲线动物园、风险计算器、一个数字的三副眼镜（对比 / 二八原则 / 比例）、换一种分法的分类实验、时间取景框、六件工具、两条因果路，以及可拖动旋转的三维十本能星图。
+- 修掉上一版的几处硬伤：一分为二图层重叠留下的大片空白、规模错觉下方文字被裁切、直觉体检的选项压住边框、示意图文字随宽度忽大忽小。
+- 第十章的十本能星图改为可以转动的立体星图：拖着看背面，点一颗星回笔记看那一章，点中央或按钮点燃「情急生乱」；星图下方保留回笔记九章的链接。
+- 直觉体检改成一次只答一题；答完十题生成十边形雷达画像与逐项结果，每项都能点回对应章节。
+- 交互脚本从页内拆到 [assets/factfulness-visual.js](./assets/factfulness-visual.js)，原生 JS + Canvas 2D，无外部依赖；样式在 [assets/factfulness-visual.css](./assets/factfulness-visual.css)。《事实》读书笔记的文字与原文页未动，图表数字仍标注为示意。
+
+## 《事实》可视化助读上线（2026-12-31）
+
+读书笔记页记为 0.7.0、《事实》笔记页记为 1.1.0，可视化助读页为 1.0.0，三者独立记数：
+
+- 新增 [《事实》可视化助读](./reading-notes/articles/factfulness.visual.html)：按笔记十章逐章制作教学型可视化——第一章二分/四级滑块、第二章趋势示意线、第三章五条「曲线动物园」、第四章风险计算器、第五章一个数字的三种看法、第六章分类点阵自查、第七章聚沙成塔前后对比、第八章工具箱对比、第九章因果链、第十章十本能星图。
+- 收尾附**十题直觉体检**（对应十章）：答题后生成十边形雷达画像，哪边鼓出来就是哪个本能最容易骗到你；每项结果可点回读书笔记对应章节。
+- 全部交互只用原生 HTML/CSS/JS 与 SVG，无外部依赖；专属样式在 [assets/factfulness-visual.css](./assets/factfulness-visual.css)，画面沿用暖纸手账风，明暗主题与手机端同步适配。
+- 《事实》读书笔记页的文字一字未动，只新增顶部「可视化」切换与底部入口；书卡与书架导语同步更新。图表中的数字均标注为示意，细节以原文为准。
 
 ## 最新数据（V2.16.0）
 
